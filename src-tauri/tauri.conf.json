@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "OtterBI",
+  "version": "1.0.0",
+  "identifier": "com.kurobanyi.otterbi",
+  "build": { "frontendDist": "../app-ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      { "title": "OtterBI", "width": 1220, "height": 820, "minWidth": 900, "minHeight": 600, "center": true }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "targets": ["nsis"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXkgRDVBN0ExMTUzMzY2QzhCNwpSV1MzeUdZekZhR24xV1IzNElBc25BWXVGWC9IZzgzdUl6NmRTYVJGcUFCY3UwMnRpT090UExwSwo=",
+      "endpoints": [
+        "https://github.com/Kurobanyi/OtterBI/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}
