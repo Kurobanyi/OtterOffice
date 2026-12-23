@@ -24,7 +24,7 @@
 2. **🗄️ Microsoft Access** — Bases de datos relacionales, normalización, SQL, formularios, informes y macros.
 3. **📊 Power BI & Microsoft Fabric** — Preparación para **PL-300**, **PL-900**, **DP-600** y **DP-700**.
 
-Al iniciar la app te pregunta **`¿Qué quieres aprender hoy, {tu nombre}?`** para llevarte directo a tu ruta preferida. Todo funciona **100% local** y con contenido original en español.
+Al iniciar la app te pregunta **`¿Qué quieres aprender hoy, {tu nombre}?`** para llevarte directo a tu ruta preferida. Todo el contenido funciona **sin internet** con material original en español; la app únicamente se conecta a **GitHub Releases** para buscar actualizaciones firmadas con Minisign, y los enlaces de certificación abren páginas públicas oficiales de Microsoft Learn en tu navegador.
 
 | Componente | Función |
 |---|---|
