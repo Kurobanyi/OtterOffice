@@ -59,5 +59,5 @@ fn main() {
             install_update
         ])
         .run(tauri::generate_context!())
-        .expect("error al iniciar OtterBI");
+        .expect("error al iniciar OtterOffice");
 }

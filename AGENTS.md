@@ -1,8 +1,8 @@
 ---
-description: Reglas del workspace OtterBI.
+description: Reglas del workspace OtterOffice.
 ---
 
-# Reglas de OtterBI
+# Reglas de OtterOffice
 
 ## Regla de Commits en Git (Obligatoria)
 - **En cada commit se debe especificar explícitamente qué se agregó** (además de lo corregido o modificado, si aplica).

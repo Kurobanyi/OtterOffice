@@ -1,14 +1,14 @@
 <div align="center">
-  <img src="static/img/otterbi-logo-square.png" alt="OtterBI" width="160" height="160" />
-  <h1>OtterBI v1.0</h1>
-  <p><strong>Aplicación de escritorio local para entender la lógica de Power BI, prepararte para el examen PL-300 y avanzar hacia Microsoft Fabric (DP-600 y DP-700)</strong></p>
+  <img src="static/img/otteroffice-logo-square.png" alt="OtterOffice" width="160" height="160" />
+  <h1>OtterOffice v2.0</h1>
+  <p><strong>Aplicación de escritorio local para dominar la lógica de Microsoft Office, Access, Power BI y Fabric, con 930 retos diarios (310 por área), certificaciones oficiales y autoactualizador</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Version-1.0.0-informational" alt="Version 1.0.0" />
+    <img src="https://img.shields.io/badge/Version-2.0.0-informational" alt="Version 2.0.0" />
     <img src="https://img.shields.io/badge/Tauri%20v2-Desktop-orange?logo=tauri&logoColor=white" alt="Tauri v2 Desktop" />
-    <img src="https://img.shields.io/badge/PL--300-16%20M%C3%B3dulos-F2C811?logo=powerbi&logoColor=black" alt="PL-300 16 Módulos" />
-    <img src="https://img.shields.io/badge/Reto%20Diario-310%20Preguntas-0F5C6E" alt="Reto Diario 310 Preguntas" />
-    <img src="https://img.shields.io/badge/Comandos-40%20Referencias-b37b00" alt="40 Referencias" />
+    <img src="https://img.shields.io/badge/M%C3%B3dulos-32%20(Office%20%7C%20Access%20%7C%20BI)-4C57D4" alt="32 Módulos" />
+    <img src="https://img.shields.io/badge/Reto%20Diario-930%20Preguntas%20(3%C3%97310)-0F5C6E" alt="930 Preguntas" />
+    <img src="https://img.shields.io/badge/Comandos-80%20Referencias-b37b00" alt="80 Referencias" />
     <img src="https://img.shields.io/badge/Auto--Update-Firmado-success" alt="Auto-Update Firmado" />
     <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License" />
   </p>
@@ -16,15 +16,19 @@
 
 ---
 
-## ⚡ ¿Qué es OtterBI?
+## ⚡ ¿Qué es OtterOffice?
 
-**OtterBI** es una aplicación de escritorio nativa (Windows, hecha con **Rust + Tauri v2**) diseñada para que cualquier persona aprenda **Power BI desde la lógica fundamental** hasta estar lista para presentar **Microsoft Certified: Power BI Data Analyst Associate (PL-300)** y las certificaciones siguientes del ecosistema **Microsoft Fabric**.
+**OtterOffice** es una aplicación de escritorio nativa (Windows, hecha con **Rust + Tauri v2**) —evolución de *OtterBI*— diseñada para aprender desde la **lógica fundamental** hasta la preparación para certificaciones oficiales en tres áreas completas:
 
-Todo el contenido educativo es **100% original en español** y funciona localmente sin servidores ni cuentas externas. El progreso, el tema visual y tu perfil se guardan en `localStorage`.
+1. **📘 Microsoft Office** — Word, Excel, PowerPoint, Outlook, Teams y OneDrive.
+2. **🗄️ Microsoft Access** — Bases de datos relacionales, normalización, SQL, formularios, informes y macros.
+3. **📊 Power BI & Microsoft Fabric** — Preparación para **PL-300**, **PL-900**, **DP-600** y **DP-700**.
+
+Al iniciar la app te pregunta **`¿Qué quieres aprender hoy, {tu nombre}?`** para llevarte directo a tu ruta preferida. Todo funciona **100% local** y con contenido original en español.
 
 | Componente | Función |
 |---|---|
-| `app-ui/index.html` | Interfaz completa (lógica BI, 16 módulos, 310 retos diarios, 40 comandos DAX/M, ruta de certificaciones, 30 avatares, 3 temas visuales y cliente del autoactualizador). |
+| `app-ui/index.html` | Interfaz completa (selector inicial, lógica por área, 32 módulos, 930 retos diarios en 3 bancos independientes de 310, 80 comandos/atajos, enlaces oficiales Microsoft Learn, 30 avatares, 3 temas visuales y cliente del autoactualizador). |
 | `src-tauri/` | Aplicación nativa de escritorio en **Rust + Tauri v2** con `tauri-plugin-updater` firmado con Minisign. |
 | `.github/workflows/release-windows.yml` | Compilación, firma del instalador NSIS y publicación automática de `latest.json` en cada tag `v*`. |
 
@@ -32,58 +36,62 @@ Todo el contenido educativo es **100% original en español** y funciona localmen
 
 ## 🚀 Contenido y Capacidades
 
-### 1. 🧠 Paso 0 · La lógica detrás de Power BI
-Antes de memorizar menús o funciones, la pantalla principal explica las 4 piezas del flujo mental de Power BI:
-1. **ETL (Power Query / Lenguaje M):** limpiar y normalizar antes de cargar.
-2. **Modelo en estrella (`1:*`):** separar hechos y dimensiones con dirección de filtro única.
-3. **Motor DAX:** medidas dinámicas bajo contexto de fila y de filtro (`CALCULATE`).
-4. **Entrega y seguridad:** visualización clara, Workspaces, Apps y RLS.
+### 🧠 Paso 0 · Primero la lógica, luego los módulos
+Cada una de las tres áreas abre con una sección visual de **lógica fundamental** antes de entrar a los módulos:
+* **Office:** estructura con estilos (Word), tablas y fórmulas dinámicas (Excel), patrón y narrativa visual (PowerPoint), colaboración en nube sin duplicados (Outlook/OneDrive).
+* **Access:** por qué una base relacional NO es un Excel (claves primarias, relaciones `1:N` / `N:M`, normalización 1FN–3FN, SQL, formularios seguros e informes PDF).
+* **Power BI:** flujo ETL (Power Query) → Modelo estrella (`1:*`) → Motor DAX bajo contexto → Visuales, Apps y RLS.
 
-### 2. 📚 16 Módulos guiados (Aprende → Practica)
-Cada módulo combina **analogía de Oli BI**, **conceptos clave**, **código/diagrama**, **trampa típica de examen** y **escenarios prácticos**:
-* **Preparar datos (PL-300 · 25–30%):** Orígenes/modos (Import, DirectQuery, Dual), perfilado, limpieza M, Merge/Append y Query Folding.
-* **Modelar datos (PL-300 · 25–30%):** Esquema en estrella, tabla Calendario y `USERELATIONSHIP`, DAX esencial y contextos, `CALCULATE`, inteligencia de tiempo y optimización VertiPaq.
-* **Visualizar y analizar (PL-300 · 25–30%):** Elección de gráficos y accesibilidad, interactividad/marcadores/tooltips, IA visual (`Key influencers`, `Decomposition tree`, anomalías).
-* **Gestionar y proteger (PL-300 · 15–20%):** Workspaces, Apps, gateway, actualización incremental (`RangeStart`/`RangeEnd`), RLS dinámico y etiquetas Purview.
-* **Certificaciones siguientes (Fabric):** **PL-900**, **DP-600** (Fabric Analytics Engineer) y **DP-700** (Fabric Data Engineer).
+### 📚 32 Módulos guiados (`Aprende → Practica`)
+* **Office (8 módulos):** Word (estilos, correspondencia, revisión), Excel (tablas, `BUSCARX`, matrices dinámicas, tablas dinámicas, Goal Seek), PowerPoint (Patrón, Morph), Outlook y Teams/OneDrive.
+* **Access (8 módulos):** tablas y claves, normalización, relaciones e integridad referencial, consultas/totales/parámetros, consultas de acción y SQL (`Nz`, `IIf`), formularios/subformularios, informes PDF, macros y despliegue `.accde`.
+* **Power BI & Fabric (16 módulos):** cobertura completa de los dominios de **PL-300**, más **PL-900**, **DP-600** y **DP-700**.
 
-### 3. 🔥 Reto diario · 310 preguntas únicas
-* **10 preguntas nuevas cada día** durante **31 días sin repetir**, con mezcla determinística mensual.
-* **Explicación inmediata** en cada respuesta, **`+10 XP` por acierto**, **`+25 XP` de bono diario** y contador de **racha**.
+### 🔥 930 Retos diarios únicos (`3 × 310`)
+Tres bancos **totalmente separados**:
+* **310 preguntas de Microsoft Office** (`10/día`, 31 días sin repetir).
+* **310 preguntas de Microsoft Access** (`10/día`, 31 días sin repetir).
+* **310 preguntas de Power BI & Fabric** (`10/día`, 31 días sin repetir).
+Cada área lleva su propia racha, explicación inmediata, `+10 XP` por acierto y `+25 XP` de bono diario.
 
-### 4. 🛠️ Comandos DAX, Power Query M y conceptos (40 referencias)
-* Buscador instantáneo, filtro por categoría y botón **Copiar** en un clic.
+### 🛠️ 80 Comandos, fórmulas y atajos
+Buscador instantáneo con filtro por área (**Office · Access · Power BI**), subcategoría y botón **Copiar**.
 
-### 5. 🎨 Comodidad visual y sonido
-* **3 temas visuales** con cambio en un clic desde la cabecera: **☀️ Claro**, **🌙 Oscuro** y **💧 Descanso visual azul** (sin parpadeo al iniciar).
-* **Barra de progreso superior**, **timbre suave** (Web Audio API) con botón de silencio y **perfil local** con **30 avatares** seleccionables.
+### 🎨 Comodidad visual y perfil local
+* **3 temas visuales** desde la cabecera: **☀️ Claro**, **🌙 Oscuro** y **💧 Descanso visual azul** (sin parpadeo al abrir).
+* **Barra de progreso superior**, **timbre suave** (Web Audio API) y **perfil local** con **30 avatares** seleccionables.
 
 ---
 
-## 🎓 Enlaces oficiales de Microsoft Learn
+## 🎓 Certificaciones oficiales (Microsoft Learn)
 
-Cuando estés listo para presentar tu examen o consultar el temario vigente, OtterBI redirige directamente a las páginas públicas oficiales de Microsoft Learn:
+### Office & Access (MOS)
+* **MO-110 · Word (M365 Apps):** [Página oficial del examen](https://learn.microsoft.com/es-es/credentials/certifications/exams/mo-110/)
+* **MOS Associate (M365 Apps — MO-110 / MO-210 / MO-310):** [Certificación](https://learn.microsoft.com/es-es/credentials/certifications/microsoft-office-specialist-associate-m365-apps/) · [Materiales](https://learn.microsoft.com/es-es/training/educator-center/instructor-materials/microsoft-365-apps-certification-preparation-materials)
+* **MOS Expert (M365 Apps — MO-111 / MO-211):** [Certificación](https://learn.microsoft.com/es-es/credentials/certifications/microsoft-office-specialist-expert-m365-apps/)
+* **MO-500 · Access Expert (Office 2019):** [Certificación](https://learn.microsoft.com/es-es/credentials/certifications/microsoft-office-specialist-expert-2019/)
 
-* **PL-900 (Opcional · Fundamentos):** [Certificación](https://learn.microsoft.com/es-es/credentials/certifications/power-platform-fundamentals/) · [Guía de estudio](https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/pl-900)
-* **PL-300 (Meta principal · Power BI Data Analyst Associate):** [Certificación](https://learn.microsoft.com/es-es/credentials/certifications/data-analyst-associate/) · [Guía de estudio](https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/pl-300)
-* **DP-600 (Siguiente · Fabric Analytics Engineer Associate):** [Certificación](https://learn.microsoft.com/es-es/credentials/certifications/fabric-analytics-engineer-associate/) · [Guía de estudio](https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/dp-600)
-* **DP-700 (Avanzado · Fabric Data Engineer Associate):** [Certificación](https://learn.microsoft.com/es-es/credentials/certifications/fabric-data-engineer-associate/) · [Guía de estudio](https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/dp-700)
+### Power BI & Microsoft Fabric
+* **PL-900 (Opcional · Fundamentos):** [Certificación](https://learn.microsoft.com/es-es/credentials/certifications/power-platform-fundamentals/) · [Guía](https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/pl-900)
+* **PL-300 (Power BI Data Analyst Associate):** [Certificación](https://learn.microsoft.com/es-es/credentials/certifications/data-analyst-associate/) · [Guía](https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/pl-300)
+* **DP-600 (Fabric Analytics Engineer Associate):** [Certificación](https://learn.microsoft.com/es-es/credentials/certifications/fabric-analytics-engineer-associate/) · [Guía](https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/dp-600)
+* **DP-700 (Fabric Data Engineer Associate):** [Certificación](https://learn.microsoft.com/es-es/credentials/certifications/fabric-data-engineer-associate/) · [Guía](https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/dp-700)
 
-> **Aviso legal y de derechos de autor:** OtterBI es una guía educativa independiente con contenido original en español. No está afiliado, patrocinado ni avalado por Microsoft Corporation, y **no contiene preguntas filtradas ni copias de exámenes**. Power BI, Microsoft Fabric, PL-900, PL-300, DP-600 y DP-700 son marcas comerciales de Microsoft Corporation.
+> **Aviso legal y de derechos de autor:** OtterOffice es una guía educativa independiente con contenido original en español. No está afiliado, patrocinado ni avalado por Microsoft Corporation y **no incluye preguntas filtradas ni copias de exámenes**. Todas las marcas comerciales pertenecen a Microsoft Corporation.
 
 ---
 
 ## 💻 Instalación y Autoactualizador
 
 ### Usuarios (Windows 10/11)
-1. Descarga **`OtterBI_1.0.0_x64-setup.exe`** desde [Releases](https://github.com/Kurobanyi/OtterBI/releases) (recomendado para recibir actualizaciones automáticas firmadas).
-2. También está disponible **`OtterBI.exe`** (versión portable).
-3. Al abrir la app, OtterBI comprueba automáticamente si hay una nueva versión en GitHub Releases (también puedes pulsar **Buscar actualizaciones** en el pie de página).
+1. Descarga **`OtterOffice_2.0.0_x64-setup.exe`** desde [Releases](https://github.com/Kurobanyi/OtterOffice/releases) (recomendado para recibir actualizaciones automáticas firmadas).
+2. También está disponible **`OtterOffice.exe`** (portable).
+3. Al abrir la app, comprueba automáticamente si hay una nueva versión en GitHub Releases (o pulsa **Buscar actualizaciones** en el pie de página).
 
 ### Compilar desde el código
 ```bash
-git clone https://github.com/Kurobanyi/OtterBI.git
-cd OtterBI
+git clone https://github.com/Kurobanyi/OtterOffice.git
+cd OtterOffice
 cargo install tauri-cli --version "^2" --locked
 cargo tauri build
 ```
