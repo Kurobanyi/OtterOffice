@@ -24,7 +24,7 @@
 2. **🗄️ Microsoft Access** — Bases de datos relacionales, normalización, SQL, formularios, informes y macros.
 3. **📊 Power BI & Microsoft Fabric** — Preparación para **PL-300**, **PL-900**, **DP-600** y **DP-700**.
 
-Al iniciar la app te pregunta **`¿Qué quieres aprender hoy, {tu nombre}?`** para llevarte directo a tu ruta preferida. Todo funciona **100% local** y con contenido original en español.
+Al iniciar la app te pregunta **`¿Qué quieres aprender hoy, {tu nombre}?`** para llevarte directo a tu ruta preferida. Todo el contenido funciona **sin internet** con material original en español; la app únicamente se conecta a **GitHub Releases** para buscar actualizaciones firmadas con Minisign, y los enlaces de certificación abren páginas públicas oficiales de Microsoft Learn en tu navegador.
 
 | Componente | Función |
 |---|---|
@@ -77,7 +77,7 @@ Buscador instantáneo con filtro por área (**Office · Access · Power BI**), s
 * **DP-600 (Fabric Analytics Engineer Associate):** [Certificación](https://learn.microsoft.com/es-es/credentials/certifications/fabric-analytics-engineer-associate/) · [Guía](https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/dp-600)
 * **DP-700 (Fabric Data Engineer Associate):** [Certificación](https://learn.microsoft.com/es-es/credentials/certifications/fabric-data-engineer-associate/) · [Guía](https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/dp-700)
 
-> **Aviso legal y de derechos de autor:** OtterOffice es una guía educativa independiente con contenido original en español. No está afiliado, patrocinado ni avalado por Microsoft Corporation y **no incluye preguntas filtradas ni copias de exámenes**. Todas las marcas comerciales pertenecen a Microsoft Corporation.
+> **Aviso legal y de derechos de autor:** OtterOffice es una guía educativa independiente con contenido original en español. **No está afiliado, patrocinado ni avalado por Microsoft Corporation** y **no incluye preguntas filtradas ni copias de exámenes**. Microsoft, Windows, Office, Word, Excel, PowerPoint, Outlook, Teams, OneDrive, Access, Power BI, Microsoft Fabric y Microsoft Learn son marcas comerciales de Microsoft Corporation.
 
 ---
 
@@ -86,7 +86,9 @@ Buscador instantáneo con filtro por área (**Office · Access · Power BI**), s
 ### Usuarios (Windows 10/11)
 1. Descarga **`OtterOffice_2.0.0_x64-setup.exe`** desde [Releases](https://github.com/Kurobanyi/OtterOffice/releases) (recomendado para recibir actualizaciones automáticas firmadas).
 2. También está disponible **`OtterOffice.exe`** (portable).
-3. Al abrir la app, comprueba automáticamente si hay una nueva versión en GitHub Releases (o pulsa **Buscar actualizaciones** en el pie de página).
+3. Al abrir la app, comprueba automáticamente si hay una nueva versión en GitHub Releases verificando firma **Minisign** (o pulsa **Buscar actualizaciones** en el pie de página).
+
+> **Aviso de SmartScreen:** al no contar con firma EV/OV comercial, Windows puede mostrar «Editor desconocido» al ejecutar el instalador. Verifica la integridad antes de abrirlo.
 
 ### Compilar desde el código
 ```bash
