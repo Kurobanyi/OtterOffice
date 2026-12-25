@@ -4,7 +4,7 @@ Todos los cambios notables de **OtterOffice** se documentan en este archivo.
 
 El formato sigue la convención de [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones siguen [Versionado Semántico](https://semver.org/lang/es/).
 
-## [Unreleased]
+## [v2.3.0] - 2026-12-25
 
 ### Agregado
 - **Interfaz en 10 idiomas (`OTTER_I18N`):** soporte de cabecera para `Español`, `English`, `Português`, `Français`, `Deutsch`, `Italiano`, `日本語`, `中文`, `Lietuvių` y `हिन्दी`, guardado en `otter_office_lang_v1` con aviso sutil cuando se elige un idioma distinto de `es` (contenido educativo en español).
