@@ -64,10 +64,14 @@ Buscador instantáneo con filtro por área (**Office · Access · Power BI**), s
 * **Barra de progreso superior**, **timbre suave** (Web Audio API) y **perfil local** con **30 avatares** seleccionables.
 * **Constancia de estudio personal:** al completar todos los módulos de una ruta (`Office`, `Access` o `Power BI & Fabric`) aparece el botón **Descargar constancia**, que genera un archivo `.html` autocontenido e imprimible (CSS `@page`/`@media print`, fecha local, nombre escapado, sin recursos externos ni logos de Microsoft). Incluye el aviso *«Constancia de estudio personal. No es una certificación oficial y no está avalada por Microsoft Corporation.»*
 * **Respaldo local (`Exportar progreso` / `Importar progreso`):** descarga y restaura `otter_office_progress_v1` en un archivo `OtterOffice-progreso-AAAA-MM-DD.json` (`formato: 1`), con límite de 10 MB, validación estricta de tipos, compatibilidad con respaldos sin `stats` o con IDs de módulos antiguos (los IDs desconocidos se ignoran conservando los válidos) y confirmación antes de reemplazar.
+* **Reportar error en una pregunta:** cada pregunta (Reto Diario, Repaso y quizzes de módulos) incluye un enlace **«Reportar error en esta pregunta»** que abre un issue pre-rellenado en GitHub (requiere cuenta de GitHub).
+* **Validación automática de preguntas en CI (`scripts/validate-questions.mjs`):** el workflow de release falla automáticamente si existen preguntas duplicadas, índices `ans` inválidos, opciones vacías, bancos incompletos o si la opción correcta es estrictamente la más larga en más del 40 % de las preguntas.
 
 ---
 
 ## 🎓 Certificaciones oficiales (Microsoft Learn)
+
+> **Verificado en diciembre de 2026.**
 
 ### Office & Access (MOS)
 * **MO-110 · Word (M365 Apps):** [Página oficial del examen](https://learn.microsoft.com/es-es/credentials/certifications/exams/mo-110/)
