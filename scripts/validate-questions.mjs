@@ -8,6 +8,8 @@ const htmlPath = path.resolve(__dirname, "..", "app-ui", "index.html");
 const html = fs.readFileSync(htmlPath, "utf8");
 
 const MAX_LONGEST_RATIO = 0.40;
+const MAX_SHORTEST_RATIO = 0.40;
+const MAX_TAIL4_REPEAT = 5;
 const EXPECTED_DAILY_MIN = 310;
 const EXPECTED_MODULES_MIN = 32;
 
@@ -28,14 +30,27 @@ const modules = JSON.parse(modsMatch[1]);
 
 let failed = false;
 
+function lastFourWords(text) {
+  const words = text
+    .toLowerCase()
+    .replace(/[.,;:!?¿¡"'()\[\]{}«»]/g, "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (words.length < 4) return null;
+  return words.slice(-4).join(" ");
+}
+
 function checkBank(name, items, minCount) {
   const errors = [];
   if (!Array.isArray(items) || items.length < minCount) {
     errors.push(`banco incompleto: ${Array.isArray(items) ? items.length : 0} (mínimo ${minCount})`);
   }
   const seen = new Set();
+  const tail4Counts = new Map();
   let duplicates = 0;
   let longestCount = 0;
+  let shortestCount = 0;
   const list = Array.isArray(items) ? items : [];
 
   for (let i = 0; i < list.length; i++) {
@@ -63,20 +78,42 @@ function checkBank(name, items, minCount) {
     }
     const lens = q.opts.map((o) => o.trim().length);
     const maxLen = Math.max(...lens);
+    const minLen = Math.min(...lens);
     const correctLen = lens[q.ans];
     if (correctLen === maxLen && lens.filter((l) => l === maxLen).length === 1) {
       longestCount++;
     }
+    if (correctLen === minLen && lens.filter((l) => l === minLen).length === 1) {
+      shortestCount++;
+    }
+    for (let oi = 0; oi < q.opts.length; oi++) {
+      if (oi === q.ans) continue;
+      const tail = lastFourWords(q.opts[oi]);
+      if (tail) tail4Counts.set(tail, (tail4Counts.get(tail) || 0) + 1);
+    }
   }
 
-  const ratio = list.length ? longestCount / list.length : 0;
-  const pct = (ratio * 100).toFixed(1);
-  if (ratio > MAX_LONGEST_RATIO) {
-    errors.push(`la correcta es estrictamente la más larga en ${pct}% (${longestCount}/${list.length}), máximo permitido ${MAX_LONGEST_RATIO * 100}%`);
+  const ratioLong = list.length ? longestCount / list.length : 0;
+  const ratioShort = list.length ? shortestCount / list.length : 0;
+  const pctLong = (ratioLong * 100).toFixed(1);
+  const pctShort = (ratioShort * 100).toFixed(1);
+  if (ratioLong > MAX_LONGEST_RATIO) {
+    errors.push(`la correcta es estrictamente la más larga en ${pctLong}% (${longestCount}/${list.length}), máximo permitido ${MAX_LONGEST_RATIO * 100}%`);
+  }
+  if (ratioShort > MAX_SHORTEST_RATIO) {
+    errors.push(`la correcta es estrictamente la más corta en ${pctShort}% (${shortestCount}/${list.length}), máximo permitido ${MAX_SHORTEST_RATIO * 100}%`);
+  }
+
+  const repeatedTails = [...tail4Counts.entries()]
+    .filter(([, count]) => count > MAX_TAIL4_REPEAT)
+    .sort((a, b) => b[1] - a[1]);
+  if (repeatedTails.length > 0) {
+    errors.push(`${repeatedTails.length} finales de 4 palabras se repiten más de ${MAX_TAIL4_REPEAT} veces en distractores (máx: "${repeatedTails[0][0]}" = ${repeatedTails[0][1]}x)`);
+    repeatedTails.slice(0, 8).forEach(([tail, count]) => errors.push(`  final repetido (${count}x): "${tail}"`));
   }
 
   const status = errors.length === 0 ? "OK" : "FAIL";
-  console.log(`[${status}] ${name}: ${list.length} preguntas | duplicadas: ${duplicates} | correcta más larga: ${longestCount} (${pct}%)`);
+  console.log(`[${status}] ${name}: ${list.length} preguntas | duplicadas: ${duplicates} | más larga: ${longestCount} (${pctLong}%) | más corta: ${shortestCount} (${pctShort}%) | finales >${MAX_TAIL4_REPEAT}x: ${repeatedTails.length}`);
   if (errors.length > 0) {
     failed = true;
     errors.slice(0, 15).forEach((e) => console.error(`  - ${e}`));
