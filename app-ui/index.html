@@ -242,6 +242,10 @@ a { color: var(--teal); }
   .weak-point-row { grid-template-columns: 1fr auto; }
   .weak-point-bar { grid-column: 1 / -1; order: 3; }
 }
+.cert-banner { margin-bottom: 1rem; padding: 0.95rem 1.15rem; border-radius: var(--radius-md); border: 1px solid var(--moss); background: var(--bg-surface); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.cert-banner[hidden] { display: none; }
+.cert-banner-text strong { display: block; font-size: 0.98rem; color: var(--ink-primary); }
+.cert-banner-text span { font-size: 0.85rem; color: var(--ink-secondary); }
 
 .cheat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-top: 0.85rem; }
 .cheat-card { background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: var(--radius-md); padding: 0.92rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; }
@@ -384,6 +388,7 @@ a { color: var(--teal); }
               <button type="button" class="btn btn-teal" id="btn-jump-daily-area">Ir al reto diario de esta área (10 hoy) →</button>
             </div>
           </div>
+          <div id="area-cert-banner" class="cert-banner" hidden aria-live="polite"></div>
           <div class="modules-grid" id="modules-grid"></div>
         </section>
       </section>
@@ -701,7 +706,7 @@ window.OTTER_DAILY = {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress)); } catch (_) {}
   }
   function escapeHtml(t) {
-    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   // --- Timbre suave ---
@@ -881,10 +886,227 @@ window.OTTER_DAILY = {
     bi: ["Módulos de Power BI y Fabric (16)", "Preparación completa para PL-300 y las certificaciones DP-600 y DP-700."]
   };
 
+  const AREA_CERT_LABELS = {
+    office: "Ruta Office",
+    access: "Ruta Access",
+    bi: "Ruta Power BI & Fabric"
+  };
+
+  function formatLocalDateHuman(d = new Date()) {
+    const months = [
+      "enero", "febrero", "marzo", "abril", "mayo", "junio",
+      "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+    ];
+    return `${d.getDate()} de ${months[d.getMonth()]} de ${d.getFullYear()}`;
+  }
+
+  function formatLocalDateFile(d = new Date()) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function buildCertificateHtml(area, opts = {}) {
+    const now = opts.date || new Date();
+    const rawName = (opts.name !== undefined ? opts.name : (state.progress.user_name || "")).trim();
+    const studentName = escapeHtml(rawName || "Estudiante");
+    const routeTitle = escapeHtml(AREA_CERT_LABELS[area] || area);
+    const areaMods = (opts.modules || window.OTTER_MODULES).filter((m) => m.area === area);
+    const itemsHtml = areaMods
+      .map((m) => `<li>${escapeHtml(m.title)}</li>`)
+      .join("\n        ");
+    const issueDate = escapeHtml(formatLocalDateHuman(now));
+
+    return `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constancia · ${routeTitle} · OtterOffice</title>
+  <style>
+    @page { size: A4 landscape; margin: 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem;
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f4f1ea;
+      color: #1f2937;
+    }
+    .sheet {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 8px solid #1e3a5f;
+      outline: 2px solid #c27803;
+      outline-offset: -14px;
+      padding: 2.5rem 3rem;
+      text-align: center;
+    }
+    .brand {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #1e3a5f;
+      margin: 0 0 0.75rem;
+    }
+    h1 {
+      font-size: 2.1rem;
+      margin: 0 0 0.5rem;
+      color: #111827;
+    }
+    .subtitle {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.98rem;
+      color: #4b5563;
+      margin: 0 0 1.4rem;
+    }
+    .student {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e3a5f;
+      border-bottom: 2px solid #c27803;
+      display: inline-block;
+      padding: 0 1.2rem 0.25rem;
+      margin: 0.25rem 0 1.1rem;
+    }
+    .route {
+      font-size: 1.2rem;
+      margin: 0 0 1.25rem;
+      color: #1f2937;
+    }
+    .mods-box {
+      text-align: left;
+      max-width: 720px;
+      margin: 0 auto 1.5rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background: #fafaf9;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.88rem;
+    }
+    .mods-box h2 {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #374151;
+      margin: 0 0 0.5rem;
+    }
+    .mods-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.25rem 1rem;
+    }
+    .date {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+      color: #374151;
+      margin: 0 0 1rem;
+    }
+    .disclaimer {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      color: #6b7280;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 0.85rem;
+      margin: 1rem 0 0;
+      line-height: 1.45;
+    }
+    .actions {
+      text-align: center;
+      margin-top: 1.25rem;
+    }
+    .btn-print {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.65rem 1.4rem;
+      border: none;
+      border-radius: 6px;
+      background: #1e3a5f;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .sheet { border-width: 6px; max-width: none; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <p class="brand">OtterOffice · Estudio Local</p>
+    <h1>Constancia de estudio</h1>
+    <p class="subtitle">Se otorga la presente constancia personal a</p>
+    <div class="student">${studentName}</div>
+    <p class="route">por completar todos los módulos de la <strong>${routeTitle}</strong> (${areaMods.length} módulos).</p>
+    <section class="mods-box">
+      <h2>Módulos completados</h2>
+      <ul>
+        ${itemsHtml}
+      </ul>
+    </section>
+    <p class="date">Fecha de emisión: ${issueDate}</p>
+    <p class="disclaimer">Constancia de estudio personal. No es una certificación oficial y no está avalada por Microsoft Corporation.</p>
+  </main>
+  <div class="actions no-print">
+    <button type="button" class="btn-print" id="btn-print-cert">Imprimir o guardar como PDF</button>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById("btn-print-cert");
+      if (btn) btn.addEventListener("click", function () { window.print(); });
+    })();
+  <\/script>
+</body>
+</html>`;
+  }
+
+  function downloadCertificate(area) {
+    const html = buildCertificateHtml(area);
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `OtterOffice-constancia-${area}-${formatLocalDateFile()}.html`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function renderAreaCertBanner(area) {
+    const banner = $("area-cert-banner");
+    if (!banner) return;
+    const areaMods = window.OTTER_MODULES.filter((m) => m.area === area);
+    const allDone = areaMods.length > 0 && areaMods.every((m) => state.progress.completed_modules.includes(m.id));
+    if (!allDone) {
+      banner.hidden = true;
+      banner.innerHTML = "";
+      return;
+    }
+    banner.hidden = false;
+    banner.innerHTML = `<div class="cert-banner-text">
+      <strong>¡${escapeHtml(AREA_CERT_LABELS[area] || area)} completada!</strong>
+      <span>Descarga tu constancia de estudio personal en formato HTML imprimible.</span>
+    </div>`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-primary";
+    btn.textContent = "Descargar constancia";
+    btn.addEventListener("click", () => downloadCertificate(area));
+    banner.appendChild(btn);
+  }
+
   function renderModules() {
     const [heading, sub] = AREA_TITLES[state.area];
     $("modules-heading").textContent = heading;
     $("modules-sub").textContent = sub;
+    renderAreaCertBanner(state.area);
 
     const areaMods = window.OTTER_MODULES.filter((m) => m.area === state.area);
     const tracks = ["all", ...new Set(areaMods.map((m) => m.track))];
