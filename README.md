@@ -1,10 +1,10 @@
 <div align="center">
   <img src="static/img/otteroffice-logo-square.png" alt="OtterOffice" width="160" height="160" />
-  <h1>OtterOffice v2.1</h1>
-  <p><strong>Aplicación de escritorio local para aprender la lógica de Microsoft Office, Access, Power BI y Fabric, con 930 retos diarios (310 por área), certificaciones oficiales y autoactualizador</strong></p>
+  <h1>OtterOffice v2.2</h1>
+  <p><strong>Aplicación de escritorio local para aprender la lógica de Microsoft Office, Access, Power BI y Fabric, con 930 retos diarios (310 por área), simulacros cronometrados, laboratorio offline, certificaciones oficiales y autoactualizador</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Version-2.1.0-informational" alt="Version 2.1.0" />
+    <img src="https://img.shields.io/badge/Version-2.2.0-informational" alt="Version 2.2.0" />
     <img src="https://img.shields.io/badge/Tauri%20v2-Desktop-orange?logo=tauri&logoColor=white" alt="Tauri v2 Desktop" />
     <img src="https://img.shields.io/badge/M%C3%B3dulos-32%20(Office%20%7C%20Access%20%7C%20BI)-4C57D4" alt="32 Módulos" />
     <img src="https://img.shields.io/badge/Reto%20Diario-930%20Preguntas%20(3%C3%97310)-0F5C6E" alt="930 Preguntas" />
@@ -28,7 +28,7 @@ Al iniciar la app te pregunta **`¿Qué quieres aprender hoy, {tu nombre}?`** pa
 
 | Componente | Función |
 |---|---|
-| `app-ui/index.html` | Interfaz completa (selector inicial, lógica por área, 32 módulos, 930 retos diarios en 3 bancos independientes de 310, 80 comandos/atajos, enlaces oficiales Microsoft Learn, 30 avatares, 3 temas visuales y cliente del autoactualizador). |
+| `app-ui/index.html` | Interfaz completa (selector inicial, lógica por área, 32 módulos, 930 retos diarios en 3 bancos independientes de 310, simulacros cronometrados, laboratorio offline de Excel/SQL, hoja rápida buscable, notas/marcadores por pregunta, 80 comandos/atajos, enlaces oficiales Microsoft Learn, 30 avatares, 3 temas visuales y cliente del autoactualizador). |
 | `src-tauri/` | Aplicación nativa de escritorio en **Rust + Tauri v2** con `tauri-plugin-updater` firmado con Minisign. |
 | `.github/workflows/release-windows.yml` | Compilación, firma del instalador NSIS y publicación automática de `latest.json` en cada tag `v*`. |
 
@@ -55,6 +55,14 @@ Tres bancos **separados**:
 Cada área lleva su propia racha, explicación inmediata, `+10 XP` por acierto y `+25 XP` de bono diario.
 * **Repaso de errores por área:** cada pregunta fallada en el reto diario se guarda de forma independiente en su área (`office`, `access` o `bi`) para el día siguiente y se activa desde el botón **Repasar (N)**. Cada sesión muestra hasta 10 preguntas pendientes (las más atrasadas primero) con opciones mezcladas y sin afectar XP ni racha diaria: al acertar avanza `+3 días` → `+7 días` → se elimina de la cola; al fallar reinicia a `+1 día`. Los respaldos anteriores sin `repaso` siguen siendo compatibles al importar.
 * **Puntos débiles por área y tema:** el panel inferior del Reto Diario muestra el porcentaje de acierto por tema del área seleccionada (`TRACK_LABELS`), ordenado del más bajo al más alto. Solo cuenta las respuestas del Reto Diario (no del repaso); si un tema tiene menos de 5 respuestas aparece al final como *«Aún sin datos suficientes»*.
+* **Simulacro de certificación cronometrado por área:** desde el Reto Diario, el botón **Simulacro (30 preguntas · 25 min)** lanza una sesión aleatoria del área activa (`office`, `access`, `bi`) con opciones mezcladas (conservando `oi`), cronómetro en vivo `MM:SS` (alerta visual `<2 min` y cierre automático al llegar a `00:00`), resultado con puntaje, porcentaje, estado aprobado (`≥70%`), tiempo usado, desglose por tema y repaso solo de errores. No altera la racha ni las 10 diarias.
+* **Notas personales y marcadores por pregunta:** en el Reto Diario, Repaso y Simulacro puedes marcar preguntas con estrella (`★`) y añadir notas breves (`progress.marcadas[area][q]` y `progress.notas[area][q]`), consultarlas desde **Marcadas y notas (N)** en el área activa, e importar respaldos antiguos sin esos campos.
+
+### 🧪 Laboratorio offline y hoja de referencia rápida
+Accesible desde la pestaña **Laboratorio** en la navegación principal, 100 % local y sin `eval`:
+* **Fórmulas Excel (6 ejercicios):** `SUMA`, `PROMEDIO`, `SI`, `CONTAR.SI`, `BUSCARV`/`BUSCARX` y `MAX`/`MIN` sobre una tabla de ejemplo en pantalla, aceptando fórmulas en español o inglés y separadores `;` o `,`.
+* **SQL Access (5 ejercicios):** `SELECT`, `WHERE`, `ORDER BY`, `GROUP BY` e `INNER JOIN` sobre `Clientes` y `Pedidos` con validación determinista y vista de la tabla de resultados esperada.
+* **Atajos y fórmulas (42 entradas buscables):** referencia rápida de **Excel**, **Word**, **Access** y **Power BI (DAX)** con búsqueda insensible a mayúsculas y tildes, filtro por aplicación y botón **Copiar**.
 
 ### 🛠️ 80 Comandos, fórmulas y atajos
 Buscador instantáneo con filtro por área (**Office · Access · Power BI**), subcategoría y botón **Copiar**.
@@ -92,7 +100,7 @@ Buscador instantáneo con filtro por área (**Office · Access · Power BI**), s
 ## 💻 Instalación y Autoactualizador
 
 ### Usuarios (Windows 10/11)
-1. Descarga **`OtterOffice_2.1.0_x64-setup.exe`** desde [Releases](https://github.com/Kurobanyi/OtterOffice/releases) (recomendado para recibir actualizaciones automáticas firmadas).
+1. Descarga **`OtterOffice_2.2.0_x64-setup.exe`** desde [Releases](https://github.com/Kurobanyi/OtterOffice/releases) (recomendado para recibir actualizaciones automáticas firmadas).
 2. También está disponible **`OtterOffice.exe`** (portable).
 3. Al abrir la app, comprueba automáticamente si hay una nueva versión en GitHub Releases verificando firma **Minisign** (o pulsa **Buscar actualizaciones** en el pie de página).
 

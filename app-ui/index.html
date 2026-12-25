@@ -302,6 +302,67 @@ a { color: var(--teal); }
   .area-switcher, .welcome-grid, .logic-grid, .modules-grid { grid-template-columns: 1fr; }
   .avatar-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+/* --- Simulacro, Notas/Marcadas y Laboratorio v2.2.0 --- */
+#btn-sim-start[hidden], #btn-notas-toggle[hidden] { display: none; }
+.sim-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem; }
+.sim-head-sticky { position: sticky; top: 68px; z-index: 15; border-color: var(--teal); box-shadow: var(--shadow-card); }
+.sim-timer { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 800; padding: 0.28rem 0.72rem; border-radius: 999px; background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal); }
+.sim-timer.warn { background: var(--brick-soft); color: var(--brick); border-color: var(--brick); }
+.sim-summary { border-left: 5px solid var(--moss); }
+.sim-summary.fail { border-left-color: var(--brick); }
+.sim-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; margin: 0.85rem 0 1rem; }
+.sim-kpi { background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: var(--radius-sm); padding: 0.68rem 0.85rem; }
+.sim-kpi span { display: block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); }
+.sim-kpi strong { display: block; font-size: 1.25rem; color: var(--ink-primary); font-family: var(--font-mono); }
+.sim-badge { display: inline-block; padding: 0.2rem 0.62rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; }
+.sim-badge.pass { background: var(--moss-soft); color: var(--moss); border: 1px solid var(--moss); }
+.sim-badge.fail { background: var(--brick-soft); color: var(--brick); border: 1px solid var(--brick); }
+
+.q-meta-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.65rem; padding-top: 0.5rem; border-top: 1px dashed var(--border-warm); }
+.q-meta-btn { border: 1px solid var(--border-warm); background: var(--bg-surface); color: var(--ink-secondary); border-radius: 999px; padding: 0.22rem 0.64rem; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+.q-meta-btn:hover { border-color: var(--accent); color: var(--ink-primary); }
+.q-meta-btn.starred { border-color: var(--amber); background: var(--amber-soft); color: var(--amber); }
+.q-meta-btn.has-note { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+.q-note-editor { margin-top: 0.5rem; padding: 0.65rem 0.75rem; background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: var(--radius-sm); display: grid; gap: 0.45rem; }
+.q-note-editor[hidden] { display: none; }
+.q-note-editor textarea { width: 100%; min-height: 62px; resize: vertical; padding: 0.48rem 0.6rem; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg-paper); color: var(--ink-primary); font-family: var(--font-body); font-size: 0.85rem; }
+.q-note-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+
+.bookmarks-panel { margin-bottom: 1rem; padding: 1rem 1.15rem; background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: var(--radius-md); }
+.bookmarks-panel[hidden] { display: none; }
+.bookmark-item { padding: 0.7rem 0.85rem; border: 1px solid var(--border-warm); border-radius: var(--radius-sm); background: var(--bg-inset); margin-top: 0.6rem; display: grid; gap: 0.35rem; }
+.bookmark-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; }
+.bookmark-item-q { margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--ink-primary); }
+.bookmark-item-note { margin: 0; font-size: 0.84rem; color: var(--ink-secondary); white-space: pre-wrap; padding: 0.4rem 0.6rem; background: var(--bg-surface); border-left: 3px solid var(--teal); border-radius: 4px; }
+
+.lab-data-grid { display: grid; gap: 0.9rem; margin-bottom: 1rem; }
+.lab-data-grid.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lab-table-wrap { background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: var(--radius-md); padding: 0.85rem 1rem; overflow-x: auto; }
+.lab-table-title { margin: 0 0 0.5rem; font-size: 0.84rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); font-family: var(--font-mono); }
+.lab-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; font-family: var(--font-mono); }
+.lab-table th, .lab-table td { border: 1px solid var(--border-warm); padding: 0.34rem 0.55rem; text-align: left; }
+.lab-table th { background: var(--bg-inset); color: var(--ink-primary); font-weight: 700; }
+.lab-table td.col-idx { background: var(--bg-inset); color: var(--ink-muted); font-weight: 700; text-align: center; width: 2.2rem; }
+.lab-ex-card { background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: var(--radius-md); padding: 1rem 1.15rem; margin-bottom: 0.85rem; box-shadow: var(--shadow-card); }
+.lab-ex-card.solved { border-color: var(--moss); }
+.lab-ex-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+.lab-ex-tag { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; padding: 0.14rem 0.52rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); text-transform: uppercase; }
+.lab-ex-card.solved .lab-ex-tag { background: var(--moss-soft); color: var(--moss); }
+.lab-ex-prompt { margin: 0 0 0.65rem; font-size: 0.92rem; color: var(--ink-primary); }
+.lab-input-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: stretch; }
+.lab-input { flex: 1; min-width: 220px; font-family: var(--font-mono); font-size: 0.86rem; padding: 0.52rem 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--editor-bg); color: var(--editor-ink); }
+.lab-textarea { width: 100%; min-height: 76px; resize: vertical; font-family: var(--font-mono); font-size: 0.84rem; padding: 0.55rem 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--editor-bg); color: var(--editor-ink); margin-bottom: 0.5rem; }
+.lab-feedback { margin-top: 0.55rem; padding: 0.55rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.85rem; }
+.lab-feedback[hidden] { display: none; }
+.lab-feedback.ok { background: var(--moss-soft); color: var(--moss); border: 1px solid var(--moss); }
+.lab-feedback.err { background: var(--brick-soft); color: var(--brick); border: 1px solid var(--brick); }
+.lab-sol-box { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); background: var(--bg-inset); border: 1px dashed var(--border-strong); font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-primary); }
+.lab-sol-box[hidden] { display: none; }
+.lab-result-wrap { margin-top: 0.6rem; overflow-x: auto; }
+@media (max-width: 760px) {
+  .sim-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab-data-grid.two-col { grid-template-columns: 1fr; }
+}
     </style>
   </head>
   <body>
@@ -328,6 +389,7 @@ a { color: var(--teal); }
           <button type="button" class="nav-btn active" data-view="home" id="nav-home">Ruta</button>
           <button type="button" class="nav-btn" data-view="daily" id="nav-daily">Reto diario</button>
           <button type="button" class="nav-btn" data-view="commands" id="nav-commands">Comandos</button>
+          <button type="button" class="nav-btn" data-view="lab" id="nav-lab">Laboratorio</button>
           <button type="button" class="nav-btn" data-view="certs" id="nav-certs">Certificaciones</button>
         </nav>
 
@@ -421,8 +483,11 @@ a { color: var(--teal); }
             <span class="xp-pill" id="daily-progress-pill">0/10 hoy</span>
             <span class="module-counter" id="daily-streak-pill">Racha: 0 días</span>
             <button type="button" class="btn btn-secondary" id="btn-repaso-start" disabled>Repasar (0)</button>
+            <button type="button" class="btn btn-teal" id="btn-sim-start">Simulacro (30 preguntas · 25 min)</button>
+            <button type="button" class="btn btn-secondary" id="btn-notas-toggle">Marcadas y notas (0)</button>
           </div>
         </div>
+        <div id="daily-bookmarks-panel" class="bookmarks-panel" hidden aria-live="polite"></div>
         <div id="daily-questions-container"></div>
         <div id="daily-weak-points" class="weak-points-panel" aria-live="polite"></div>
       </section>
@@ -443,6 +508,21 @@ a { color: var(--teal); }
           <div class="filter-bar" id="cmd-filters"></div>
         </div>
         <div class="cheat-grid" id="cmd-grid"></div>
+      </section>
+
+      <!-- Vista Laboratorio offline -->
+      <section id="view-lab" class="view">
+        <div class="section-head">
+          <p class="eyebrow">Práctica offline sin dependencias · Fórmulas, SQL y atajos</p>
+          <h1>Laboratorio práctico</h1>
+          <p>Practica fórmulas de Excel en español o inglés, consultas SQL de Access y consulta una hoja rápida buscable de atajos y fórmulas clave.</p>
+          <div class="filter-bar" id="lab-tabs" role="tablist" aria-label="Pestañas del laboratorio">
+            <button type="button" class="chip active" data-lab-tab="excel">Fórmulas Excel (6)</button>
+            <button type="button" class="chip" data-lab-tab="sql">SQL Access (5)</button>
+            <button type="button" class="chip" data-lab-tab="quickref">Atajos y fórmulas</button>
+          </div>
+        </div>
+        <div id="lab-content"></div>
       </section>
 
       <!-- Vista Certificaciones oficiales -->
@@ -511,7 +591,7 @@ a { color: var(--teal); }
       <div class="footer-inner">
         <p><strong>OtterOffice</strong> · Guía local de Microsoft Office, Access, Power BI y Fabric.</p>
         <div class="footer-actions">
-          <span class="app-version-label" id="app-version-label">v2.1.0</span>
+          <span class="app-version-label" id="app-version-label">v2.2.0</span>
           <button type="button" class="btn-link" id="btn-check-updates">Buscar actualizaciones</button>
           <button type="button" class="btn-link" id="btn-export-progress">Exportar progreso</button>
           <button type="button" class="btn-link" id="btn-import-progress">Importar progreso</button>
@@ -626,6 +706,49 @@ window.OTTER_DAILY = {
     return out;
   }
 
+  function sanitizeNotasMap(raw, strict) {
+    if (!isPlainObject(raw)) {
+      if (strict) throw new Error("'notas' debe ser un objeto válido.");
+      return {};
+    }
+    const out = {};
+    for (const key of Object.keys(raw)) {
+      if (BAD_KEYS.has(key)) {
+        if (strict) throw new Error("'notas' contiene una clave no permitida.");
+        continue;
+      }
+      const val = raw[key];
+      if (typeof val !== "string") {
+        if (strict) throw new Error("'notas' contiene una nota que no es texto.");
+        continue;
+      }
+      const trimmed = val.trim().slice(0, 500);
+      if (trimmed) out[key] = trimmed;
+    }
+    return out;
+  }
+
+  function sanitizeMarcadasMap(raw, strict) {
+    if (!isPlainObject(raw)) {
+      if (strict) throw new Error("'marcadas' debe ser un objeto válido.");
+      return {};
+    }
+    const out = {};
+    for (const key of Object.keys(raw)) {
+      if (BAD_KEYS.has(key)) {
+        if (strict) throw new Error("'marcadas' contiene una clave no permitida.");
+        continue;
+      }
+      const val = raw[key];
+      if (typeof val !== "boolean") {
+        if (strict) throw new Error("'marcadas' contiene un valor no booleano.");
+        continue;
+      }
+      if (val) out[key] = true;
+    }
+    return out;
+  }
+
   function emptyDaily() { return { date: "", answered: {}, bonus_awarded: false, streak: 0, last_completed_date: "" }; }
   function defaultProgress() {
     return {
@@ -639,7 +762,9 @@ window.OTTER_DAILY = {
       last_area: "office",
       daily: { office: emptyDaily(), access: emptyDaily(), bi: emptyDaily() },
       repaso: { office: {}, access: {}, bi: {} },
-      stats: { office: {}, access: {}, bi: {} }
+      stats: { office: {}, access: {}, bi: {} },
+      notas: { office: {}, access: {}, bi: {} },
+      marcadas: { office: {}, access: {}, bi: {} }
     };
   }
   function loadProgress() {
@@ -649,6 +774,8 @@ window.OTTER_DAILY = {
       const d = p.daily && typeof p.daily === "object" ? p.daily : {};
       const r = isPlainObject(p.repaso) ? p.repaso : {};
       const s = isPlainObject(p.stats) ? p.stats : {};
+      const n = isPlainObject(p.notas) ? p.notas : {};
+      const m = isPlainObject(p.marcadas) ? p.marcadas : {};
       const norm = (x) => x && typeof x === "object" ? {
         date: typeof x.date === "string" ? x.date : "",
         answered: x.answered && typeof x.answered === "object" ? x.answered : {},
@@ -675,6 +802,16 @@ window.OTTER_DAILY = {
           office: sanitizeStatsMap(s.office, false),
           access: sanitizeStatsMap(s.access, false),
           bi: sanitizeStatsMap(s.bi, false)
+        },
+        notas: {
+          office: sanitizeNotasMap(n.office, false),
+          access: sanitizeNotasMap(n.access, false),
+          bi: sanitizeNotasMap(n.bi, false)
+        },
+        marcadas: {
+          office: sanitizeMarcadasMap(m.office, false),
+          access: sanitizeMarcadasMap(m.access, false),
+          bi: sanitizeMarcadasMap(m.bi, false)
         }
       };
     } catch (_) { return defaultProgress(); }
@@ -689,6 +826,22 @@ window.OTTER_DAILY = {
     repasoArea: "office",
     repasoQueue: [],
     repasoAnswers: {},
+    simActive: false,
+    simArea: "office",
+    simQuestions: [],
+    simAnswers: {},
+    simFinished: false,
+    simOnlyErrors: false,
+    simRemainingSec: 1500,
+    simUsedSec: 0,
+    simTimerId: null,
+    simAutoFinished: false,
+    bookmarksOpen: false,
+    labTab: "excel",
+    labExcelSolved: {},
+    labSqlSolved: {},
+    quickrefApp: "Todas",
+    quickrefQuery: "",
     cmdArea: "all",
     cmdCat: "Todos",
     activeModule: null,
@@ -876,6 +1029,7 @@ window.OTTER_DAILY = {
     const nb = $(`nav-${name}`); if (nb) nb.classList.add("active");
     if (name === "daily") renderDailyQuiz();
     if (name === "commands") renderCommands();
+    if (name === "lab") renderLab();
     if (name === "certs") renderCerts();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -1265,6 +1419,627 @@ window.OTTER_DAILY = {
     }
     return h >>> 0;
   }
+  function ensureNotesMaps(area) {
+    if (!isPlainObject(state.progress.notas)) state.progress.notas = { office: {}, access: {}, bi: {} };
+    if (!isPlainObject(state.progress.notas[area])) state.progress.notas[area] = {};
+    if (!isPlainObject(state.progress.marcadas)) state.progress.marcadas = { office: {}, access: {}, bi: {} };
+    if (!isPlainObject(state.progress.marcadas[area])) state.progress.marcadas[area] = {};
+  }
+
+  function getSavedCountForArea(area) {
+    ensureNotesMaps(area);
+    const keys = new Set([
+      ...Object.keys(state.progress.marcadas[area]).filter((k) => !BAD_KEYS.has(k) && state.progress.marcadas[area][k]),
+      ...Object.keys(state.progress.notas[area]).filter((k) => !BAD_KEYS.has(k) && state.progress.notas[area][k])
+    ]);
+    return keys.size;
+  }
+
+  function updateBookmarksButton() {
+    const btn = $("btn-notas-toggle");
+    if (!btn) return;
+    const count = getSavedCountForArea(state.dailyArea);
+    btn.textContent = `Marcadas y notas (${count})`;
+  }
+
+  function renderBookmarksPanel(area) {
+    const panel = $("daily-bookmarks-panel");
+    if (!panel) return;
+    if (!state.bookmarksOpen) {
+      panel.hidden = true;
+      return;
+    }
+    ensureNotesMaps(area);
+    const label = area === "office" ? "Office" : (area === "access" ? "Access" : "Power BI & Fabric");
+    const starredMap = state.progress.marcadas[area];
+    const notesMap = state.progress.notas[area];
+    const keys = Array.from(new Set([
+      ...Object.keys(starredMap).filter((k) => !BAD_KEYS.has(k) && starredMap[k]),
+      ...Object.keys(notesMap).filter((k) => !BAD_KEYS.has(k) && notesMap[k])
+    ]));
+
+    panel.hidden = false;
+    panel.innerHTML = "";
+    const head = document.createElement("div");
+    head.className = "weak-points-head";
+    const h2 = document.createElement("h2");
+    h2.textContent = `Preguntas marcadas y notas · ${label} (${keys.length})`;
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "btn btn-secondary";
+    closeBtn.style.padding = "0.26rem 0.65rem";
+    closeBtn.style.fontSize = "0.78rem";
+    closeBtn.textContent = "Cerrar";
+    closeBtn.addEventListener("click", () => {
+      state.bookmarksOpen = false;
+      renderBookmarksPanel(area);
+    });
+    head.appendChild(h2);
+    head.appendChild(closeBtn);
+    panel.appendChild(head);
+
+    if (keys.length === 0) {
+      const empty = document.createElement("p");
+      empty.style.margin = "0.2rem 0 0";
+      empty.style.fontSize = "0.88rem";
+      empty.style.color = "var(--ink-secondary)";
+      empty.textContent = "Aún no has marcado preguntas ni guardado notas en esta área.";
+      panel.appendChild(empty);
+      return;
+    }
+
+    keys.forEach((qText) => {
+      const item = document.createElement("div");
+      item.className = "bookmark-item";
+      const top = document.createElement("div");
+      top.className = "bookmark-item-head";
+      const qp = document.createElement("p");
+      qp.className = "bookmark-item-q";
+      qp.textContent = `${starredMap[qText] ? "★ " : ""}${qText}`;
+      const actWrap = document.createElement("div");
+      actWrap.style.display = "flex";
+      actWrap.style.gap = "0.35rem";
+      actWrap.style.flexShrink = "0";
+      if (starredMap[qText]) {
+        const unstarBtn = document.createElement("button");
+        unstarBtn.type = "button";
+        unstarBtn.className = "q-meta-btn starred";
+        unstarBtn.textContent = "Quitar ★";
+        unstarBtn.addEventListener("click", () => {
+          delete state.progress.marcadas[area][qText];
+          saveProgress();
+          updateBookmarksButton();
+          renderBookmarksPanel(area);
+        });
+        actWrap.appendChild(unstarBtn);
+      }
+      if (notesMap[qText]) {
+        const delNoteBtn = document.createElement("button");
+        delNoteBtn.type = "button";
+        delNoteBtn.className = "q-meta-btn";
+        delNoteBtn.textContent = "Borrar nota";
+        delNoteBtn.addEventListener("click", () => {
+          delete state.progress.notas[area][qText];
+          saveProgress();
+          updateBookmarksButton();
+          renderBookmarksPanel(area);
+        });
+        actWrap.appendChild(delNoteBtn);
+      }
+      top.appendChild(qp);
+      top.appendChild(actWrap);
+      item.appendChild(top);
+      if (notesMap[qText]) {
+        const np = document.createElement("p");
+        np.className = "bookmark-item-note";
+        np.textContent = notesMap[qText];
+        item.appendChild(np);
+      }
+      panel.appendChild(item);
+    });
+  }
+
+  function createQuestionMetaBar(area, qText) {
+    ensureNotesMaps(area);
+    const wrap = document.createElement("div");
+    const bar = document.createElement("div");
+    bar.className = "q-meta-bar";
+
+    const isStarred = Boolean(state.progress.marcadas[area][qText]);
+    const currentNote = state.progress.notas[area][qText] || "";
+
+    const starBtn = document.createElement("button");
+    starBtn.type = "button";
+    starBtn.className = `q-meta-btn${isStarred ? " starred" : ""}`;
+    starBtn.textContent = isStarred ? "★ Marcada" : "☆ Marcar";
+    starBtn.addEventListener("click", () => {
+      ensureNotesMaps(area);
+      if (state.progress.marcadas[area][qText]) {
+        delete state.progress.marcadas[area][qText];
+        starBtn.classList.remove("starred");
+        starBtn.textContent = "☆ Marcar";
+      } else {
+        state.progress.marcadas[area][qText] = true;
+        starBtn.classList.add("starred");
+        starBtn.textContent = "★ Marcada";
+      }
+      saveProgress();
+      updateBookmarksButton();
+      if (state.bookmarksOpen) renderBookmarksPanel(state.dailyArea);
+    });
+
+    const noteBtn = document.createElement("button");
+    noteBtn.type = "button";
+    noteBtn.className = `q-meta-btn${currentNote ? " has-note" : ""}`;
+    noteBtn.textContent = currentNote ? "📝 Ver nota" : "📝 Nota";
+
+    const editor = document.createElement("div");
+    editor.className = "q-note-editor";
+    editor.hidden = true;
+    const ta = document.createElement("textarea");
+    ta.maxLength = 500;
+    ta.placeholder = "Escribe una nota breve para recordar este concepto...";
+    ta.value = currentNote;
+    const actions = document.createElement("div");
+    actions.className = "q-note-actions";
+
+    const saveBtn = document.createElement("button");
+    saveBtn.type = "button";
+    saveBtn.className = "btn btn-primary";
+    saveBtn.style.padding = "0.26rem 0.65rem";
+    saveBtn.style.fontSize = "0.78rem";
+    saveBtn.textContent = "Guardar nota";
+
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "btn btn-secondary";
+    clearBtn.style.padding = "0.26rem 0.65rem";
+    clearBtn.style.fontSize = "0.78rem";
+    clearBtn.textContent = "Borrar";
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "btn-link";
+    closeBtn.textContent = "Cerrar";
+
+    const statusMsg = document.createElement("span");
+    statusMsg.style.fontSize = "0.78rem";
+    statusMsg.style.color = "var(--moss)";
+
+    saveBtn.addEventListener("click", () => {
+      ensureNotesMaps(area);
+      const val = ta.value.trim().slice(0, 500);
+      if (val) {
+        state.progress.notas[area][qText] = val;
+        noteBtn.classList.add("has-note");
+        noteBtn.textContent = "📝 Ver nota";
+        statusMsg.textContent = "Guardada";
+      } else {
+        delete state.progress.notas[area][qText];
+        noteBtn.classList.remove("has-note");
+        noteBtn.textContent = "📝 Nota";
+        statusMsg.textContent = "Nota eliminada";
+      }
+      saveProgress();
+      updateBookmarksButton();
+      if (state.bookmarksOpen) renderBookmarksPanel(state.dailyArea);
+      setTimeout(() => { statusMsg.textContent = ""; }, 1400);
+    });
+
+    clearBtn.addEventListener("click", () => {
+      ensureNotesMaps(area);
+      ta.value = "";
+      delete state.progress.notas[area][qText];
+      noteBtn.classList.remove("has-note");
+      noteBtn.textContent = "📝 Nota";
+      saveProgress();
+      updateBookmarksButton();
+      if (state.bookmarksOpen) renderBookmarksPanel(state.dailyArea);
+      statusMsg.textContent = "Nota eliminada";
+      setTimeout(() => { statusMsg.textContent = ""; }, 1400);
+    });
+
+    closeBtn.addEventListener("click", () => { editor.hidden = true; });
+    noteBtn.addEventListener("click", () => {
+      editor.hidden = !editor.hidden;
+      if (!editor.hidden) {
+        ensureNotesMaps(area);
+        ta.value = state.progress.notas[area][qText] || "";
+        ta.focus();
+      }
+    });
+
+    actions.appendChild(saveBtn);
+    actions.appendChild(clearBtn);
+    actions.appendChild(closeBtn);
+    actions.appendChild(statusMsg);
+    editor.appendChild(ta);
+    editor.appendChild(actions);
+
+    bar.appendChild(starBtn);
+    bar.appendChild(noteBtn);
+    wrap.appendChild(bar);
+    wrap.appendChild(editor);
+    return wrap;
+  }
+
+  function formatMMSS(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const mm = String(Math.floor(s / 60)).padStart(2, "0");
+    const ss = String(s % 60).padStart(2, "0");
+    return `${mm}:${ss}`;
+  }
+
+  function stopSimulacroTimer() {
+    if (state.simTimerId !== null) {
+      clearInterval(state.simTimerId);
+      state.simTimerId = null;
+    }
+  }
+
+  function resetSimulacroSession() {
+    stopSimulacroTimer();
+    state.simActive = false;
+    state.simArea = state.dailyArea;
+    state.simQuestions = [];
+    state.simAnswers = {};
+    state.simFinished = false;
+    state.simOnlyErrors = false;
+    state.simRemainingSec = 1500;
+    state.simUsedSec = 0;
+    state.simAutoFinished = false;
+  }
+
+  function finishSimulacro(auto) {
+    if (!state.simActive || state.simFinished) return;
+    stopSimulacroTimer();
+    state.simFinished = true;
+    state.simOnlyErrors = false;
+    state.simAutoFinished = Boolean(auto);
+    state.simUsedSec = Math.min(1500, Math.max(0, 1500 - state.simRemainingSec));
+    playChime("complete");
+    renderDailyQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function startSimulacroSession() {
+    resetRepasoSession();
+    resetSimulacroSession();
+    const area = state.dailyArea;
+    const bank = window.OTTER_DAILY[area] || [];
+    if (bank.length === 0) return;
+    const seed = (Date.now() ^ Math.floor(Math.random() * 0x100000000)) >>> 0;
+    const chosen = seededShuffle(bank, seed).slice(0, Math.min(30, bank.length));
+    state.simArea = area;
+    state.simQuestions = chosen.map((q, idx) => {
+      const options = seededShuffle(
+        q.opts.map((text, oi) => ({ text, oi })),
+        seed ^ ((idx + 1) * 2654435761)
+      );
+      return { q: q.q, track: q.track, ans: q.ans, exp: q.exp, options };
+    });
+    state.simAnswers = {};
+    state.simRemainingSec = 1500;
+    state.simUsedSec = 0;
+    state.simFinished = false;
+    state.simOnlyErrors = false;
+    state.simAutoFinished = false;
+    state.simActive = true;
+    state.simTimerId = setInterval(() => {
+      if (!state.simActive || state.simFinished) {
+        stopSimulacroTimer();
+        return;
+      }
+      state.simRemainingSec -= 1;
+      const el = $("sim-timer");
+      if (el) {
+        el.textContent = formatMMSS(state.simRemainingSec);
+        el.classList.toggle("warn", state.simRemainingSec < 120);
+      }
+      if (state.simRemainingSec <= 0) {
+        state.simRemainingSec = 0;
+        finishSimulacro(true);
+      }
+    }, 1000);
+    renderDailyQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderSimulacro(container, label) {
+    const area = state.simArea;
+    const qs = state.simQuestions;
+    const total = qs.length;
+    const answeredCount = Object.keys(state.simAnswers).length;
+
+    if (state.simFinished && !state.simOnlyErrors) {
+      let correct = 0;
+      const byTrack = {};
+      qs.forEach((item, n) => {
+        const tr = item.track || "otros";
+        if (!byTrack[tr]) byTrack[tr] = { ok: 0, total: 0 };
+        byTrack[tr].total += 1;
+        if (state.simAnswers[n] === item.ans) {
+          correct += 1;
+          byTrack[tr].ok += 1;
+        }
+      });
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+      const passed = pct >= 70;
+      const wrongCount = total - correct;
+
+      const summary = document.createElement("div");
+      summary.className = `quiz-card sim-summary${passed ? "" : " fail"}`;
+      const top = document.createElement("div");
+      top.className = "sim-head";
+      const titleWrap = document.createElement("div");
+      const title = document.createElement("h2");
+      title.style.margin = "0";
+      title.style.fontFamily = "var(--font-display)";
+      title.textContent = `Resultado del simulacro · ${label}`;
+      const sub = document.createElement("p");
+      sub.style.margin = "0.2rem 0 0";
+      sub.style.fontSize = "0.86rem";
+      sub.style.color = "var(--ink-secondary)";
+      sub.textContent = state.simAutoFinished
+        ? "Tiempo agotado: el simulacro se finalizó automáticamente. No afecta tu racha ni tus 10 diarias."
+        : "Simulacro completado. No afecta tu racha ni tus 10 preguntas diarias.";
+      titleWrap.appendChild(title);
+      titleWrap.appendChild(sub);
+      const badge = document.createElement("span");
+      badge.className = `sim-badge ${passed ? "pass" : "fail"}`;
+      badge.textContent = passed ? "Aprobado (≥70%)" : "No aprobado (<70%)";
+      top.appendChild(titleWrap);
+      top.appendChild(badge);
+      summary.appendChild(top);
+
+      const kpis = document.createElement("div");
+      kpis.className = "sim-kpis";
+      [
+        ["Puntaje", `${correct}/${total}`],
+        ["Porcentaje", `${pct}%`],
+        ["Tiempo usado", formatMMSS(state.simUsedSec)],
+        ["Errores", `${wrongCount}`]
+      ].forEach(([k, v]) => {
+        const box = document.createElement("div");
+        box.className = "sim-kpi";
+        const sp = document.createElement("span");
+        sp.textContent = k;
+        const st = document.createElement("strong");
+        st.textContent = v;
+        box.appendChild(sp);
+        box.appendChild(st);
+        kpis.appendChild(box);
+      });
+      summary.appendChild(kpis);
+
+      const bdTitle = document.createElement("h3");
+      bdTitle.style.margin = "0.2rem 0 0.55rem";
+      bdTitle.style.fontSize = "0.95rem";
+      bdTitle.textContent = "Desglose por tema";
+      summary.appendChild(bdTitle);
+
+      const bdList = document.createElement("div");
+      bdList.className = "weak-points-list";
+      Object.keys(byTrack).sort((a, b) => {
+        const pa = byTrack[a].ok / byTrack[a].total;
+        const pb = byTrack[b].ok / byTrack[b].total;
+        return pa - pb;
+      }).forEach((tr) => {
+        const st = byTrack[tr];
+        const tPct = Math.round((st.ok / st.total) * 100);
+        const cls = tPct < 50 ? " low" : tPct < 80 ? " mid" : "";
+        const row = document.createElement("div");
+        row.className = "weak-point-row";
+        const nm = document.createElement("span");
+        nm.className = "weak-point-name";
+        nm.textContent = TRACK_LABELS[tr] || tr;
+        const bar = document.createElement("div");
+        bar.className = "weak-point-bar";
+        const fill = document.createElement("div");
+        fill.className = `weak-point-fill${cls}`;
+        fill.style.width = `${tPct}%`;
+        bar.appendChild(fill);
+        const val = document.createElement("span");
+        val.className = "weak-point-val";
+        val.textContent = `${tPct}% (${st.ok}/${st.total})`;
+        row.appendChild(nm);
+        row.appendChild(bar);
+        row.appendChild(val);
+        bdList.appendChild(row);
+      });
+      summary.appendChild(bdList);
+
+      const actions = document.createElement("div");
+      actions.style.display = "flex";
+      actions.style.flexWrap = "wrap";
+      actions.style.gap = "0.55rem";
+      actions.style.marginTop = "1rem";
+
+      const reviewBtn = document.createElement("button");
+      reviewBtn.type = "button";
+      reviewBtn.className = "btn btn-teal";
+      reviewBtn.textContent = `Repasar errores de este simulacro (${wrongCount})`;
+      reviewBtn.disabled = wrongCount === 0;
+      reviewBtn.addEventListener("click", () => {
+        state.simOnlyErrors = true;
+        renderDailyQuiz();
+      });
+
+      const retryBtn = document.createElement("button");
+      retryBtn.type = "button";
+      retryBtn.className = "btn btn-primary";
+      retryBtn.textContent = "Nuevo simulacro";
+      retryBtn.addEventListener("click", startSimulacroSession);
+
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.className = "btn btn-secondary";
+      backBtn.textContent = "← Volver al reto diario";
+      backBtn.addEventListener("click", () => {
+        resetSimulacroSession();
+        renderDailyQuiz();
+      });
+
+      actions.appendChild(reviewBtn);
+      actions.appendChild(retryBtn);
+      actions.appendChild(backBtn);
+      summary.appendChild(actions);
+      container.appendChild(summary);
+      return;
+    }
+
+    if (state.simFinished && state.simOnlyErrors) {
+      const wrongItems = qs.map((item, n) => ({ item, n })).filter(({ item, n }) => state.simAnswers[n] !== item.ans);
+      const head = document.createElement("div");
+      head.className = "quiz-card sim-head";
+      const info = document.createElement("div");
+      const title = document.createElement("p");
+      title.className = "quiz-q";
+      title.style.margin = "0";
+      title.textContent = `Errores del simulacro · ${label} (${wrongItems.length})`;
+      const note = document.createElement("p");
+      note.style.margin = "0.2rem 0 0";
+      note.style.fontSize = "0.85rem";
+      note.style.color = "var(--ink-secondary)";
+      note.textContent = "Revisa la respuesta correcta y la explicación de cada pregunta fallada o sin responder.";
+      info.appendChild(title);
+      info.appendChild(note);
+      const acts = document.createElement("div");
+      acts.style.display = "flex";
+      acts.style.gap = "0.5rem";
+      acts.style.flexWrap = "wrap";
+      const resBtn = document.createElement("button");
+      resBtn.type = "button";
+      resBtn.className = "btn btn-secondary";
+      resBtn.textContent = "← Ver resumen";
+      resBtn.addEventListener("click", () => { state.simOnlyErrors = false; renderDailyQuiz(); });
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.className = "btn btn-secondary";
+      backBtn.textContent = "Volver al reto diario";
+      backBtn.addEventListener("click", () => { resetSimulacroSession(); renderDailyQuiz(); });
+      acts.appendChild(resBtn);
+      acts.appendChild(backBtn);
+      head.appendChild(info);
+      head.appendChild(acts);
+      container.appendChild(head);
+
+      wrongItems.forEach(({ item, n }) => {
+        const picked = state.simAnswers[n];
+        const card = document.createElement("div");
+        card.className = "quiz-card";
+        card.innerHTML = `<p class="quiz-q">${n + 1}. [${escapeHtml(TRACK_LABELS[item.track] || item.track)}] ${escapeHtml(item.q)}</p><div class="quiz-opts"></div><div class="quiz-exp"></div>`;
+        const optsEl = card.querySelector(".quiz-opts");
+        const expEl = card.querySelector(".quiz-exp");
+        item.options.forEach((opt) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "quiz-opt";
+          b.textContent = opt.text;
+          b.disabled = true;
+          if (opt.oi === item.ans) b.classList.add("correct");
+          else if (opt.oi === picked) b.classList.add("wrong");
+          optsEl.appendChild(b);
+        });
+        expEl.textContent = `${picked === undefined ? "Sin responder" : "✗ Incorrecto"} — ${item.exp}`;
+        card.appendChild(createQuestionMetaBar(area, item.q));
+        card.appendChild(createReportIssueLink(`simulacro-${area}`, item.track, item.q));
+        container.appendChild(card);
+      });
+      return;
+    }
+
+    // Simulacro activo
+    const head = document.createElement("div");
+    head.className = "quiz-card sim-head sim-head-sticky";
+    const info = document.createElement("div");
+    const title = document.createElement("p");
+    title.className = "quiz-q";
+    title.style.margin = "0";
+    title.textContent = `Simulacro · ${label} (${answeredCount}/${total} respondidas)`;
+    const note = document.createElement("p");
+    note.style.margin = "0.2rem 0 0";
+    note.style.fontSize = "0.83rem";
+    note.style.color = "var(--ink-secondary)";
+    note.textContent = "Aprobado ≥ 70%. No altera tu racha ni tus 10 preguntas diarias.";
+    info.appendChild(title);
+    info.appendChild(note);
+
+    const right = document.createElement("div");
+    right.style.display = "flex";
+    right.style.flexWrap = "wrap";
+    right.style.alignItems = "center";
+    right.style.gap = "0.5rem";
+
+    const timerEl = document.createElement("span");
+    timerEl.id = "sim-timer";
+    timerEl.className = `sim-timer${state.simRemainingSec < 120 ? " warn" : ""}`;
+    timerEl.textContent = formatMMSS(state.simRemainingSec);
+
+    const finBtn = document.createElement("button");
+    finBtn.type = "button";
+    finBtn.className = "btn btn-teal";
+    finBtn.textContent = "Finalizar simulacro";
+    finBtn.addEventListener("click", () => {
+      const rem = total - Object.keys(state.simAnswers).length;
+      if (rem > 0 && !confirm(`Te quedan ${rem} pregunta${rem === 1 ? "" : "s"} sin responder. ¿Finalizar el simulacro ahora?`)) return;
+      finishSimulacro(false);
+    });
+
+    const cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.className = "btn btn-secondary";
+    cancelBtn.textContent = "Cancelar";
+    cancelBtn.addEventListener("click", () => {
+      if (!confirm("¿Salir del simulacro actual? Se perderán las respuestas de esta sesión.")) return;
+      resetSimulacroSession();
+      renderDailyQuiz();
+    });
+
+    right.appendChild(timerEl);
+    right.appendChild(finBtn);
+    right.appendChild(cancelBtn);
+    head.appendChild(info);
+    head.appendChild(right);
+    container.appendChild(head);
+
+    qs.forEach((item, n) => {
+      const pickedOi = state.simAnswers[n];
+      const card = document.createElement("div");
+      card.className = "quiz-card";
+      card.innerHTML = `<p class="quiz-q">${n + 1}. [${escapeHtml(TRACK_LABELS[item.track] || item.track)}] ${escapeHtml(item.q)}</p><div class="quiz-opts"></div>`;
+      const optsEl = card.querySelector(".quiz-opts");
+      item.options.forEach((opt) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "quiz-opt";
+        b.textContent = opt.text;
+        if (pickedOi === opt.oi) {
+          b.style.borderColor = "var(--accent)";
+          b.style.background = "var(--accent-soft)";
+          b.style.fontWeight = "700";
+        }
+        b.addEventListener("click", () => {
+          state.simAnswers[n] = opt.oi;
+          optsEl.querySelectorAll(".quiz-opt").forEach((btn) => {
+            btn.style.borderColor = "";
+            btn.style.background = "";
+            btn.style.fontWeight = "";
+          });
+          b.style.borderColor = "var(--accent)";
+          b.style.background = "var(--accent-soft)";
+          b.style.fontWeight = "700";
+          const newCount = Object.keys(state.simAnswers).length;
+          title.textContent = `Simulacro · ${label} (${newCount}/${total} respondidas)`;
+        });
+        optsEl.appendChild(b);
+      });
+      card.appendChild(createQuestionMetaBar(area, item.q));
+      card.appendChild(createReportIssueLink(`simulacro-${area}`, item.track, item.q));
+      container.appendChild(card);
+    });
+  }
+
   function resetRepasoSession() {
     state.repasoActive = false;
     state.repasoArea = state.dailyArea;
@@ -1299,6 +2074,7 @@ window.OTTER_DAILY = {
   }
 
   function startRepasoSession() {
+    resetSimulacroSession();
     const area = state.dailyArea;
     const today = todayStr();
     const due = getRepasoDueList(area, today).slice(0, 10);
@@ -1391,8 +2167,12 @@ window.OTTER_DAILY = {
     if (repasoBtn) {
       repasoBtn.textContent = `Repasar (${due.length})`;
       repasoBtn.disabled = due.length === 0;
-      repasoBtn.hidden = state.repasoActive;
+      repasoBtn.hidden = state.repasoActive || state.simActive;
     }
+    const simBtn = $("btn-sim-start");
+    if (simBtn) simBtn.hidden = state.repasoActive || state.simActive;
+    updateBookmarksButton();
+    renderBookmarksPanel(area);
 
     $("daily-progress-pill").textContent = `${Object.keys(dq.answered).length}/10 hoy (${label})`;
     $("daily-streak-pill").textContent = `Racha: ${dq.streak} día${dq.streak === 1 ? "" : "s"}`;
@@ -1401,6 +2181,11 @@ window.OTTER_DAILY = {
 
     const container = $("daily-questions-container");
     container.innerHTML = "";
+
+    if (state.simActive) {
+      renderSimulacro(container, state.simArea === "office" ? "Office" : (state.simArea === "access" ? "Access" : "Power BI & Fabric"));
+      return;
+    }
 
     if (state.repasoActive) {
       const queue = state.repasoQueue;
@@ -1484,6 +2269,7 @@ window.OTTER_DAILY = {
           const wasRight = item.options[prev] && item.options[prev].isCorrect;
           expEl.textContent = `${wasRight ? "✓ Correcto" : "✗ Incorrecto"} — ${item.exp}`;
         }
+        card.appendChild(createQuestionMetaBar(state.repasoArea, item.q));
         card.appendChild(createReportIssueLink(`repaso-${state.repasoArea}`, item.track, item.q));
         container.appendChild(card);
       });
@@ -1554,9 +2340,827 @@ window.OTTER_DAILY = {
         optsEl.appendChild(b);
       });
       if (prev !== undefined) expEl.textContent = `${prev === q.ans ? "✓ Correcto" : "✗ Incorrecto"} — ${q.exp}`;
+      card.appendChild(createQuestionMetaBar(area, q.q));
       card.appendChild(createReportIssueLink(area, q.track, q.q));
       container.appendChild(card);
     });
+  }
+
+  // --- Laboratorio offline (Excel, SQL y Hoja rápida) ---
+  const LAB_EXCEL_COLS = ["A", "B", "C", "D", "E"];
+  const LAB_EXCEL_HEADERS = ["Código", "Producto", "Categoría", "Cantidad", "Precio"];
+  const LAB_EXCEL_ROWS = [
+    ["P101", "Laptop", "Tech", 3, 850],
+    ["P102", "Mouse", "Tech", 10, 25],
+    ["P103", "Silla", "Oficina", 4, 180],
+    ["P104", "Teclado", "Tech", 6, 45],
+    ["P105", "Escritorio", "Oficina", 2, 320]
+  ];
+
+  const LAB_EXCEL_EXERCISES = [
+    {
+      id: "ex-suma",
+      tag: "SUMA / SUM",
+      title: "1. Total de unidades en inventario",
+      prompt: "Escribe una fórmula que sume todas las cantidades en el rango D2:D6.",
+      placeholder: "Ej.: =SUMA(D2:D6)",
+      expected: 25,
+      solution: "=SUMA(D2:D6)  |  =SUM(D2:D6)",
+      requiredFns: ["SUM"]
+    },
+    {
+      id: "ex-promedio",
+      tag: "PROMEDIO / AVERAGE",
+      title: "2. Precio promedio del catálogo",
+      prompt: "Calcula el promedio de los precios ubicados en el rango E2:E6.",
+      placeholder: "Ej.: =PROMEDIO(E2:E6)",
+      expected: 284,
+      solution: "=PROMEDIO(E2:E6)  |  =AVERAGE(E2:E6)",
+      requiredFns: ["AVERAGE"]
+    },
+    {
+      id: "ex-si",
+      tag: "SI / IF",
+      title: "3. Clasificar stock del primer producto",
+      prompt: "Evalúa D2: si es mayor o igual a 5 devuelve \"Alto\", de lo contrario \"Bajo\".",
+      placeholder: "Ej.: =SI(D2>=5;\"Alto\";\"Bajo\")",
+      expected: "Bajo",
+      solution: "=SI(D2>=5;\"Alto\";\"Bajo\")  |  =IF(D2>=5,\"Alto\",\"Bajo\")",
+      requiredFns: ["IF"]
+    },
+    {
+      id: "ex-contarsi",
+      tag: "CONTAR.SI / COUNTIF",
+      title: "4. Contar productos de categoría Tech",
+      prompt: "Cuenta cuántas filas en C2:C6 tienen exactamente el texto \"Tech\".",
+      placeholder: "Ej.: =CONTAR.SI(C2:C6;\"Tech\")",
+      expected: 3,
+      solution: "=CONTAR.SI(C2:C6;\"Tech\")  |  =COUNTIF(C2:C6,\"Tech\")",
+      requiredFns: ["COUNTIF"]
+    },
+    {
+      id: "ex-buscar",
+      tag: "BUSCARV / BUSCARX",
+      title: "5. Buscar el precio del código \"P103\"",
+      prompt: "Usa BUSCARV/VLOOKUP o BUSCARX/XLOOKUP para obtener el precio (columna E) del código \"P103\".",
+      placeholder: "Ej.: =BUSCARX(\"P103\";A2:A6;E2:E6) o =BUSCARV(\"P103\";A2:E6;5;FALSO)",
+      expected: 180,
+      solution: "=BUSCARX(\"P103\";A2:A6;E2:E6)  |  =BUSCARV(\"P103\";A2:E6;5;FALSO)",
+      requiredFns: ["VLOOKUP", "XLOOKUP"]
+    },
+    {
+      id: "ex-maxmin",
+      tag: "MAX / MIN",
+      title: "6. Rango de precios (máximo menos mínimo)",
+      prompt: "Calcula la diferencia entre el precio máximo y el precio mínimo en E2:E6.",
+      placeholder: "Ej.: =MAX(E2:E6)-MIN(E2:E6)",
+      expected: 825,
+      solution: "=MAX(E2:E6)-MIN(E2:E6)",
+      requiredFns: ["MAX", "MIN"]
+    }
+  ];
+
+  const EXCEL_FN_MAP = {
+    "SUMA": "SUM", "SUM": "SUM",
+    "PROMEDIO": "AVERAGE", "AVERAGE": "AVERAGE",
+    "SI": "IF", "IF": "IF",
+    "CONTAR.SI": "COUNTIF", "CONTARSI": "COUNTIF", "COUNTIF": "COUNTIF",
+    "BUSCARV": "VLOOKUP", "VLOOKUP": "VLOOKUP",
+    "BUSCARX": "XLOOKUP", "XLOOKUP": "XLOOKUP",
+    "MAX": "MAX", "MIN": "MIN"
+  };
+
+  function getExcelCell(ref) {
+    const m = /^([A-E])([2-6])$/.exec(ref.replace(/\$/g, "").toUpperCase());
+    if (!m) return undefined;
+    const col = LAB_EXCEL_COLS.indexOf(m[1]);
+    const row = Number(m[2]) - 2;
+    if (col < 0 || row < 0 || row >= LAB_EXCEL_ROWS.length) return undefined;
+    return LAB_EXCEL_ROWS[row][col];
+  }
+
+  function getExcelRange(rangeStr) {
+    const clean = rangeStr.replace(/\$/g, "").toUpperCase().trim();
+    if (!clean.includes(":")) {
+      const v = getExcelCell(clean);
+      return v === undefined ? null : [[v]];
+    }
+    const parts = clean.split(":");
+    if (parts.length !== 2) return null;
+    const m1 = /^([A-E])([2-6])$/.exec(parts[0]);
+    const m2 = /^([A-E])([2-6])$/.exec(parts[1]);
+    if (!m1 || !m2) return null;
+    const c1 = LAB_EXCEL_COLS.indexOf(m1[1]), c2 = LAB_EXCEL_COLS.indexOf(m2[1]);
+    const r1 = Number(m1[2]) - 2, r2 = Number(m2[2]) - 2;
+    const minC = Math.min(c1, c2), maxC = Math.max(c1, c2);
+    const minR = Math.min(r1, r2), maxR = Math.max(r1, r2);
+    const mat = [];
+    for (let r = minR; r <= maxR; r++) {
+      const row = [];
+      for (let c = minC; c <= maxC; c++) row.push(LAB_EXCEL_ROWS[r][c]);
+      mat.push(row);
+    }
+    return mat;
+  }
+
+  function flattenRange(mat) {
+    const out = [];
+    for (let i = 0; i < mat.length; i++) {
+      for (let j = 0; j < mat[i].length; j++) out.push(mat[i][j]);
+    }
+    return out;
+  }
+
+  function splitFormulaArgs(argStr) {
+    const args = [];
+    let cur = "";
+    let depth = 0;
+    let inQ = false;
+    for (let i = 0; i < argStr.length; i++) {
+      const ch = argStr[i];
+      if (ch === "\"") {
+        inQ = !inQ;
+        cur += ch;
+      } else if (!inQ && ch === "(") {
+        depth++;
+        cur += ch;
+      } else if (!inQ && ch === ")") {
+        depth--;
+        cur += ch;
+      } else if (!inQ && depth === 0 && (ch === ";" || ch === ",")) {
+        args.push(cur.trim());
+        cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur.trim() !== "") args.push(cur.trim());
+    return args;
+  }
+
+  function evalExcelAtom(raw, usedFns) {
+    const s = raw.trim();
+    if (!s) return { error: "Argumento vacío." };
+    if (/^"[^"]*"$/.test(s)) return { value: s.slice(1, -1) };
+    const upper = s.toUpperCase();
+    if (upper === "VERDADERO" || upper === "TRUE") return { value: true };
+    if (upper === "FALSO" || upper === "FALSE") return { value: false };
+    if (/^-?\d+(\.\d+)?$/.test(s.replace(",", "."))) return { value: Number(s.replace(",", ".")) };
+    if (/^\$?[A-E]\$?[2-6]$/i.test(s)) {
+      const v = getExcelCell(s);
+      return v === undefined ? { error: `Celda no válida: ${s}` } : { value: v };
+    }
+    const fnMatch = /^([A-ZÁÉÍÓÚÑ_.]+)\s*\(([\s\S]*)\)$/i.exec(s);
+    if (fnMatch) {
+      const rawName = fnMatch[1].toUpperCase();
+      const canonical = EXCEL_FN_MAP[rawName];
+      if (!canonical) return { error: `Función no soportada en el laboratorio: ${fnMatch[1]}` };
+      usedFns.add(canonical);
+      const args = splitFormulaArgs(fnMatch[2]);
+
+      if (canonical === "SUM" || canonical === "AVERAGE" || canonical === "MAX" || canonical === "MIN") {
+        const nums = [];
+        for (const a of args) {
+          const mat = getExcelRange(a);
+          if (mat) {
+            flattenRange(mat).forEach((v) => { if (typeof v === "number") nums.push(v); });
+          } else {
+            const ev = evalExcelAtom(a, usedFns);
+            if (ev.error) return ev;
+            if (typeof ev.value === "number") nums.push(ev.value);
+          }
+        }
+        if (nums.length === 0) return { error: `Sin valores numéricos en ${rawName}().` };
+        if (canonical === "SUM") return { value: nums.reduce((a, b) => a + b, 0) };
+        if (canonical === "AVERAGE") return { value: nums.reduce((a, b) => a + b, 0) / nums.length };
+        if (canonical === "MAX") return { value: Math.max(...nums) };
+        return { value: Math.min(...nums) };
+      }
+
+      if (canonical === "IF") {
+        if (args.length < 2 || args.length > 3) return { error: "SI/IF espera 2 o 3 argumentos." };
+        const cond = evalExcelCondition(args[0], usedFns);
+        if (cond.error) return cond;
+        if (cond.value) return evalExcelAtom(args[1], usedFns);
+        return args.length === 3 ? evalExcelAtom(args[2], usedFns) : { value: false };
+      }
+
+      if (canonical === "COUNTIF") {
+        if (args.length !== 2) return { error: "CONTAR.SI/COUNTIF espera 2 argumentos (rango; criterio)." };
+        const mat = getExcelRange(args[0]);
+        if (!mat) return { error: `Rango no válido: ${args[0]}` };
+        const crit = evalExcelAtom(args[1], usedFns);
+        if (crit.error) return crit;
+        const target = String(crit.value).toLowerCase();
+        const cnt = flattenRange(mat).filter((v) => String(v).toLowerCase() === target).length;
+        return { value: cnt };
+      }
+
+      if (canonical === "VLOOKUP") {
+        if (args.length < 3 || args.length > 4) return { error: "BUSCARV/VLOOKUP espera 3 o 4 argumentos." };
+        const needleEv = evalExcelAtom(args[0], usedFns);
+        if (needleEv.error) return needleEv;
+        const mat = getExcelRange(args[1]);
+        if (!mat) return { error: `Tabla no válida: ${args[1]}` };
+        const colIdxEv = evalExcelAtom(args[2], usedFns);
+        if (colIdxEv.error) return colIdxEv;
+        const colIdx = Number(colIdxEv.value);
+        if (!Number.isInteger(colIdx) || colIdx < 1 || colIdx > mat[0].length) {
+          return { error: `Índice de columna fuera de rango: ${colIdxEv.value}` };
+        }
+        const needle = String(needleEv.value).toLowerCase();
+        const row = mat.find((r) => String(r[0]).toLowerCase() === needle);
+        return row ? { value: row[colIdx - 1] } : { value: "#N/D" };
+      }
+
+      if (canonical === "XLOOKUP") {
+        if (args.length < 3) return { error: "BUSCARX/XLOOKUP espera al menos 3 argumentos (valor; matriz_busqueda; matriz_devuelta)." };
+        const needleEv = evalExcelAtom(args[0], usedFns);
+        if (needleEv.error) return needleEv;
+        const lookMat = getExcelRange(args[1]);
+        const retMat = getExcelRange(args[2]);
+        if (!lookMat || !retMat) return { error: "Rango no válido en BUSCARX/XLOOKUP." };
+        const lookArr = flattenRange(lookMat);
+        const retArr = flattenRange(retMat);
+        const needle = String(needleEv.value).toLowerCase();
+        const idx = lookArr.findIndex((v) => String(v).toLowerCase() === needle);
+        if (idx === -1 || idx >= retArr.length) {
+          return args[3] !== undefined ? evalExcelAtom(args[3], usedFns) : { value: "#N/D" };
+        }
+        return { value: retArr[idx] };
+      }
+    }
+    return { error: `No se pudo interpretar: ${s}` };
+  }
+
+  function evalExcelCondition(condStr, usedFns) {
+    const m = /^([\s\S]+?)(>=|<=|<>|!=|=|>|<)([\s\S]+)$/.exec(condStr.trim());
+    if (!m) return { error: `Condición no válida: ${condStr}` };
+    const left = evalExcelAtom(m[1], usedFns);
+    const right = evalExcelAtom(m[3], usedFns);
+    if (left.error) return left;
+    if (right.error) return right;
+    const op = m[2];
+    const a = left.value, b = right.value;
+    if (op === ">=") return { value: a >= b };
+    if (op === "<=") return { value: a <= b };
+    if (op === ">") return { value: a > b };
+    if (op === "<") return { value: a < b };
+    if (op === "<>" || op === "!=") return { value: a !== b };
+    return { value: String(a).toLowerCase() === String(b).toLowerCase() };
+  }
+
+  function evalExcelFormula(input) {
+    const trimmed = String(input || "").trim().replace(/[“”]/g, "\"").replace(/[‘’]/g, "'");
+    if (!trimmed) return { error: "Escribe una fórmula que comience con =." };
+    if (!trimmed.startsWith("=")) return { error: "Toda fórmula de Excel debe comenzar con el signo =." };
+    const body = trimmed.slice(1).trim();
+    const usedFns = new Set();
+
+    // Soportar resta/suma simple entre dos expresiones (ej. =MAX(E2:E6)-MIN(E2:E6))
+    let depth = 0, inQ = false, splitIdx = -1, splitOp = "";
+    for (let i = 0; i < body.length; i++) {
+      const ch = body[i];
+      if (ch === "\"") inQ = !inQ;
+      else if (!inQ && ch === "(") depth++;
+      else if (!inQ && ch === ")") depth--;
+      else if (!inQ && depth === 0 && (ch === "-" || ch === "+") && i > 0) {
+        splitIdx = i;
+        splitOp = ch;
+        break;
+      }
+    }
+    if (splitIdx !== -1) {
+      const l = evalExcelAtom(body.slice(0, splitIdx), usedFns);
+      const r = evalExcelAtom(body.slice(splitIdx + 1), usedFns);
+      if (l.error) return l;
+      if (r.error) return r;
+      if (typeof l.value !== "number" || typeof r.value !== "number") {
+        return { error: "La operación aritmética requiere valores numéricos." };
+      }
+      return { value: splitOp === "-" ? l.value - r.value : l.value + r.value, usedFns };
+    }
+    const res = evalExcelAtom(body, usedFns);
+    if (res.error) return res;
+    return { value: res.value, usedFns };
+  }
+
+  const LAB_SQL_CLIENTES = [
+    { id: 1, nombre: "Ana López", ciudad: "Madrid", compras: 12 },
+    { id: 2, nombre: "Luis Pérez", ciudad: "CDMX", compras: 5 },
+    { id: 3, nombre: "Marta Gil", ciudad: "Madrid", compras: 8 },
+    { id: 4, nombre: "Carlos Ruiz", ciudad: "Bogotá", compras: 15 },
+    { id: 5, nombre: "Sofía Mora", ciudad: "CDMX", compras: 3 }
+  ];
+  const LAB_SQL_PEDIDOS = [
+    { id: 101, cliente_id: 1, total: 250 },
+    { id: 102, cliente_id: 1, total: 180 },
+    { id: 103, cliente_id: 2, total: 120 },
+    { id: 104, cliente_id: 3, total: 400 },
+    { id: 105, cliente_id: 4, total: 310 },
+    { id: 106, cliente_id: 4, total: 90 }
+  ];
+
+  function normalizeSql(sql) {
+    return String(sql || "")
+      .replace(/[“”]/g, "'")
+      .replace(/[‘’]/g, "'")
+      .replace(/"/g, "'")
+      .replace(/\s+/g, " ")
+      .replace(/;\s*$/, "")
+      .trim()
+      .toLowerCase();
+  }
+
+  const LAB_SQL_EXERCISES = [
+    {
+      id: "sql-select",
+      tag: "SELECT",
+      title: "1. Seleccionar nombre y ciudad",
+      prompt: "Muestra las columnas nombre y ciudad de todos los registros de la tabla Clientes.",
+      placeholder: "SELECT nombre, ciudad FROM Clientes;",
+      solution: "SELECT nombre, ciudad FROM Clientes;",
+      columns: ["nombre", "ciudad"],
+      rows: LAB_SQL_CLIENTES.map((c) => [c.nombre, c.ciudad]),
+      check: (q) => /^select\s+nombre\s*,\s*ciudad\s+from\s+clientes$/.test(q) || /^select\s+ciudad\s*,\s*nombre\s+from\s+clientes$/.test(q)
+    },
+    {
+      id: "sql-where",
+      tag: "WHERE",
+      title: "2. Filtrar clientes de Madrid",
+      prompt: "Obtén los clientes (todas las columnas o nombre) cuya ciudad sea 'Madrid'.",
+      placeholder: "SELECT * FROM Clientes WHERE ciudad = 'Madrid';",
+      solution: "SELECT * FROM Clientes WHERE ciudad = 'Madrid';",
+      columns: ["id", "nombre", "ciudad", "compras"],
+      rows: LAB_SQL_CLIENTES.filter((c) => c.ciudad === "Madrid").map((c) => [c.id, c.nombre, c.ciudad, c.compras]),
+      check: (q) => /^select\s+.+\s+from\s+clientes\s+where\s+(clientes\.|c\.)?ciudad\s*=\s*'madrid'$/.test(q)
+    },
+    {
+      id: "sql-orderby",
+      tag: "ORDER BY",
+      title: "3. Ordenar por compras descendente",
+      prompt: "Muestra nombre y compras de Clientes ordenados de mayor a menor según compras.",
+      placeholder: "SELECT nombre, compras FROM Clientes ORDER BY compras DESC;",
+      solution: "SELECT nombre, compras FROM Clientes ORDER BY compras DESC;",
+      columns: ["nombre", "compras"],
+      rows: LAB_SQL_CLIENTES.slice().sort((a, b) => b.compras - a.compras).map((c) => [c.nombre, c.compras]),
+      check: (q) => /^select\s+(nombre\s*,\s*compras|compras\s*,\s*nombre|\*)\s+from\s+clientes\s+order\s+by\s+(clientes\.|c\.)?compras\s+desc$/.test(q)
+    },
+    {
+      id: "sql-groupby",
+      tag: "GROUP BY",
+      title: "4. Contar clientes por ciudad",
+      prompt: "Agrupa por ciudad y cuenta cuántos clientes hay en cada una usando COUNT(*).",
+      placeholder: "SELECT ciudad, COUNT(*) AS total FROM Clientes GROUP BY ciudad;",
+      solution: "SELECT ciudad, COUNT(*) AS total FROM Clientes GROUP BY ciudad;",
+      columns: ["ciudad", "total"],
+      rows: Object.entries(
+        LAB_SQL_CLIENTES.reduce((acc, c) => { acc[c.ciudad] = (acc[c.ciudad] || 0) + 1; return acc; }, {})
+      ).map(([ciudad, total]) => [ciudad, total]),
+      check: (q) => /^select\s+ciudad\s*,\s*count\s*\(\s*(\*|id|1)\s*\)(\s+as\s+[a-z_][a-z0-9_]*)?\s+from\s+clientes\s+group\s+by\s+ciudad(\s+order\s+by\s+.+)?$/.test(q)
+    },
+    {
+      id: "sql-join",
+      tag: "INNER JOIN",
+      title: "5. Unir Clientes y Pedidos",
+      prompt: "Une Clientes con Pedidos por Clientes.id = Pedidos.cliente_id mostrando nombre y total.",
+      placeholder: "SELECT Clientes.nombre, Pedidos.total FROM Clientes INNER JOIN Pedidos ON Clientes.id = Pedidos.cliente_id;",
+      solution: "SELECT Clientes.nombre, Pedidos.total FROM Clientes INNER JOIN Pedidos ON Clientes.id = Pedidos.cliente_id;",
+      columns: ["nombre", "total"],
+      rows: LAB_SQL_PEDIDOS.map((p) => {
+        const c = LAB_SQL_CLIENTES.find((x) => x.id === p.cliente_id);
+        return [c ? c.nombre : "", p.total];
+      }),
+      check: (q) => {
+        const hasJoin = /from\s+clientes(\s+(as\s+)?c)?\s+inner\s+join\s+pedidos(\s+(as\s+)?p)?\s+on\s+/.test(q)
+          || /from\s+pedidos(\s+(as\s+)?p)?\s+inner\s+join\s+clientes(\s+(as\s+)?c)?\s+on\s+/.test(q);
+        const hasOn = /(clientes|c)\.id\s*=\s*(pedidos|p)\.cliente_id/.test(q)
+          || /(pedidos|p)\.cliente_id\s*=\s*(clientes|c)\.id/.test(q);
+        const hasCols = /^select\s+(clientes\.|c\.)?nombre\s*,\s*(pedidos\.|p\.)?total\s+from\s+/.test(q)
+          || /^select\s+(pedidos\.|p\.)?total\s*,\s*(clientes\.|c\.)?nombre\s+from\s+/.test(q);
+        return hasJoin && hasOn && hasCols;
+      }
+    }
+  ];
+
+  const LAB_QUICKREF = [
+    // Excel (12)
+    { app: "Excel", cat: "Fórmula", code: "=SUMA(A1:A10)", desc: "Suma todos los valores numéricos de un rango (inglés: SUM)." },
+    { app: "Excel", cat: "Fórmula", code: "=PROMEDIO(A1:A10)", desc: "Calcula la media aritmética del rango (inglés: AVERAGE)." },
+    { app: "Excel", cat: "Fórmula", code: "=SI(cond;\"Sí\";\"No\")", desc: "Evalúa una condición lógica y devuelve un resultado u otro (IF)." },
+    { app: "Excel", cat: "Fórmula", code: "=CONTAR.SI(A1:A10;\"Tech\")", desc: "Cuenta las celdas que cumplen un criterio específico (COUNTIF)." },
+    { app: "Excel", cat: "Fórmula", code: "=BUSCARX(val;buscar;devolver)", desc: "Busca a la izquierda o derecha sin contar columnas (XLOOKUP)." },
+    { app: "Excel", cat: "Fórmula", code: "=SI.ERROR(fórmula;0)", desc: "Captura errores como #N/D o #DIV/0! y devuelve un valor alternativo (IFERROR)." },
+    { app: "Excel", cat: "Atajo", code: "Ctrl + T", desc: "Convierte el rango seleccionado en una Tabla oficial de Excel." },
+    { app: "Excel", cat: "Atajo", code: "Ctrl + Shift + L", desc: "Activa o desactiva los filtros en la fila de encabezados." },
+    { app: "Excel", cat: "Atajo", code: "Alt + =", desc: "Inserta Autosuma automática sobre el rango contiguo." },
+    { app: "Excel", cat: "Atajo", code: "F4", desc: "Alterna referencias absolutas/relativas ($A$1, A$1, $A1, A1)." },
+    { app: "Excel", cat: "Atajo", code: "Ctrl + ;", desc: "Inserta la fecha actual fija en la celda activa." },
+    { app: "Excel", cat: "Atajo", code: "Ctrl + 1", desc: "Abre el cuadro de diálogo Formato de celdas." },
+    // Word (10)
+    { app: "Word", cat: "Atajo", code: "Ctrl + Alt + 1 / 2 / 3", desc: "Aplica estilos de Título 1, Título 2 o Título 3." },
+    { app: "Word", cat: "Atajo", code: "Ctrl + Shift + C / V", desc: "Copia y pega únicamente el formato de un texto a otro." },
+    { app: "Word", cat: "Atajo", code: "Ctrl + Enter", desc: "Inserta un salto de página limpio." },
+    { app: "Word", cat: "Atajo", code: "Ctrl + H", desc: "Abre Buscar y reemplazar." },
+    { app: "Word", cat: "Atajo", code: "Ctrl + Shift + E", desc: "Activa o desactiva el Control de cambios." },
+    { app: "Word", cat: "Atajo", code: "Ctrl + K", desc: "Inserta o edita un hipervínculo." },
+    { app: "Word", cat: "Atajo", code: "Ctrl + Shift + L", desc: "Convierte el párrafo seleccionado en lista con viñetas." },
+    { app: "Word", cat: "Atajo", code: "Alt + Shift + D", desc: "Inserta un campo de fecha dinámica actualizable." },
+    { app: "Word", cat: "Atajo", code: "Ctrl + N / K / S", desc: "Negrita, cursiva o subrayado (Word en español)." },
+    { app: "Word", cat: "Atajo", code: "F7", desc: "Ejecuta la revisión de ortografía y gramática." },
+    // Access (10)
+    { app: "Access", cat: "SQL", code: "SELECT col1, col2 FROM Tabla WHERE cond;", desc: "Consulta columnas filtrando filas por condición." },
+    { app: "Access", cat: "SQL", code: "SELECT col, COUNT(*) FROM Tabla GROUP BY col;", desc: "Agrupa registros y cuenta cuántos pertenecen a cada grupo." },
+    { app: "Access", cat: "SQL", code: "INNER JOIN Tabla2 ON T1.id = T2.fk_id", desc: "Devuelve solo filas con coincidencia en ambas tablas." },
+    { app: "Access", cat: "SQL", code: "ORDER BY campo DESC", desc: "Ordena resultados de mayor a menor." },
+    { app: "Access", cat: "Expresión", code: "Nz([Campo]; 0)", desc: "Reemplaza valores nulos (Null) por 0 o texto seguro." },
+    { app: "Access", cat: "Expresión", code: "IIf(cond; verdadero; falso)", desc: "Evalúa una condición en consultas, formularios o informes." },
+    { app: "Access", cat: "Atajo", code: "F11", desc: "Muestra u oculta el Panel de navegación." },
+    { app: "Access", cat: "Atajo", code: "Ctrl + ;", desc: "Inserta la fecha actual en el campo activo." },
+    { app: "Access", cat: "Atajo", code: "Ctrl + '", desc: "Copia el valor del mismo campo del registro anterior." },
+    { app: "Access", cat: "Atajo", code: "Ctrl + F4", desc: "Cierra el objeto activo (tabla, consulta o formulario)." },
+    // Power BI DAX (10)
+    { app: "Power BI (DAX)", cat: "DAX", code: "CALCULATE([Ventas]; Tabla[Año] = 2026)", desc: "Evalúa una expresión modificando el contexto de filtro." },
+    { app: "Power BI (DAX)", cat: "DAX", code: "DIVIDE([Num]; [Den]; 0)", desc: "División segura que evita errores por división entre cero." },
+    { app: "Power BI (DAX)", cat: "DAX", code: "SUMX(Ventas; Ventas[Cant] * Ventas[Precio])", desc: "Iterador que evalúa una expresión fila por fila y suma." },
+    { app: "Power BI (DAX)", cat: "DAX", code: "RELATED(Productos[Categoría])", desc: "Trae un valor desde el lado '1' de una relación activa." },
+    { app: "Power BI (DAX)", cat: "DAX", code: "ALL(Tabla[Columna])", desc: "Ignora los filtros aplicados para calcular porcentajes del total." },
+    { app: "Power BI (DAX)", cat: "DAX", code: "TOTALYTD([Ventas]; 'Calendario'[Fecha])", desc: "Calcula el acumulado del año hasta la fecha (YTD)." },
+    { app: "Power BI (DAX)", cat: "DAX", code: "SAMEPERIODLASTYEAR('Calendario'[Fecha])", desc: "Desplaza el contexto de fechas al mismo periodo del año anterior." },
+    { app: "Power BI (DAX)", cat: "DAX", code: "DISTINCTCOUNT(Ventas[ClienteID])", desc: "Cuenta valores únicos sin duplicados." },
+    { app: "Power BI (DAX)", cat: "DAX", code: "IFERROR([Medida]; BLANK())", desc: "Captura errores en tiempo de evaluación de DAX." },
+    { app: "Power BI (DAX)", cat: "DAX", code: "VAR x = [Ventas] RETURN x * 1.16", desc: "Declara variables locales para mejorar claridad y rendimiento." }
+  ];
+
+  function normalizeSearchText(str) {
+    return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+
+  function buildDataTable(title, headers, rows, withRowNumbers) {
+    const wrap = document.createElement("div");
+    wrap.className = "lab-table-wrap";
+    const h = document.createElement("p");
+    h.className = "lab-table-title";
+    h.textContent = title;
+    wrap.appendChild(h);
+
+    const table = document.createElement("table");
+    table.className = "lab-table";
+    const thead = document.createElement("thead");
+    if (withRowNumbers) {
+      const colRow = document.createElement("tr");
+      const corner = document.createElement("th");
+      corner.textContent = "";
+      colRow.appendChild(corner);
+      LAB_EXCEL_COLS.forEach((c) => {
+        const th = document.createElement("th");
+        th.style.textAlign = "center";
+        th.textContent = c;
+        colRow.appendChild(th);
+      });
+      thead.appendChild(colRow);
+    }
+    const hr = document.createElement("tr");
+    if (withRowNumbers) {
+      const idxTh = document.createElement("th");
+      idxTh.textContent = "1";
+      idxTh.style.textAlign = "center";
+      hr.appendChild(idxTh);
+    }
+    headers.forEach((hd) => {
+      const th = document.createElement("th");
+      th.textContent = hd;
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    rows.forEach((r, ri) => {
+      const tr = document.createElement("tr");
+      if (withRowNumbers) {
+        const idxTd = document.createElement("td");
+        idxTd.className = "col-idx";
+        idxTd.textContent = String(ri + 2);
+        tr.appendChild(idxTd);
+      }
+      r.forEach((cell) => {
+        const td = document.createElement("td");
+        td.textContent = String(cell);
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    return wrap;
+  }
+
+  function renderLab() {
+    document.querySelectorAll("#lab-tabs .chip").forEach((c) => c.classList.toggle("active", c.dataset.labTab === state.labTab));
+    const box = $("lab-content");
+    if (!box) return;
+    box.innerHTML = "";
+
+    if (state.labTab === "excel") {
+      const grid = document.createElement("div");
+      grid.className = "lab-data-grid";
+      grid.appendChild(buildDataTable("Hoja de ejemplo · Rango A1:E6", LAB_EXCEL_HEADERS, LAB_EXCEL_ROWS, true));
+      box.appendChild(grid);
+
+      LAB_EXCEL_EXERCISES.forEach((ex) => {
+        const card = document.createElement("article");
+        card.className = `lab-ex-card${state.labExcelSolved[ex.id] ? " solved" : ""}`;
+        const head = document.createElement("div");
+        head.className = "lab-ex-head";
+        const h3 = document.createElement("h3");
+        h3.style.margin = "0";
+        h3.style.fontSize = "1rem";
+        h3.textContent = ex.title;
+        const tag = document.createElement("span");
+        tag.className = "lab-ex-tag";
+        tag.textContent = state.labExcelSolved[ex.id] ? `✓ ${ex.tag}` : ex.tag;
+        head.appendChild(h3);
+        head.appendChild(tag);
+
+        const prompt = document.createElement("p");
+        prompt.className = "lab-ex-prompt";
+        prompt.textContent = ex.prompt;
+
+        const row = document.createElement("div");
+        row.className = "lab-input-row";
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "lab-input";
+        input.placeholder = ex.placeholder;
+        input.autocomplete = "off";
+        input.spellcheck = false;
+
+        const checkBtn = document.createElement("button");
+        checkBtn.type = "button";
+        checkBtn.className = "btn btn-teal";
+        checkBtn.textContent = "Evaluar";
+
+        const solBtn = document.createElement("button");
+        solBtn.type = "button";
+        solBtn.className = "btn btn-secondary";
+        solBtn.textContent = "Ver solución";
+
+        const fb = document.createElement("div");
+        fb.className = "lab-feedback";
+        fb.hidden = true;
+
+        const solBox = document.createElement("div");
+        solBox.className = "lab-sol-box";
+        solBox.hidden = true;
+        solBox.textContent = `Solución esperada: ${ex.solution}`;
+
+        const evaluate = () => {
+          const res = evalExcelFormula(input.value);
+          fb.hidden = false;
+          if (res.error) {
+            fb.className = "lab-feedback err";
+            fb.textContent = `✗ ${res.error}`;
+            return;
+          }
+          const fnOk = ex.id === "ex-maxmin"
+            ? (res.usedFns.has("MAX") && res.usedFns.has("MIN"))
+            : ex.requiredFns.some((f) => res.usedFns.has(f));
+          const valOk = typeof ex.expected === "number"
+            ? (typeof res.value === "number" && Math.abs(res.value - ex.expected) < 0.001)
+            : (String(res.value).toLowerCase() === String(ex.expected).toLowerCase());
+          if (valOk && fnOk) {
+            state.labExcelSolved[ex.id] = true;
+            card.classList.add("solved");
+            tag.textContent = `✓ ${ex.tag}`;
+            fb.className = "lab-feedback ok";
+            fb.textContent = `✓ ¡Correcto! Resultado calculado: ${res.value} (esperado: ${ex.expected}).`;
+            playChime("step");
+          } else if (valOk && !fnOk) {
+            fb.className = "lab-feedback err";
+            fb.textContent = `Resultado ${res.value} correcto, pero usa la función pedida (${ex.tag}).`;
+          } else {
+            fb.className = "lab-feedback err";
+            fb.textContent = `✗ Tu fórmula devolvió ${res.value}, pero se esperaba ${ex.expected}.`;
+          }
+        };
+
+        checkBtn.addEventListener("click", evaluate);
+        input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); evaluate(); } });
+        solBtn.addEventListener("click", () => { solBox.hidden = !solBox.hidden; });
+
+        row.appendChild(input);
+        row.appendChild(checkBtn);
+        row.appendChild(solBtn);
+        card.appendChild(head);
+        card.appendChild(prompt);
+        card.appendChild(row);
+        card.appendChild(fb);
+        card.appendChild(solBox);
+        box.appendChild(card);
+      });
+      return;
+    }
+
+    if (state.labTab === "sql") {
+      const grid = document.createElement("div");
+      grid.className = "lab-data-grid two-col";
+      grid.appendChild(buildDataTable(
+        "Tabla: Clientes(id, nombre, ciudad, compras)",
+        ["id", "nombre", "ciudad", "compras"],
+        LAB_SQL_CLIENTES.map((c) => [c.id, c.nombre, c.ciudad, c.compras]),
+        false
+      ));
+      grid.appendChild(buildDataTable(
+        "Tabla: Pedidos(id, cliente_id, total)",
+        ["id", "cliente_id", "total"],
+        LAB_SQL_PEDIDOS.map((p) => [p.id, p.cliente_id, p.total]),
+        false
+      ));
+      box.appendChild(grid);
+
+      LAB_SQL_EXERCISES.forEach((ex) => {
+        const card = document.createElement("article");
+        card.className = `lab-ex-card${state.labSqlSolved[ex.id] ? " solved" : ""}`;
+        const head = document.createElement("div");
+        head.className = "lab-ex-head";
+        const h3 = document.createElement("h3");
+        h3.style.margin = "0";
+        h3.style.fontSize = "1rem";
+        h3.textContent = ex.title;
+        const tag = document.createElement("span");
+        tag.className = "lab-ex-tag";
+        tag.textContent = state.labSqlSolved[ex.id] ? `✓ ${ex.tag}` : ex.tag;
+        head.appendChild(h3);
+        head.appendChild(tag);
+
+        const prompt = document.createElement("p");
+        prompt.className = "lab-ex-prompt";
+        prompt.textContent = ex.prompt;
+
+        const ta = document.createElement("textarea");
+        ta.className = "lab-textarea";
+        ta.placeholder = ex.placeholder;
+        ta.spellcheck = false;
+
+        const actions = document.createElement("div");
+        actions.style.display = "flex";
+        actions.style.flexWrap = "wrap";
+        actions.style.gap = "0.5rem";
+
+        const checkBtn = document.createElement("button");
+        checkBtn.type = "button";
+        checkBtn.className = "btn btn-teal";
+        checkBtn.textContent = "Validar consulta";
+
+        const solBtn = document.createElement("button");
+        solBtn.type = "button";
+        solBtn.className = "btn btn-secondary";
+        solBtn.textContent = "Ver solución";
+
+        const fb = document.createElement("div");
+        fb.className = "lab-feedback";
+        fb.hidden = true;
+
+        const solBox = document.createElement("div");
+        solBox.className = "lab-sol-box";
+        solBox.hidden = true;
+        solBox.textContent = ex.solution;
+
+        const resultWrap = document.createElement("div");
+        resultWrap.className = "lab-result-wrap";
+
+        checkBtn.addEventListener("click", () => {
+          const norm = normalizeSql(ta.value);
+          fb.hidden = false;
+          resultWrap.innerHTML = "";
+          if (!norm) {
+            fb.className = "lab-feedback err";
+            fb.textContent = "✗ Escribe una consulta SQL antes de validar.";
+            return;
+          }
+          if (ex.check(norm)) {
+            state.labSqlSolved[ex.id] = true;
+            card.classList.add("solved");
+            tag.textContent = `✓ ${ex.tag}`;
+            fb.className = "lab-feedback ok";
+            fb.textContent = "✓ Consulta válida. Resultado esperado:";
+            resultWrap.appendChild(buildDataTable("Resultado", ex.columns, ex.rows, false));
+            playChime("step");
+          } else {
+            fb.className = "lab-feedback err";
+            fb.textContent = `✗ La consulta no coincide con el patrón esperado de ${ex.tag}. Revisa tablas, columnas y cláusulas.`;
+          }
+        });
+        solBtn.addEventListener("click", () => {
+          solBox.hidden = !solBox.hidden;
+          resultWrap.innerHTML = "";
+          if (!solBox.hidden) resultWrap.appendChild(buildDataTable("Resultado esperado", ex.columns, ex.rows, false));
+        });
+
+        actions.appendChild(checkBtn);
+        actions.appendChild(solBtn);
+        card.appendChild(head);
+        card.appendChild(prompt);
+        card.appendChild(ta);
+        card.appendChild(actions);
+        card.appendChild(fb);
+        card.appendChild(solBox);
+        card.appendChild(resultWrap);
+        box.appendChild(card);
+      });
+      return;
+    }
+
+    // Pestaña Atajos y fórmulas (hoja de referencia rápida buscable sin tildes/mayúsculas)
+    const search = document.createElement("input");
+    search.type = "search";
+    search.className = "cheat-search";
+    search.placeholder = "Buscar atajo, fórmula o DAX (ignora tildes y mayúsculas)...";
+    search.value = state.quickrefQuery;
+
+    const filterBar = document.createElement("div");
+    filterBar.className = "filter-bar";
+    const apps = ["Todas", "Excel", "Word", "Access", "Power BI (DAX)"];
+    const grid = document.createElement("div");
+    grid.className = "cheat-grid";
+
+    const renderQuickList = () => {
+      const nq = normalizeSearchText(state.quickrefQuery.trim());
+      grid.innerHTML = "";
+      const filtered = LAB_QUICKREF.filter((item) => {
+        if (state.quickrefApp !== "Todas" && item.app !== state.quickrefApp) return false;
+        if (!nq) return true;
+        return normalizeSearchText(item.code).includes(nq)
+          || normalizeSearchText(item.desc).includes(nq)
+          || normalizeSearchText(item.app).includes(nq)
+          || normalizeSearchText(item.cat).includes(nq);
+      });
+      if (filtered.length === 0) {
+        const p = document.createElement("p");
+        p.style.color = "var(--ink-secondary)";
+        p.textContent = "Sin resultados para tu búsqueda.";
+        grid.appendChild(p);
+        return;
+      }
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "cheat-card";
+        const cat = document.createElement("span");
+        cat.className = "cheat-cat";
+        cat.textContent = `${item.app} · ${item.cat}`;
+        const code = document.createElement("code");
+        code.textContent = item.code;
+        const desc = document.createElement("p");
+        desc.style.margin = "0";
+        desc.style.fontSize = "0.85rem";
+        desc.style.color = "var(--ink-secondary)";
+        desc.textContent = item.desc;
+        const cb = document.createElement("button");
+        cb.type = "button";
+        cb.className = "btn btn-secondary";
+        cb.style.alignSelf = "flex-start";
+        cb.style.padding = "0.26rem 0.62rem";
+        cb.style.fontSize = "0.78rem";
+        cb.style.marginTop = "0.2rem";
+        cb.textContent = "Copiar";
+        cb.addEventListener("click", () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(item.code).catch(() => {});
+          }
+          cb.textContent = "✓ Copiado";
+          setTimeout(() => { cb.textContent = "Copiar"; }, 1200);
+        });
+        card.appendChild(cat);
+        card.appendChild(code);
+        card.appendChild(desc);
+        card.appendChild(cb);
+        grid.appendChild(card);
+      });
+    };
+
+    apps.forEach((appName) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `chip${state.quickrefApp === appName ? " active" : ""}`;
+      b.textContent = appName;
+      b.addEventListener("click", () => {
+        state.quickrefApp = appName;
+        filterBar.querySelectorAll(".chip").forEach((ch) => ch.classList.toggle("active", ch.textContent === appName));
+        renderQuickList();
+      });
+      filterBar.appendChild(b);
+    });
+
+    search.addEventListener("input", () => {
+      state.quickrefQuery = search.value;
+      renderQuickList();
+    });
+
+    box.appendChild(search);
+    box.appendChild(filterBar);
+    box.appendChild(grid);
+    renderQuickList();
   }
 
   // --- Comandos ---
@@ -1652,7 +3256,16 @@ window.OTTER_DAILY = {
   $("cmd-search").addEventListener("input", renderCommands);
   document.querySelectorAll(".area-tab").forEach((b) => b.addEventListener("click", () => selectArea(b.dataset.area)));
   $("btn-repaso-start").addEventListener("click", startRepasoSession);
-  document.querySelectorAll("#daily-area-tabs .chip").forEach((c) => c.addEventListener("click", () => { state.dailyArea = c.dataset.dailyArea; resetRepasoSession(); renderDailyQuiz(); }));
+  $("btn-sim-start").addEventListener("click", startSimulacroSession);
+  $("btn-notas-toggle").addEventListener("click", () => {
+    state.bookmarksOpen = !state.bookmarksOpen;
+    renderBookmarksPanel(state.dailyArea);
+  });
+  document.querySelectorAll("#lab-tabs .chip").forEach((c) => c.addEventListener("click", () => {
+    state.labTab = c.dataset.labTab;
+    renderLab();
+  }));
+  document.querySelectorAll("#daily-area-tabs .chip").forEach((c) => c.addEventListener("click", () => { state.dailyArea = c.dataset.dailyArea; resetRepasoSession(); resetSimulacroSession(); renderDailyQuiz(); }));
   document.querySelectorAll("#cmd-area-bar .chip").forEach((c) => c.addEventListener("click", () => { state.cmdArea = c.dataset.cmdArea; state.cmdCat = "Todos"; renderCommands(); }));
 
   document.querySelectorAll(".welcome-choice").forEach((b) => {
@@ -1786,6 +3399,24 @@ window.OTTER_DAILY = {
       }
     }
 
+    let notas = { office: {}, access: {}, bi: {} };
+    if (p.notas !== undefined) {
+      if (!isPlainObject(p.notas)) throw new Error("'notas' debe ser un objeto.");
+      notas = {};
+      for (const a of ["office", "access", "bi"]) {
+        notas[a] = p.notas[a] === undefined ? {} : sanitizeNotasMap(p.notas[a], true);
+      }
+    }
+
+    let marcadas = { office: {}, access: {}, bi: {} };
+    if (p.marcadas !== undefined) {
+      if (!isPlainObject(p.marcadas)) throw new Error("'marcadas' debe ser un objeto.");
+      marcadas = {};
+      for (const a of ["office", "access", "bi"]) {
+        marcadas[a] = p.marcadas[a] === undefined ? {} : sanitizeMarcadasMap(p.marcadas[a], true);
+      }
+    }
+
     return {
       completed_modules: completedModules,
       xp: p.xp,
@@ -1801,7 +3432,9 @@ window.OTTER_DAILY = {
         bi: validateDailyArea(p.daily.bi, "bi")
       },
       repaso,
-      stats
+      stats,
+      notas,
+      marcadas
     };
   }
 
@@ -1878,6 +3511,8 @@ window.OTTER_DAILY = {
     localStorage.removeItem(STORAGE_KEY);
     state.progress = defaultProgress();
     resetRepasoSession();
+    resetSimulacroSession();
+    state.bookmarksOpen = false;
     renderHeader(); selectArea("office"); applyTheme(state.progress.theme);
   });
 
