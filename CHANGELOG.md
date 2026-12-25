@@ -4,6 +4,15 @@ Todos los cambios notables de **OtterOffice** se documentan en este archivo.
 
 El formato sigue la convención de [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones siguen [Versionado Semántico](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Agregado
+- **Mini hoja de cálculo interactiva (`A1:E5`) en el Laboratorio:** nueva sub-pestaña **Hoja de cálculo** con grilla editable 5×5, barra de fórmulas superior, 2 plantillas de ejemplo (*Presupuesto mensual* y *Ventas trimestrales*), botón **Limpiar** y motor determinista de fórmulas sin `eval` con detección de referencias circulares (`SUMA`/`SUM`, `PROMEDIO`/`AVERAGE`, `MIN`, `MAX`, `CONTAR`/`COUNT`, `CONTAR.SI`/`COUNTIF`, `SI`/`IF` y aritmética de celdas `+ - * /`) recalculando en vivo.
+- **Consultas SQL ejecutables sobre CSV propio en el Laboratorio:** campo SQL y botón **Ejecutar sobre CSV** dentro del bloque **Tu propia tabla (CSV)** con evaluador determinista local (`SELECT *` o columnas, `WHERE` con `=`, `!=`, `>`, `>=`, `<`, `<=`, `LIKE`, `ORDER BY ASC|DESC` y `LIMIT N`) y resultados escapados en tabla HTML.
+- **Historial de simulacros por área y atajos de teclado:** guardado local en `progress.sim_history[area]` (hasta 20 intentos por área, compatible con respaldos anteriores sin `sim_history`), mini gráfica SVG de evolución + tabla compacta en Simulacro/Reto Diario, y atajos de teclado (`1–4` opción, `Enter` siguiente pregunta, `S` marcar ★) con leyenda discreta en Reto Diario, Repaso y Simulacro.
+- **Traducciones al inglés para áreas y los 32 módulos (`OTTER_EN_MODULES`):** descripciones de Paso 0 de las 3 áreas (`office`, `access`, `bi`), etiquetas de tracks y títulos/resúmenes de los 32 módulos traducidos al inglés cuando el idioma activo es `en`, conservando intactos los bancos de preguntas.
+- **Paridad i18n en los 10 idiomas (`OTTER_I18N`):** 28 nuevas claves añadidas con paridad exacta en `es, en, pt, fr, de, it, ja, zh, lt, hi`.
+
 ## [v2.3.0] - 2026-12-25
 
 ### Agregado
