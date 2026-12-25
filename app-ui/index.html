@@ -363,6 +363,33 @@ a { color: var(--teal); }
   .sim-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lab-data-grid.two-col { grid-template-columns: 1fr; }
 }
+/* --- Selector de idioma y aviso de contenido --- */
+.lang-select {
+  height: 34px;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lang-select:hover, .lang-select:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+.content-lang-notice {
+  margin: 0 0 0.9rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-inset);
+  color: var(--ink-secondary);
+  font-size: 0.84rem;
+}
+.content-lang-notice[hidden] { display: none; }
     </style>
   </head>
   <body>
@@ -371,6 +398,10 @@ a { color: var(--teal); }
         var _p = JSON.parse(localStorage.getItem("otter_office_progress_v1") || "{}");
         if (_p.theme === "dark" || _p.theme === "blue" || _p.theme === "light") {
           document.documentElement.dataset.theme = _p.theme;
+        }
+        var _l = localStorage.getItem("otter_office_lang_v1");
+        if (/^(es|en|pt|fr|de|it|ja|zh|lt|hi)$/.test(_l || "")) {
+          document.documentElement.lang = _l;
         }
       } catch (_) {}
     </script>
@@ -381,11 +412,11 @@ a { color: var(--teal); }
           <img src="data:image/jpeg;base64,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" class="brand-logo" alt="Logo OtterOffice" width="40" height="40" />
           <span>
             <span class="brand-title">OtterOffice</span>
-            <span class="brand-sub">Office · Access · Power BI · Fabric</span>
+            <span class="brand-sub" id="brand-sub">Office · Access · Power BI · Fabric</span>
           </span>
         </a>
 
-        <nav class="main-nav" aria-label="Navegación principal">
+        <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
           <button type="button" class="nav-btn active" data-view="home" id="nav-home">Ruta</button>
           <button type="button" class="nav-btn" data-view="daily" id="nav-daily">Reto diario</button>
           <button type="button" class="nav-btn" data-view="commands" id="nav-commands">Comandos</button>
@@ -393,7 +424,7 @@ a { color: var(--teal); }
           <button type="button" class="nav-btn" data-view="certs" id="nav-certs">Certificaciones</button>
         </nav>
 
-        <div class="progress-summary" aria-label="Tu progreso">
+        <div class="progress-summary" id="progress-summary" aria-label="Tu progreso">
           <button type="button" class="user-pill" id="btn-edit-name" title="Cambiar tu nombre y avatar">
             <img id="header-user-avatar" class="user-pill-avatar" alt="" width="22" height="22" hidden />
             <span id="header-user-name">Tu nombre</span>
@@ -403,6 +434,18 @@ a { color: var(--teal); }
           <button type="button" class="icon-btn" id="btn-open-welcome" title="¿Qué quieres aprender hoy?">🧭</button>
           <button type="button" class="icon-btn" id="btn-toggle-sound" aria-label="Activar o desactivar sonido" aria-pressed="true" title="Sonido activado">🔊</button>
           <button type="button" class="icon-btn" id="btn-toggle-theme" aria-label="Cambiar tema visual" title="Tema: Claro">☀️</button>
+          <select id="lang-select" class="lang-select" aria-label="Idioma de la interfaz">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+            <option value="pt">Português</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+            <option value="lt">Lietuvių</option>
+            <option value="hi">हिन्दी</option>
+          </select>
         </div>
       </div>
       <div class="top-progress-track" id="top-progress-track" role="progressbar" aria-label="Progreso general" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -422,18 +465,18 @@ a { color: var(--teal); }
     <main class="page-container">
       <!-- Vista Inicio / Ruta -->
       <section id="view-home" class="view active">
-        <div class="area-switcher" role="tablist" aria-label="Elegir área de aprendizaje">
+        <div class="area-switcher" id="area-switcher" role="tablist" aria-label="Elegir área de aprendizaje">
           <button type="button" class="area-tab active" data-area="office" id="area-tab-office">
             <span class="area-icon">📘</span>
-            <span><strong>Microsoft Office</strong><span>Word, Excel, PowerPoint, Outlook · 8 módulos · 310 retos</span></span>
+            <span><strong id="area-office-title">Microsoft Office</strong><span id="area-office-sub">Word, Excel, PowerPoint, Outlook · 8 módulos · 310 retos</span></span>
           </button>
           <button type="button" class="area-tab" data-area="access" id="area-tab-access">
             <span class="area-icon">🗄️</span>
-            <span><strong>Microsoft Access</strong><span>Tablas, SQL, Formularios, Informes · 8 módulos · 310 retos</span></span>
+            <span><strong id="area-access-title">Microsoft Access</strong><span id="area-access-sub">Tablas, SQL, Formularios, Informes · 8 módulos · 310 retos</span></span>
           </button>
           <button type="button" class="area-tab" data-area="bi" id="area-tab-bi">
             <span class="area-icon">📊</span>
-            <span><strong>Power BI &amp; Fabric</strong><span>PL-300, DP-600, DP-700 · 16 módulos · 310 retos</span></span>
+            <span><strong id="area-bi-title">Power BI &amp; Fabric</strong><span id="area-bi-sub">PL-300, DP-600, DP-700 · 16 módulos · 310 retos</span></span>
           </button>
         </div>
 
@@ -450,6 +493,7 @@ a { color: var(--teal); }
               <button type="button" class="btn btn-teal" id="btn-jump-daily-area">Ir al reto diario de esta área (10 hoy) →</button>
             </div>
           </div>
+          <p id="home-lang-notice" class="content-lang-notice" role="note" hidden></p>
           <div id="area-cert-banner" class="cert-banner" hidden aria-live="polite"></div>
           <div class="modules-grid" id="modules-grid"></div>
         </section>
@@ -472,8 +516,8 @@ a { color: var(--teal); }
       <section id="view-daily" class="view">
         <div class="section-head">
           <p class="eyebrow" id="daily-meta">Reto diario · 10 preguntas sin repetir en 31 días</p>
-          <h1>Reto diario por área (930 preguntas únicas)</h1>
-          <p>Cada área tiene su propio banco independiente de <strong>310 preguntas</strong>: 10 al día durante 31 días (+10 XP/acierto y +25 XP bono diario).</p>
+          <h1 id="daily-heading">Reto diario por área (930 preguntas únicas)</h1>
+          <p id="daily-sub">Cada área tiene su propio banco independiente de 310 preguntas: 10 al día durante 31 días (+10 XP/acierto y +25 XP bono diario).</p>
           <div class="filter-bar" id="daily-area-tabs">
             <button type="button" class="chip active" data-daily-area="office">📘 Office (310)</button>
             <button type="button" class="chip" data-daily-area="access">🗄️ Access (310)</button>
@@ -487,6 +531,7 @@ a { color: var(--teal); }
             <button type="button" class="btn btn-secondary" id="btn-notas-toggle">Marcadas y notas (0)</button>
           </div>
         </div>
+        <p id="daily-lang-notice" class="content-lang-notice" role="note" hidden></p>
         <div id="daily-bookmarks-panel" class="bookmarks-panel" hidden aria-live="polite"></div>
         <div id="daily-questions-container"></div>
         <div id="daily-weak-points" class="weak-points-panel" aria-live="polite"></div>
@@ -495,12 +540,12 @@ a { color: var(--teal); }
       <!-- Vista Comandos -->
       <section id="view-commands" class="view">
         <div class="section-head">
-          <p class="eyebrow">Referencia rápida · 80 comandos y atajos</p>
-          <h1>Comandos de Office, Access y Power BI</h1>
-          <p>Filtra por área o categoría y copia cualquier fórmula, consulta o atajo con un clic.</p>
+          <p class="eyebrow" id="cmd-eyebrow">Referencia rápida · 80 comandos y atajos</p>
+          <h1 id="cmd-heading">Comandos de Office, Access y Power BI</h1>
+          <p id="cmd-sub">Filtra por área o categoría y copia cualquier fórmula, consulta o atajo con un clic.</p>
           <input type="search" id="cmd-search" class="cheat-search" placeholder="Buscar (ej. BUSCARX, GROUP BY, CALCULATE, RLS)..." />
           <div class="filter-bar" id="cmd-area-bar">
-            <button type="button" class="chip active" data-cmd-area="all">Todos (80)</button>
+            <button type="button" class="chip active" data-cmd-area="all" id="cmd-area-all">Todos (80)</button>
             <button type="button" class="chip" data-cmd-area="office">📘 Office (20)</button>
             <button type="button" class="chip" data-cmd-area="access">🗄️ Access (20)</button>
             <button type="button" class="chip" data-cmd-area="bi">📊 Power BI (40)</button>
@@ -513,13 +558,13 @@ a { color: var(--teal); }
       <!-- Vista Laboratorio offline -->
       <section id="view-lab" class="view">
         <div class="section-head">
-          <p class="eyebrow">Práctica offline sin dependencias · Fórmulas, SQL y atajos</p>
-          <h1>Laboratorio práctico</h1>
-          <p>Practica fórmulas de Excel en español o inglés, consultas SQL de Access y consulta una hoja rápida buscable de atajos y fórmulas clave.</p>
+          <p class="eyebrow" id="lab-eyebrow">Práctica offline sin dependencias · Fórmulas, SQL y atajos</p>
+          <h1 id="lab-heading">Laboratorio práctico</h1>
+          <p id="lab-sub">Practica fórmulas de Excel en español o inglés, consultas SQL de Access y consulta una hoja rápida buscable de atajos y fórmulas clave.</p>
           <div class="filter-bar" id="lab-tabs" role="tablist" aria-label="Pestañas del laboratorio">
-            <button type="button" class="chip active" data-lab-tab="excel">Fórmulas Excel (6)</button>
-            <button type="button" class="chip" data-lab-tab="sql">SQL Access (5)</button>
-            <button type="button" class="chip" data-lab-tab="quickref">Atajos y fórmulas</button>
+            <button type="button" class="chip active" data-lab-tab="excel" id="lab-tab-excel">Fórmulas Excel (6)</button>
+            <button type="button" class="chip" data-lab-tab="sql" id="lab-tab-sql">SQL Access (5)</button>
+            <button type="button" class="chip" data-lab-tab="quickref" id="lab-tab-quickref">Atajos y fórmulas</button>
           </div>
         </div>
         <div id="lab-content"></div>
@@ -528,12 +573,12 @@ a { color: var(--teal); }
       <!-- Vista Certificaciones oficiales -->
       <section id="view-certs" class="view">
         <div class="section-head">
-          <p class="eyebrow">Presentaciones de exámenes y enlaces oficiales</p>
-          <h1>Certificaciones Microsoft Office, Access, Power BI y Fabric</h1>
-          <p>Revisa qué evalúa cada examen (puntaje típico aprobatorio: <strong>700/1000</strong>) y ve directo a la página oficial de <strong>Microsoft Learn</strong> para consultar objetivos vigentes y agendar tu examen. <span class="muted"><strong>Verificado en diciembre de 2026.</strong></span></p>
+          <p class="eyebrow" id="certs-eyebrow">Presentaciones de exámenes y enlaces oficiales</p>
+          <h1 id="certs-heading">Certificaciones Microsoft Office, Access, Power BI y Fabric</h1>
+          <p id="certs-sub">Revisa qué evalúa cada examen (puntaje típico aprobatorio: 700/1000) y ve directo a la página oficial de Microsoft Learn para consultar objetivos vigentes y agendar tu examen.</p>
         </div>
         <div id="certs-container"></div>
-        <p class="disclaimer"><strong>Aviso legal:</strong> OtterOffice es una guía de estudio independiente con contenido 100% original en español. No está afiliado, patrocinado ni avalado por Microsoft Corporation ni contiene copias de exámenes. Microsoft Office, Word, Excel, PowerPoint, Outlook, Access, Power BI, Microsoft Fabric, MOS, MO-110, MO-210, MO-310, MO-500, PL-900, PL-300, DP-600 y DP-700 son marcas comerciales de Microsoft. Los enlaces redirigen a páginas públicas oficiales de Microsoft Learn.</p>
+        <p class="disclaimer"><strong id="certs-disclaimer-strong">Aviso legal:</strong> <span id="certs-disclaimer-text">OtterOffice es una guía de estudio independiente con contenido 100% original en español. No está afiliado, patrocinado ni avalado por Microsoft Corporation ni contiene copias de exámenes. Microsoft Office, Word, Excel, PowerPoint, Outlook, Access, Power BI, Microsoft Fabric, MOS, MO-110, MO-210, MO-310, MO-500, PL-900, PL-300, DP-600 y DP-700 son marcas comerciales de Microsoft. Los enlaces redirigen a páginas públicas oficiales de Microsoft Learn.</span></p>
       </section>
     </main>
 
@@ -551,17 +596,17 @@ a { color: var(--teal); }
           <button type="button" class="welcome-choice" data-pick-area="office">
             <span class="wc-icon">📘</span>
             <strong>Microsoft Office</strong>
-            <span>Lógica + Word, Excel, PowerPoint, Outlook y 310 retos diarios.</span>
+            <span id="welcome-office-sub">Lógica + Word, Excel, PowerPoint, Outlook y 310 retos diarios.</span>
           </button>
           <button type="button" class="welcome-choice" data-pick-area="access">
             <span class="wc-icon">🗄️</span>
             <strong>Microsoft Access</strong>
-            <span>Tablas, normalización, SQL, formularios, informes y 310 retos diarios.</span>
+            <span id="welcome-access-sub">Tablas, normalización, SQL, formularios, informes y 310 retos diarios.</span>
           </button>
           <button type="button" class="welcome-choice" data-pick-area="bi">
             <span class="wc-icon">📊</span>
             <strong>Power BI &amp; Fabric</strong>
-            <span>PL-300, DP-600, DP-700, DAX, Power Query y 310 retos diarios.</span>
+            <span id="welcome-bi-sub">PL-300, DP-600, DP-700, DAX, Power Query y 310 retos diarios.</span>
           </button>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-top:0.5rem;">
@@ -575,13 +620,13 @@ a { color: var(--teal); }
     <div class="modal-backdrop" id="name-modal" hidden>
       <div class="modal-card" style="max-width:520px;" role="dialog" aria-modal="true" aria-labelledby="name-modal-title">
         <h2 id="name-modal-title" style="margin:0 0 0.3rem;font-family:var(--font-display);">¿Cómo te llamas?</h2>
-        <p style="margin:0 0 0.8rem;color:var(--ink-secondary);font-size:0.9rem;">Personaliza tu perfil local y elige tu avatar de la familia Otter.</p>
+        <p id="name-modal-sub" style="margin:0 0 0.8rem;color:var(--ink-secondary);font-size:0.9rem;">Personaliza tu perfil local y elige tu avatar de la familia Otter.</p>
         <form id="name-form">
           <input type="text" id="user-name-input" maxlength="28" placeholder="Tu nombre o apodo" style="width:100%;padding:0.6rem 0.85rem;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-paper);color:var(--ink-primary);font-size:0.95rem;" />
           <div class="avatar-grid" id="avatar-grid"></div>
           <div style="display:flex;justify-content:flex-end;gap:0.6rem;">
             <button type="button" class="btn btn-secondary" id="btn-skip-name">Cancelar</button>
-            <button type="submit" class="btn btn-primary">Guardar perfil</button>
+            <button type="submit" class="btn btn-primary" id="btn-save-profile">Guardar perfil</button>
           </div>
         </form>
       </div>
@@ -589,7 +634,7 @@ a { color: var(--teal); }
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <p><strong>OtterOffice</strong> · Guía local de Microsoft Office, Access, Power BI y Fabric.</p>
+        <p id="footer-text">OtterOffice · Guía local de Microsoft Office, Access, Power BI y Fabric.</p>
         <div class="footer-actions">
           <span class="app-version-label" id="app-version-label">v2.2.0</span>
           <button type="button" class="btn-link" id="btn-check-updates">Buscar actualizaciones</button>
@@ -616,7 +661,1764 @@ window.OTTER_DAILY = {
     <script>
 (function () {
   const STORAGE_KEY = "otter_office_progress_v1";
+  const LANG_STORAGE_KEY = "otter_office_lang_v1";
+  const SUPPORTED_LANGS = ["es", "en", "pt", "fr", "de", "it", "ja", "zh", "lt", "hi"];
+  window.OTTER_I18N = {
+  "es": {
+    "langLabel": "Idioma de la interfaz",
+    "pageTitle": "OtterOffice — Office, Access, Power BI y certificaciones Microsoft",
+    "brandHomeAria": "OtterOffice inicio",
+    "brandSub": "Office · Access · Power BI · Fabric",
+    "navAria": "Navegación principal",
+    "navHome": "Ruta",
+    "navDaily": "Reto diario",
+    "navCommands": "Comandos",
+    "navLab": "Laboratorio",
+    "navCerts": "Certificaciones",
+    "progressAria": "Tu progreso",
+    "editNameTitle": "Cambiar tu nombre y avatar",
+    "yourName": "Tu nombre",
+    "helloUser": "Hola, {name}",
+    "openWelcomeTitle": "¿Qué quieres aprender hoy?",
+    "soundToggleAria": "Activar o desactivar sonido",
+    "soundOnTitle": "Sonido activado",
+    "soundOffTitle": "Sonido desactivado",
+    "themeToggleAria": "Cambiar tema visual",
+    "themeTitle": "Tema: {label} (clic para {next})",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro",
+    "themeBlue": "Descanso visual azul",
+    "progressBarAria": "Progreso general",
+    "progressTrackTitle": "Progreso general: {done}/{total} módulos ({pct}%)",
+    "updateAvailableDefault": "Hay una nueva versión de OtterOffice disponible.",
+    "updateAvailableVer": "Nueva versión disponible: OtterOffice v{version}",
+    "updateNow": "Actualizar ahora",
+    "updateLater": "Más tarde",
+    "updateSearching": "Buscando…",
+    "updateDesktopOnly": "El autoactualizador solo funciona en la app de escritorio.",
+    "updateUpToDate": "Ya tienes la última versión de OtterOffice instalada.",
+    "updateError": "No se pudo comprobar actualizaciones. {err}",
+    "updateDownloading": "Descargando…",
+    "updateDownloadingVer": "Descargando e instalando OtterOffice v{version}…",
+    "updateInstallError": "Error al instalar: {err}",
+    "updateRetry": "Reintentar",
+    "contentLangNotice": "Nota: las preguntas y el contenido educativo están en español; la interfaz está traducida al idioma seleccionado.",
+    "areaSwitcherAria": "Elegir área de aprendizaje",
+    "areaOfficeTitle": "Microsoft Office",
+    "areaOfficeSub": "Word, Excel, PowerPoint, Outlook · 8 módulos · 310 retos",
+    "areaAccessTitle": "Microsoft Access",
+    "areaAccessSub": "Tablas, SQL, Formularios, Informes · 8 módulos · 310 retos",
+    "areaBiTitle": "Power BI & Fabric",
+    "areaBiSub": "PL-300, DP-600, DP-700 · 16 módulos · 310 retos",
+    "modulesOfficeHeading": "Módulos de Microsoft Office (8)",
+    "modulesOfficeSub": "Domina Word, Excel, PowerPoint, Outlook y Microsoft 365 paso a paso.",
+    "modulesAccessHeading": "Módulos de Microsoft Access (8)",
+    "modulesAccessSub": "Aprende diseño relacional, normalización, SQL, formularios e informes.",
+    "modulesBiHeading": "Módulos de Power BI y Fabric (16)",
+    "modulesBiSub": "Preparación completa para PL-300 y las certificaciones DP-600 y DP-700.",
+    "jumpDailyArea": "Ir al reto diario de esta área (10 hoy) →",
+    "filterAll": "Todos",
+    "certRouteOffice": "Ruta Office",
+    "certRouteAccess": "Ruta Access",
+    "certRouteBi": "Ruta Power BI & Fabric",
+    "certBannerTitle": "¡{route} completada!",
+    "certBannerSub": "Descarga tu constancia de estudio personal en formato HTML imprimible.",
+    "certDownloadBtn": "Descargar constancia",
+    "certDocTitle": "Constancia · {route} · OtterOffice",
+    "certBrand": "OtterOffice · Estudio Local",
+    "certHeading": "Constancia de estudio",
+    "certSubtitle": "Se otorga la presente constancia personal a",
+    "certDefaultStudent": "Estudiante",
+    "certRouteLine": "por completar todos los módulos de la {route} ({count} módulos).",
+    "certModulesHeading": "Módulos completados",
+    "certIssueDate": "Fecha de emisión: {date}",
+    "certDisclaimer": "Constancia de estudio personal. No es una certificación oficial y no está avalada por Microsoft Corporation.",
+    "certPrintBtn": "Imprimir o guardar como PDF",
+    "backHome": "← Volver a la ruta",
+    "tabLearn": "1. Aprende",
+    "tabPractice": "2. Practica",
+    "lessonDone": "✓ Completado",
+    "modDone": "✓ Listo",
+    "modScenarios": "{n} escenarios",
+    "dailyMetaDefault": "Reto diario · 10 preguntas sin repetir en 31 días",
+    "dailyMetaArea": "Reto diario de {area} · {date} · 310 preguntas sin repetir en 31 días",
+    "dailyHeading": "Reto diario por área (930 preguntas únicas)",
+    "dailySub": "Cada área tiene su propio banco independiente de 310 preguntas: 10 al día durante 31 días (+10 XP/acierto y +25 XP bono diario).",
+    "dailyTodayPill": "{n}/10 hoy ({area})",
+    "dailyStreakPill": "Racha: {n} {unit}",
+    "dailyStreakDay": "día",
+    "dailyStreakDays": "días",
+    "repasoBtn": "Repasar ({n})",
+    "repasoHeading": "Repaso de errores · {area} ({done}/{total})",
+    "repasoNote": "Sin XP ni cambios en tu racha diaria",
+    "simStartBtn": "Simulacro (30 preguntas · 25 min)",
+    "simTitle": "Simulacro · {area} ({answered}/{total} respondidas)",
+    "simNote": "Aprobado ≥ 70%. No altera tu racha ni tus 10 preguntas diarias.",
+    "simFinish": "Finalizar simulacro",
+    "simCancel": "Cancelar",
+    "simResultTitle": "Resultado del simulacro · {area}",
+    "simPassed": "Aprobado (≥70%)",
+    "simFailed": "No aprobado (<70%)",
+    "simReviewErrors": "Repasar errores de este simulacro ({n})",
+    "simNew": "Nuevo simulacro",
+    "simBackDaily": "← Volver al reto diario",
+    "simBreakdownTitle": "Desglose por tema",
+    "simErrorsTitle": "Errores del simulacro · {area} ({n})",
+    "simErrorsNote": "Revisa la respuesta correcta y la explicación de cada pregunta fallada o sin responder.",
+    "simSeeSummary": "← Ver resumen",
+    "notasToggleBtn": "Marcadas y notas ({n})",
+    "bookmarksHeading": "Preguntas marcadas y notas · {area} ({n})",
+    "closeBtn": "Cerrar",
+    "weakPointsHeading": "Puntos débiles · {area}",
+    "weakPointsSub": "Basado únicamente en tus respuestas del Reto Diario",
+    "weakPointsNoData": "Aún sin datos suficientes",
+    "cmdEyebrow": "Referencia rápida · 80 comandos y atajos",
+    "cmdHeading": "Comandos de Office, Access y Power BI",
+    "cmdSub": "Filtra por área o categoría y copia cualquier fórmula, consulta o atajo con un clic.",
+    "cmdSearchPlaceholder": "Buscar (ej. BUSCARX, GROUP BY, CALCULATE, RLS)...",
+    "cmdAreaAll": "Todos (80)",
+    "cmdCopy": "Copiar",
+    "cmdCopied": "✓ Copiado",
+    "labEyebrow": "Práctica offline sin dependencias · Fórmulas, SQL y atajos",
+    "labHeading": "Laboratorio práctico",
+    "labSub": "Practica fórmulas de Excel en español o inglés, consultas SQL de Access y consulta una hoja rápida buscable de atajos y fórmulas clave.",
+    "labTabsAria": "Pestañas del laboratorio",
+    "labTabExcel": "Fórmulas Excel (6)",
+    "labTabSql": "SQL Access (5)",
+    "labTabQuickref": "Atajos y fórmulas",
+    "labExcelTableTitle": "Hoja de ejemplo · Rango A1:E6",
+    "labEvaluate": "Evaluar",
+    "labValidateSql": "Validar consulta",
+    "labShowSol": "Ver solución",
+    "labExpectedSol": "Solución esperada: {sol}",
+    "labQuickrefPlaceholder": "Buscar atajo, fórmula o DAX (ignora tildes y mayúsculas)...",
+    "labNoResults": "Sin resultados para tu búsqueda.",
+    "certsEyebrow": "Presentaciones de exámenes y enlaces oficiales",
+    "certsHeading": "Certificaciones Microsoft Office, Access, Power BI y Fabric",
+    "certsSub": "Revisa qué evalúa cada examen (puntaje típico aprobatorio: 700/1000) y ve directo a la página oficial de Microsoft Learn para consultar detalles e inscribirte.",
+    "certsDisclaimerStrong": "Aviso legal:",
+    "certsDisclaimerText": "OtterOffice es una guía de estudio independiente con contenido 100% original en español. No está afiliado, patrocinado ni avalado por Microsoft Corporation y no incluye preguntas filtradas ni copias de exámenes. Microsoft, Office, Word, Excel, PowerPoint, Outlook, Teams, OneDrive, Access, Power BI, Microsoft Fabric y Microsoft Learn son marcas comerciales de Microsoft Corporation.",
+    "certOpenExam": "Presentar examen en Microsoft ↗",
+    "certOpenGuide": "Guía oficial ↗",
+    "welcomeTitle": "¿Qué quieres aprender hoy?",
+    "welcomeTitleUser": "¿Qué quieres aprender hoy, {name}?",
+    "welcomeSub": "Elige tu área para empezar con la lógica fundamental y luego los retos.",
+    "welcomeOfficeSub": "Lógica + Word, Excel, PowerPoint, Outlook y 310 retos diarios.",
+    "welcomeAccessSub": "Tablas, normalización, SQL, formularios, informes y 310 retos diarios.",
+    "welcomeBiSub": "PL-300, DP-600, DP-700, DAX, Power Query y 310 retos diarios.",
+    "welcomeEditProfile": "Cambiar mi nombre o avatar",
+    "welcomeOpenCerts": "Ver exámenes oficiales ↗",
+    "nameModalTitle": "¿Cómo te llamas?",
+    "nameModalSub": "Personaliza tu perfil local y elige tu avatar de la familia Otter.",
+    "nameInputPlaceholder": "Tu nombre o apodo",
+    "btnCancel": "Cancelar",
+    "btnSaveProfile": "Guardar perfil",
+    "footerText": "OtterOffice · Guía local de Microsoft Office, Access, Power BI y Fabric.",
+    "btnCheckUpdates": "Buscar actualizaciones",
+    "btnExportProgress": "Exportar progreso",
+    "btnImportProgress": "Importar progreso",
+    "btnResetProgress": "Reiniciar mi progreso",
+    "importErrSize": "El archivo supera el tamaño máximo permitido (10 MB). No se modificó tu progreso.",
+    "importErrRead": "No se pudo leer el archivo seleccionado. No se modificó tu progreso.",
+    "importErrJson": "El archivo está dañado o no es un JSON válido. No se modificó tu progreso.",
+    "importErrInvalid": "No se pudo importar el progreso: {err} No se modificó tu progreso actual.",
+    "importConfirm": "¿Reemplazar tu progreso actual con el del archivo?\n\nApp: OtterOffice\nXP en el archivo: {xp} XP\nMódulos completados: {done}",
+    "importErrSave": "No se pudo guardar el progreso en el almacenamiento local.",
+    "resetConfirm": "¿Seguro que quieres reiniciar todo tu progreso de OtterOffice?"
+  },
+  "en": {
+    "langLabel": "Interface language",
+    "pageTitle": "OtterOffice — Office, Access, Power BI and Microsoft certifications",
+    "brandHomeAria": "OtterOffice home",
+    "brandSub": "Office · Access · Power BI · Fabric",
+    "navAria": "Main navigation",
+    "navHome": "Path",
+    "navDaily": "Daily challenge",
+    "navCommands": "Commands",
+    "navLab": "Lab",
+    "navCerts": "Certifications",
+    "progressAria": "Your progress",
+    "editNameTitle": "Change your name and avatar",
+    "yourName": "Your name",
+    "helloUser": "Hi, {name}",
+    "openWelcomeTitle": "What do you want to learn today?",
+    "soundToggleAria": "Toggle sound",
+    "soundOnTitle": "Sound enabled",
+    "soundOffTitle": "Sound muted",
+    "themeToggleAria": "Switch visual theme",
+    "themeTitle": "Theme: {label} (click for {next})",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeBlue": "Blue eye-comfort",
+    "progressBarAria": "Overall progress",
+    "progressTrackTitle": "Overall progress: {done}/{total} modules ({pct}%)",
+    "updateAvailableDefault": "A new version of OtterOffice is available.",
+    "updateAvailableVer": "New version available: OtterOffice v{version}",
+    "updateNow": "Update now",
+    "updateLater": "Later",
+    "updateSearching": "Checking…",
+    "updateDesktopOnly": "The auto-updater only works in the desktop app.",
+    "updateUpToDate": "You already have the latest version of OtterOffice installed.",
+    "updateError": "Could not check for updates. {err}",
+    "updateDownloading": "Downloading…",
+    "updateDownloadingVer": "Downloading and installing OtterOffice v{version}…",
+    "updateInstallError": "Install failed: {err}",
+    "updateRetry": "Retry",
+    "contentLangNotice": "Note: questions and educational content are currently in Spanish; the interface is translated into your selected language.",
+    "areaSwitcherAria": "Choose learning area",
+    "areaOfficeTitle": "Microsoft Office",
+    "areaOfficeSub": "Word, Excel, PowerPoint, Outlook · 8 modules · 310 challenges",
+    "areaAccessTitle": "Microsoft Access",
+    "areaAccessSub": "Tables, SQL, Forms, Reports · 8 modules · 310 challenges",
+    "areaBiTitle": "Power BI & Fabric",
+    "areaBiSub": "PL-300, DP-600, DP-700 · 16 modules · 310 challenges",
+    "modulesOfficeHeading": "Microsoft Office modules (8)",
+    "modulesOfficeSub": "Master Word, Excel, PowerPoint, Outlook and Microsoft 365 step by step.",
+    "modulesAccessHeading": "Microsoft Access modules (8)",
+    "modulesAccessSub": "Learn relational design, normalization, SQL, forms and reports.",
+    "modulesBiHeading": "Power BI & Fabric modules (16)",
+    "modulesBiSub": "Complete preparation for PL-300 and the DP-600 and DP-700 certifications.",
+    "jumpDailyArea": "Go to this area's daily challenge (10 today) →",
+    "filterAll": "All",
+    "certRouteOffice": "Office Path",
+    "certRouteAccess": "Access Path",
+    "certRouteBi": "Power BI & Fabric Path",
+    "certBannerTitle": "{route} completed!",
+    "certBannerSub": "Download your personal study record in printable HTML format.",
+    "certDownloadBtn": "Download record",
+    "certDocTitle": "Study Record · {route} · OtterOffice",
+    "certBrand": "OtterOffice · Local Study",
+    "certHeading": "Study Record",
+    "certSubtitle": "This personal study record is awarded to",
+    "certDefaultStudent": "Student",
+    "certRouteLine": "for completing all modules in the {route} ({count} modules).",
+    "certModulesHeading": "Completed modules",
+    "certIssueDate": "Issue date: {date}",
+    "certDisclaimer": "Personal study record. This is not an official certification and is not endorsed by Microsoft Corporation.",
+    "certPrintBtn": "Print or save as PDF",
+    "backHome": "← Back to path",
+    "tabLearn": "1. Learn",
+    "tabPractice": "2. Practice",
+    "lessonDone": "✓ Completed",
+    "modDone": "✓ Done",
+    "modScenarios": "{n} scenarios",
+    "dailyMetaDefault": "Daily challenge · 10 non-repeating questions over 31 days",
+    "dailyMetaArea": "{area} daily challenge · {date} · 310 unique questions over 31 days",
+    "dailyHeading": "Daily challenge by area (930 unique questions)",
+    "dailySub": "Each area has its own independent bank of 310 questions: 10 per day for 31 days (+10 XP per correct answer and +25 XP daily bonus).",
+    "dailyTodayPill": "{n}/10 today ({area})",
+    "dailyStreakPill": "Streak: {n} {unit}",
+    "dailyStreakDay": "day",
+    "dailyStreakDays": "days",
+    "repasoBtn": "Review ({n})",
+    "repasoHeading": "Mistake review · {area} ({done}/{total})",
+    "repasoNote": "No XP or changes to your daily streak",
+    "simStartBtn": "Mock exam (30 questions · 25 min)",
+    "simTitle": "Mock exam · {area} ({answered}/{total} answered)",
+    "simNote": "Pass ≥ 70%. Does not affect your streak or daily 10 questions.",
+    "simFinish": "Finish mock exam",
+    "simCancel": "Cancel",
+    "simResultTitle": "Mock exam result · {area}",
+    "simPassed": "Passed (≥70%)",
+    "simFailed": "Not passed (<70%)",
+    "simReviewErrors": "Review errors from this mock exam ({n})",
+    "simNew": "New mock exam",
+    "simBackDaily": "← Back to daily challenge",
+    "simBreakdownTitle": "Breakdown by topic",
+    "simErrorsTitle": "Mock exam errors · {area} ({n})",
+    "simErrorsNote": "Review the correct answer and explanation for each missed or unanswered question.",
+    "simSeeSummary": "← View summary",
+    "notasToggleBtn": "Bookmarks & notes ({n})",
+    "bookmarksHeading": "Bookmarks & notes · {area} ({n})",
+    "closeBtn": "Close",
+    "weakPointsHeading": "Weak points · {area}",
+    "weakPointsSub": "Based solely on your Daily Challenge answers",
+    "weakPointsNoData": "Not enough data yet",
+    "cmdEyebrow": "Quick reference · 80 commands & shortcuts",
+    "cmdHeading": "Office, Access & Power BI commands",
+    "cmdSub": "Filter by area or category and copy any formula, query or shortcut with one click.",
+    "cmdSearchPlaceholder": "Search (e.g. XLOOKUP, GROUP BY, CALCULATE, RLS)...",
+    "cmdAreaAll": "All (80)",
+    "cmdCopy": "Copy",
+    "cmdCopied": "✓ Copied",
+    "labEyebrow": "Offline practice · Formulas, SQL & shortcuts",
+    "labHeading": "Practice lab",
+    "labSub": "Practice Excel formulas in Spanish or English, Access SQL queries, and search a quick reference sheet of key shortcuts and formulas.",
+    "labTabsAria": "Lab tabs",
+    "labTabExcel": "Excel formulas (6)",
+    "labTabSql": "Access SQL (5)",
+    "labTabQuickref": "Shortcuts & formulas",
+    "labExcelTableTitle": "Sample sheet · Range A1:E6",
+    "labEvaluate": "Evaluate",
+    "labValidateSql": "Validate query",
+    "labShowSol": "Show solution",
+    "labExpectedSol": "Expected solution: {sol}",
+    "labQuickrefPlaceholder": "Search shortcut, formula or DAX (ignores accents and case)...",
+    "labNoResults": "No results for your search.",
+    "certsEyebrow": "Exam overviews and official links",
+    "certsHeading": "Microsoft Office, Access, Power BI & Fabric certifications",
+    "certsSub": "Review what each exam covers (typical passing score: 700/1000) and go straight to the official Microsoft Learn page for details and scheduling.",
+    "certsDisclaimerStrong": "Legal notice:",
+    "certsDisclaimerText": "OtterOffice is an independent study guide with 100% original Spanish educational content. It is not affiliated with, sponsored by, or endorsed by Microsoft Corporation, and contains no leaked exam questions. Microsoft, Office, Word, Excel, PowerPoint, Outlook, Teams, OneDrive, Access, Power BI, Microsoft Fabric and Microsoft Learn are trademarks of Microsoft Corporation.",
+    "certOpenExam": "View exam on Microsoft ↗",
+    "certOpenGuide": "Official guide ↗",
+    "welcomeTitle": "What do you want to learn today?",
+    "welcomeTitleUser": "What do you want to learn today, {name}?",
+    "welcomeSub": "Choose your area to start with core logic and then practice challenges.",
+    "welcomeOfficeSub": "Core logic + Word, Excel, PowerPoint, Outlook and 310 daily challenges.",
+    "welcomeAccessSub": "Tables, normalization, SQL, forms, reports and 310 daily challenges.",
+    "welcomeBiSub": "PL-300, DP-600, DP-700, DAX, Power Query and 310 daily challenges.",
+    "welcomeEditProfile": "Change my name or avatar",
+    "welcomeOpenCerts": "View official exams ↗",
+    "nameModalTitle": "What's your name?",
+    "nameModalSub": "Personalize your local profile and pick your Otter family avatar.",
+    "nameInputPlaceholder": "Your name or nickname",
+    "btnCancel": "Cancel",
+    "btnSaveProfile": "Save profile",
+    "footerText": "OtterOffice · Local guide for Microsoft Office, Access, Power BI and Fabric.",
+    "btnCheckUpdates": "Check for updates",
+    "btnExportProgress": "Export progress",
+    "btnImportProgress": "Import progress",
+    "btnResetProgress": "Reset progress",
+    "importErrSize": "The file exceeds the maximum allowed size (10 MB). Your progress was not changed.",
+    "importErrRead": "Could not read the selected file. Your progress was not changed.",
+    "importErrJson": "The file is corrupted or not valid JSON. Your progress was not changed.",
+    "importErrInvalid": "Could not import progress: {err} Your current progress was not changed.",
+    "importConfirm": "Replace your current progress with the file?\n\nApp: OtterOffice\nXP in file: {xp} XP\nCompleted modules: {done}",
+    "importErrSave": "Could not save progress to local storage.",
+    "resetConfirm": "Are you sure you want to reset all your OtterOffice progress?"
+  },
+  "pt": {
+    "langLabel": "Idioma da interface",
+    "pageTitle": "OtterOffice — Office, Access, Power BI e certificações Microsoft",
+    "brandHomeAria": "Início do OtterOffice",
+    "brandSub": "Office · Access · Power BI · Fabric",
+    "navAria": "Navegação principal",
+    "navHome": "Trilha",
+    "navDaily": "Desafio diário",
+    "navCommands": "Comandos",
+    "navLab": "Laboratório",
+    "navCerts": "Certificações",
+    "progressAria": "Seu progresso",
+    "editNameTitle": "Alterar seu nome e avatar",
+    "yourName": "Seu nome",
+    "helloUser": "Olá, {name}",
+    "openWelcomeTitle": "O que você quer aprender hoje?",
+    "soundToggleAria": "Ativar ou desativar som",
+    "soundOnTitle": "Som ativado",
+    "soundOffTitle": "Som desativado",
+    "themeToggleAria": "Alternar tema visual",
+    "themeTitle": "Tema: {label} (clique para {next})",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "themeBlue": "Conforto visual azul",
+    "progressBarAria": "Progresso geral",
+    "progressTrackTitle": "Progresso geral: {done}/{total} módulos ({pct}%)",
+    "updateAvailableDefault": "Há uma nova versão do OtterOffice disponível.",
+    "updateAvailableVer": "Nova versão disponível: OtterOffice v{version}",
+    "updateNow": "Atualizar agora",
+    "updateLater": "Mais tarde",
+    "updateSearching": "Verificando…",
+    "updateDesktopOnly": "O atualizador automático funciona apenas no app de desktop.",
+    "updateUpToDate": "Você já tem a versão mais recente do OtterOffice instalada.",
+    "updateError": "Não foi possível verificar atualizações. {err}",
+    "updateDownloading": "Baixando…",
+    "updateDownloadingVer": "Baixando e instalando OtterOffice v{version}…",
+    "updateInstallError": "Erro ao instalar: {err}",
+    "updateRetry": "Tentar novamente",
+    "contentLangNotice": "Nota: as perguntas e o conteúdo educacional estão em espanhol; a interface está traduzida para o idioma selecionado.",
+    "areaSwitcherAria": "Escolher área de estudo",
+    "areaOfficeTitle": "Microsoft Office",
+    "areaOfficeSub": "Word, Excel, PowerPoint, Outlook · 8 módulos · 310 desafios",
+    "areaAccessTitle": "Microsoft Access",
+    "areaAccessSub": "Tabelas, SQL, Formulários, Relatórios · 8 módulos · 310 desafios",
+    "areaBiTitle": "Power BI & Fabric",
+    "areaBiSub": "PL-300, DP-600, DP-700 · 16 módulos · 310 desafios",
+    "modulesOfficeHeading": "Módulos do Microsoft Office (8)",
+    "modulesOfficeSub": "Domine Word, Excel, PowerPoint, Outlook e Microsoft 365 passo a passo.",
+    "modulesAccessHeading": "Módulos do Microsoft Access (8)",
+    "modulesAccessSub": "Aprenda modelagem relacional, normalização, SQL, formulários e relatórios.",
+    "modulesBiHeading": "Módulos de Power BI e Fabric (16)",
+    "modulesBiSub": "Preparação completa para PL-300 e as certificações DP-600 e DP-700.",
+    "jumpDailyArea": "Ir para o desafio diário desta área (10 hoje) →",
+    "filterAll": "Todos",
+    "certRouteOffice": "Trilha Office",
+    "certRouteAccess": "Trilha Access",
+    "certRouteBi": "Trilha Power BI & Fabric",
+    "certBannerTitle": "{route} concluída!",
+    "certBannerSub": "Baixe seu comprovante pessoal de estudo em HTML imprimível.",
+    "certDownloadBtn": "Baixar comprovante",
+    "certDocTitle": "Comprovante · {route} · OtterOffice",
+    "certBrand": "OtterOffice · Estudo Local",
+    "certHeading": "Comprovante de estudo",
+    "certSubtitle": "Este comprovante pessoal é concedido a",
+    "certDefaultStudent": "Estudante",
+    "certRouteLine": "por concluir todos os módulos da {route} ({count} módulos).",
+    "certModulesHeading": "Módulos concluídos",
+    "certIssueDate": "Data de emissão: {date}",
+    "certDisclaimer": "Comprovante pessoal de estudo. Não é uma certificação oficial e não é endossado pela Microsoft Corporation.",
+    "certPrintBtn": "Imprimir ou salvar como PDF",
+    "backHome": "← Voltar à trilha",
+    "tabLearn": "1. Aprender",
+    "tabPractice": "2. Praticar",
+    "lessonDone": "✓ Concluído",
+    "modDone": "✓ Pronto",
+    "modScenarios": "{n} cenários",
+    "dailyMetaDefault": "Desafio diário · 10 perguntas sem repetir em 31 dias",
+    "dailyMetaArea": "Desafio diário de {area} · {date} · 310 perguntas únicas em 31 dias",
+    "dailyHeading": "Desafio diário por área (930 perguntas únicas)",
+    "dailySub": "Cada área tem seu próprio banco independente de 310 perguntas: 10 por dia durante 31 dias (+10 XP/acerto e +25 XP de bônus diário).",
+    "dailyTodayPill": "{n}/10 hoje ({area})",
+    "dailyStreakPill": "Sequência: {n} {unit}",
+    "dailyStreakDay": "dia",
+    "dailyStreakDays": "dias",
+    "repasoBtn": "Revisar ({n})",
+    "repasoHeading": "Revisão de erros · {area} ({done}/{total})",
+    "repasoNote": "Sem XP nem alteração na sequência diária",
+    "simStartBtn": "Simulado (30 perguntas · 25 min)",
+    "simTitle": "Simulado · {area} ({answered}/{total} respondidas)",
+    "simNote": "Aprovação ≥ 70%. Não altera sua sequência nem as 10 diárias.",
+    "simFinish": "Finalizar simulado",
+    "simCancel": "Cancelar",
+    "simResultTitle": "Resultado do simulado · {area}",
+    "simPassed": "Aprovado (≥70%)",
+    "simFailed": "Não aprovado (<70%)",
+    "simReviewErrors": "Revisar erros deste simulado ({n})",
+    "simNew": "Novo simulado",
+    "simBackDaily": "← Voltar ao desafio diário",
+    "simBreakdownTitle": "Desempenho por tema",
+    "simErrorsTitle": "Erros do simulado · {area} ({n})",
+    "simErrorsNote": "Revise a resposta correta e a explicação de cada pergunta errada ou não respondida.",
+    "simSeeSummary": "← Ver resumo",
+    "notasToggleBtn": "Salvas e notas ({n})",
+    "bookmarksHeading": "Perguntas salvas e notas · {area} ({n})",
+    "closeBtn": "Fechar",
+    "weakPointsHeading": "Pontos fracos · {area}",
+    "weakPointsSub": "Baseado apenas nas suas respostas do Desafio Diário",
+    "weakPointsNoData": "Ainda sem dados suficientes",
+    "cmdEyebrow": "Referência rápida · 80 comandos e atalhos",
+    "cmdHeading": "Comandos de Office, Access e Power BI",
+    "cmdSub": "Filtre por área ou categoria e copie qualquer fórmula, consulta ou atalho com um clique.",
+    "cmdSearchPlaceholder": "Buscar (ex. PROCX, GROUP BY, CALCULATE, RLS)...",
+    "cmdAreaAll": "Todos (80)",
+    "cmdCopy": "Copiar",
+    "cmdCopied": "✓ Copiado",
+    "labEyebrow": "Prática offline · Fórmulas, SQL e atalhos",
+    "labHeading": "Laboratório prático",
+    "labSub": "Pratique fórmulas do Excel em espanhol ou inglês, consultas SQL do Access e pesquise uma folha rápida de atalhos e fórmulas.",
+    "labTabsAria": "Abas do laboratório",
+    "labTabExcel": "Fórmulas Excel (6)",
+    "labTabSql": "SQL Access (5)",
+    "labTabQuickref": "Atalhos e fórmulas",
+    "labExcelTableTitle": "Planilha de exemplo · Intervalo A1:E6",
+    "labEvaluate": "Avaliar",
+    "labValidateSql": "Validar consulta",
+    "labShowSol": "Ver solução",
+    "labExpectedSol": "Solução esperada: {sol}",
+    "labQuickrefPlaceholder": "Buscar atalho, fórmula ou DAX (ignora acentos e maiúsculas)...",
+    "labNoResults": "Nenhum resultado para sua busca.",
+    "certsEyebrow": "Visão dos exames e links oficiais",
+    "certsHeading": "Certificações Microsoft Office, Access, Power BI e Fabric",
+    "certsSub": "Veja o que cada exame avalia (nota mínima típica: 700/1000) e acesse diretamente a página oficial do Microsoft Learn.",
+    "certsDisclaimerStrong": "Aviso legal:",
+    "certsDisclaimerText": "OtterOffice é um guia de estudo independente com conteúdo educacional original em espanhol. Não é afiliado, patrocinado nem endossado pela Microsoft Corporation e não contém questões vazadas. Microsoft, Office, Word, Excel, PowerPoint, Outlook, Teams, OneDrive, Access, Power BI, Microsoft Fabric e Microsoft Learn são marcas registradas da Microsoft Corporation.",
+    "certOpenExam": "Ver exame na Microsoft ↗",
+    "certOpenGuide": "Guia oficial ↗",
+    "welcomeTitle": "O que você quer aprender hoje?",
+    "welcomeTitleUser": "O que você quer aprender hoje, {name}?",
+    "welcomeSub": "Escolha sua área para começar pela lógica fundamental e depois os desafios.",
+    "welcomeOfficeSub": "Lógica + Word, Excel, PowerPoint, Outlook e 310 desafios diários.",
+    "welcomeAccessSub": "Tabelas, normalização, SQL, formulários, relatórios e 310 desafios diários.",
+    "welcomeBiSub": "PL-300, DP-600, DP-700, DAX, Power Query e 310 desafios diários.",
+    "welcomeEditProfile": "Alterar meu nome ou avatar",
+    "welcomeOpenCerts": "Ver exames oficiais ↗",
+    "nameModalTitle": "Qual é o seu nome?",
+    "nameModalSub": "Personalize seu perfil local e escolha seu avatar da família Otter.",
+    "nameInputPlaceholder": "Seu nome ou apelido",
+    "btnCancel": "Cancelar",
+    "btnSaveProfile": "Salvar perfil",
+    "footerText": "OtterOffice · Guia local de Microsoft Office, Access, Power BI e Fabric.",
+    "btnCheckUpdates": "Verificar atualizações",
+    "btnExportProgress": "Exportar progresso",
+    "btnImportProgress": "Importar progresso",
+    "btnResetProgress": "Redefinir progresso",
+    "importErrSize": "O arquivo excede o tamanho máximo permitido (10 MB). Seu progresso não foi alterado.",
+    "importErrRead": "Não foi possível ler o arquivo selecionado. Seu progresso não foi alterado.",
+    "importErrJson": "O arquivo está corrompido ou não é um JSON válido. Seu progresso não foi alterado.",
+    "importErrInvalid": "Não foi possível importar o progresso: {err} Seu progresso atual não foi alterado.",
+    "importConfirm": "Substituir seu progresso atual pelo arquivo?\n\nApp: OtterOffice\nXP no arquivo: {xp} XP\nMódulos concluídos: {done}",
+    "importErrSave": "Não foi possível salvar o progresso no armazenamento local.",
+    "resetConfirm": "Tem certeza de que deseja redefinir todo o seu progresso do OtterOffice?"
+  },
+  "fr": {
+    "langLabel": "Langue de l'interface",
+    "pageTitle": "OtterOffice — Office, Access, Power BI et certifications Microsoft",
+    "brandHomeAria": "Accueil OtterOffice",
+    "brandSub": "Office · Access · Power BI · Fabric",
+    "navAria": "Navigation principale",
+    "navHome": "Parcours",
+    "navDaily": "Défi du jour",
+    "navCommands": "Commandes",
+    "navLab": "Atelier",
+    "navCerts": "Certifications",
+    "progressAria": "Votre progression",
+    "editNameTitle": "Changer votre nom et avatar",
+    "yourName": "Votre nom",
+    "helloUser": "Bonjour, {name}",
+    "openWelcomeTitle": "Que voulez-vous apprendre aujourd'hui ?",
+    "soundToggleAria": "Activer ou couper le son",
+    "soundOnTitle": "Son activé",
+    "soundOffTitle": "Son coupé",
+    "themeToggleAria": "Changer le thème visuel",
+    "themeTitle": "Thème : {label} (cliquer pour {next})",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "themeBlue": "Confort visuel bleu",
+    "progressBarAria": "Progression globale",
+    "progressTrackTitle": "Progression globale : {done}/{total} modules ({pct}%)",
+    "updateAvailableDefault": "Une nouvelle version d'OtterOffice est disponible.",
+    "updateAvailableVer": "Nouvelle version disponible : OtterOffice v{version}",
+    "updateNow": "Mettre à jour",
+    "updateLater": "Plus tard",
+    "updateSearching": "Recherche…",
+    "updateDesktopOnly": "La mise à jour automatique fonctionne uniquement dans l'application de bureau.",
+    "updateUpToDate": "Vous disposez déjà de la dernière version d'OtterOffice.",
+    "updateError": "Impossible de vérifier les mises à jour. {err}",
+    "updateDownloading": "Téléchargement…",
+    "updateDownloadingVer": "Téléchargement et installation d'OtterOffice v{version}…",
+    "updateInstallError": "Erreur d'installation : {err}",
+    "updateRetry": "Réessayer",
+    "contentLangNotice": "Remarque : les questions et le contenu pédagogique sont en espagnol ; l'interface est traduite dans la langue choisie.",
+    "areaSwitcherAria": "Choisir le domaine d'apprentissage",
+    "areaOfficeTitle": "Microsoft Office",
+    "areaOfficeSub": "Word, Excel, PowerPoint, Outlook · 8 modules · 310 défis",
+    "areaAccessTitle": "Microsoft Access",
+    "areaAccessSub": "Tables, SQL, Formulaires, États · 8 modules · 310 défis",
+    "areaBiTitle": "Power BI & Fabric",
+    "areaBiSub": "PL-300, DP-600, DP-700 · 16 modules · 310 défis",
+    "modulesOfficeHeading": "Modules Microsoft Office (8)",
+    "modulesOfficeSub": "Maîtrisez Word, Excel, PowerPoint, Outlook et Microsoft 365 étape par étape.",
+    "modulesAccessHeading": "Modules Microsoft Access (8)",
+    "modulesAccessSub": "Apprenez la conception relationnelle, la normalisation, SQL, les formulaires et les états.",
+    "modulesBiHeading": "Modules Power BI & Fabric (16)",
+    "modulesBiSub": "Préparation complète pour PL-300 ainsi que DP-600 et DP-700.",
+    "jumpDailyArea": "Aller au défi du jour de ce domaine (10 aujourd'hui) →",
+    "filterAll": "Tous",
+    "certRouteOffice": "Parcours Office",
+    "certRouteAccess": "Parcours Access",
+    "certRouteBi": "Parcours Power BI & Fabric",
+    "certBannerTitle": "{route} terminé !",
+    "certBannerSub": "Téléchargez votre attestation d'étude personnelle au format HTML imprimable.",
+    "certDownloadBtn": "Télécharger l'attestation",
+    "certDocTitle": "Attestation · {route} · OtterOffice",
+    "certBrand": "OtterOffice · Étude locale",
+    "certHeading": "Attestation d'étude",
+    "certSubtitle": "La présente attestation personnelle est décernée à",
+    "certDefaultStudent": "Étudiant",
+    "certRouteLine": "pour avoir complété tous les modules du {route} ({count} modules).",
+    "certModulesHeading": "Modules terminés",
+    "certIssueDate": "Date d'émission : {date}",
+    "certDisclaimer": "Attestation d'étude personnelle. Ce n'est pas une certification officielle et elle n'est pas approuvée par Microsoft Corporation.",
+    "certPrintBtn": "Imprimer ou enregistrer en PDF",
+    "backHome": "← Retour au parcours",
+    "tabLearn": "1. Apprendre",
+    "tabPractice": "2. Pratiquer",
+    "lessonDone": "✓ Terminé",
+    "modDone": "✓ Fait",
+    "modScenarios": "{n} scénarios",
+    "dailyMetaDefault": "Défi du jour · 10 questions sans répétition pendant 31 jours",
+    "dailyMetaArea": "Défi du jour {area} · {date} · 310 questions uniques sur 31 jours",
+    "dailyHeading": "Défi du jour par domaine (930 questions uniques)",
+    "dailySub": "Chaque domaine dispose de sa propre banque de 310 questions : 10 par jour pendant 31 jours (+10 XP/bonne réponse et +25 XP de bonus).",
+    "dailyTodayPill": "{n}/10 aujourd'hui ({area})",
+    "dailyStreakPill": "Série : {n} {unit}",
+    "dailyStreakDay": "jour",
+    "dailyStreakDays": "jours",
+    "repasoBtn": "Réviser ({n})",
+    "repasoHeading": "Révision des erreurs · {area} ({done}/{total})",
+    "repasoNote": "Sans XP ni impact sur votre série quotidienne",
+    "simStartBtn": "Examen blanc (30 questions · 25 min)",
+    "simTitle": "Examen blanc · {area} ({answered}/{total} répondues)",
+    "simNote": "Réussite ≥ 70%. N'affecte ni votre série ni vos 10 questions du jour.",
+    "simFinish": "Terminer l'examen blanc",
+    "simCancel": "Annuler",
+    "simResultTitle": "Résultat de l'examen blanc · {area}",
+    "simPassed": "Réussi (≥70%)",
+    "simFailed": "Non réussi (<70%)",
+    "simReviewErrors": "Revoir les erreurs de cet examen ({n})",
+    "simNew": "Nouvel examen blanc",
+    "simBackDaily": "← Retour au défi du jour",
+    "simBreakdownTitle": "Détail par thème",
+    "simErrorsTitle": "Erreurs de l'examen blanc · {area} ({n})",
+    "simErrorsNote": "Vérifiez la bonne réponse et l'explication pour chaque question manquée ou sans réponse.",
+    "simSeeSummary": "← Voir le résumé",
+    "notasToggleBtn": "Favoris et notes ({n})",
+    "bookmarksHeading": "Questions marquées et notes · {area} ({n})",
+    "closeBtn": "Fermer",
+    "weakPointsHeading": "Points faibles · {area}",
+    "weakPointsSub": "Basé uniquement sur vos réponses au Défi du jour",
+    "weakPointsNoData": "Pas encore assez de données",
+    "cmdEyebrow": "Aide-mémoire · 80 commandes et raccourcis",
+    "cmdHeading": "Commandes Office, Access et Power BI",
+    "cmdSub": "Filtrez par domaine ou catégorie et copiez n'importe quelle formule, requête ou raccourci en un clic.",
+    "cmdSearchPlaceholder": "Rechercher (ex. RECHERCHEX, GROUP BY, CALCULATE, RLS)...",
+    "cmdAreaAll": "Tous (80)",
+    "cmdCopy": "Copier",
+    "cmdCopied": "✓ Copié",
+    "labEyebrow": "Pratique hors ligne · Formules, SQL et raccourcis",
+    "labHeading": "Atelier pratique",
+    "labSub": "Exercez-vous aux formules Excel en espagnol ou anglais, aux requêtes SQL Access et consultez la fiche de raccourcis.",
+    "labTabsAria": "Onglets de l'atelier",
+    "labTabExcel": "Formules Excel (6)",
+    "labTabSql": "SQL Access (5)",
+    "labTabQuickref": "Raccourcis et formules",
+    "labExcelTableTitle": "Feuille d'exemple · Plage A1:E6",
+    "labEvaluate": "Évaluer",
+    "labValidateSql": "Valider la requête",
+    "labShowSol": "Voir la solution",
+    "labExpectedSol": "Solution attendue : {sol}",
+    "labQuickrefPlaceholder": "Rechercher raccourci, formule ou DAX (ignore accents et casse)...",
+    "labNoResults": "Aucun résultat pour votre recherche.",
+    "certsEyebrow": "Présentation des examens et liens officiels",
+    "certsHeading": "Certifications Microsoft Office, Access, Power BI et Fabric",
+    "certsSub": "Consultez le programme de chaque examen (score typique de réussite : 700/1000) et accédez à Microsoft Learn.",
+    "certsDisclaimerStrong": "Mentions légales :",
+    "certsDisclaimerText": "OtterOffice est un guide d'étude indépendant avec du contenu pédagogique original en espagnol. Il n'est ni affilié, ni sponsorisé, ni approuvé par Microsoft Corporation et ne contient aucune question divulguée. Microsoft, Office, Word, Excel, PowerPoint, Outlook, Teams, OneDrive, Access, Power BI, Microsoft Fabric et Microsoft Learn sont des marques déposées de Microsoft Corporation.",
+    "certOpenExam": "Voir l'examen sur Microsoft ↗",
+    "certOpenGuide": "Guide officiel ↗",
+    "welcomeTitle": "Que voulez-vous apprendre aujourd'hui ?",
+    "welcomeTitleUser": "Que voulez-vous apprendre aujourd'hui, {name} ?",
+    "welcomeSub": "Choisissez votre domaine pour commencer par la logique de base puis les défis.",
+    "welcomeOfficeSub": "Logique + Word, Excel, PowerPoint, Outlook et 310 défis quotidiens.",
+    "welcomeAccessSub": "Tables, normalisation, SQL, formulaires, états et 310 défis quotidiens.",
+    "welcomeBiSub": "PL-300, DP-600, DP-700, DAX, Power Query et 310 défis quotidiens.",
+    "welcomeEditProfile": "Changer mon nom ou avatar",
+    "welcomeOpenCerts": "Voir les examens officiels ↗",
+    "nameModalTitle": "Comment vous appelez-vous ?",
+    "nameModalSub": "Personnalisez votre profil local et choisissez votre avatar de la famille Otter.",
+    "nameInputPlaceholder": "Votre nom ou pseudo",
+    "btnCancel": "Annuler",
+    "btnSaveProfile": "Enregistrer",
+    "footerText": "OtterOffice · Guide local pour Microsoft Office, Access, Power BI et Fabric.",
+    "btnCheckUpdates": "Rechercher des mises à jour",
+    "btnExportProgress": "Exporter la progression",
+    "btnImportProgress": "Importer la progression",
+    "btnResetProgress": "Réinitialiser la progression",
+    "importErrSize": "Le fichier dépasse la taille maximale autorisée (10 Mo). Votre progression n'a pas été modifiée.",
+    "importErrRead": "Impossible de lire le fichier sélectionné. Votre progression n'a pas été modifiée.",
+    "importErrJson": "Le fichier est endommagé ou n'est pas un JSON valide. Votre progression n'a pas été modifiée.",
+    "importErrInvalid": "Impossible d'importer la progression : {err} Votre progression actuelle n'a pas été modifiée.",
+    "importConfirm": "Remplacer votre progression actuelle par celle du fichier ?\n\nApp : OtterOffice\nXP dans le fichier : {xp} XP\nModules terminés : {done}",
+    "importErrSave": "Impossible d'enregistrer la progression dans le stockage local.",
+    "resetConfirm": "Voulez-vous vraiment réinitialiser toute votre progression OtterOffice ?"
+  },
+  "de": {
+    "langLabel": "Oberflächensprache",
+    "pageTitle": "OtterOffice — Office, Access, Power BI und Microsoft-Zertifizierungen",
+    "brandHomeAria": "OtterOffice Startseite",
+    "brandSub": "Office · Access · Power BI · Fabric",
+    "navAria": "Hauptnavigation",
+    "navHome": "Lernpfad",
+    "navDaily": "Tageschallenge",
+    "navCommands": "Befehle",
+    "navLab": "Labor",
+    "navCerts": "Zertifizierungen",
+    "progressAria": "Dein Fortschritt",
+    "editNameTitle": "Name und Avatar ändern",
+    "yourName": "Dein Name",
+    "helloUser": "Hallo, {name}",
+    "openWelcomeTitle": "Was möchtest du heute lernen?",
+    "soundToggleAria": "Ton ein- oder ausschalten",
+    "soundOnTitle": "Ton aktiviert",
+    "soundOffTitle": "Ton stummgeschaltet",
+    "themeToggleAria": "Farbschema wechseln",
+    "themeTitle": "Design: {label} (Klick für {next})",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
+    "themeBlue": "Blauer Augenschutz",
+    "progressBarAria": "Gesamtfortschritt",
+    "progressTrackTitle": "Gesamtfortschritt: {done}/{total} Module ({pct}%)",
+    "updateAvailableDefault": "Eine neue Version von OtterOffice ist verfügbar.",
+    "updateAvailableVer": "Neue Version verfügbar: OtterOffice v{version}",
+    "updateNow": "Jetzt aktualisieren",
+    "updateLater": "Später",
+    "updateSearching": "Suche…",
+    "updateDesktopOnly": "Der Auto-Updater funktioniert nur in der Desktop-App.",
+    "updateUpToDate": "Du hast bereits die neueste Version von OtterOffice installiert.",
+    "updateError": "Updates konnten nicht geprüft werden. {err}",
+    "updateDownloading": "Wird heruntergeladen…",
+    "updateDownloadingVer": "OtterOffice v{version} wird heruntergeladen und installiert…",
+    "updateInstallError": "Installationsfehler: {err}",
+    "updateRetry": "Erneut versuchen",
+    "contentLangNotice": "Hinweis: Fragen und Lerninhalte sind auf Spanisch; die Benutzeroberfläche ist in die gewählte Sprache übersetzt.",
+    "areaSwitcherAria": "Lernbereich wählen",
+    "areaOfficeTitle": "Microsoft Office",
+    "areaOfficeSub": "Word, Excel, PowerPoint, Outlook · 8 Module · 310 Aufgaben",
+    "areaAccessTitle": "Microsoft Access",
+    "areaAccessSub": "Tabellen, SQL, Formulare, Berichte · 8 Module · 310 Aufgaben",
+    "areaBiTitle": "Power BI & Fabric",
+    "areaBiSub": "PL-300, DP-600, DP-700 · 16 Module · 310 Aufgaben",
+    "modulesOfficeHeading": "Microsoft Office Module (8)",
+    "modulesOfficeSub": "Beherrsche Word, Excel, PowerPoint, Outlook und Microsoft 365 Schritt für Schritt.",
+    "modulesAccessHeading": "Microsoft Access Module (8)",
+    "modulesAccessSub": "Lerne relationales Design, Normalisierung, SQL, Formulare und Berichte.",
+    "modulesBiHeading": "Power BI & Fabric Module (16)",
+    "modulesBiSub": "Komplette Vorbereitung auf PL-300 sowie DP-600 und DP-700.",
+    "jumpDailyArea": "Zur Tageschallenge dieses Bereichs (10 heute) →",
+    "filterAll": "Alle",
+    "certRouteOffice": "Office-Pfad",
+    "certRouteAccess": "Access-Pfad",
+    "certRouteBi": "Power BI & Fabric-Pfad",
+    "certBannerTitle": "{route} abgeschlossen!",
+    "certBannerSub": "Lade deinen persönlichen Lernnachweis als druckbares HTML herunter.",
+    "certDownloadBtn": "Nachweis herunterladen",
+    "certDocTitle": "Lernnachweis · {route} · OtterOffice",
+    "certBrand": "OtterOffice · Lokales Lernen",
+    "certHeading": "Lernnachweis",
+    "certSubtitle": "Dieser persönliche Lernnachweis wird ausgestellt für",
+    "certDefaultStudent": "Lernende/r",
+    "certRouteLine": "für den Abschluss aller Module im {route} ({count} Module).",
+    "certModulesHeading": "Abgeschlossene Module",
+    "certIssueDate": "Ausstellungsdatum: {date}",
+    "certDisclaimer": "Persönlicher Lernnachweis. Keine offizielle Zertifizierung und nicht von der Microsoft Corporation unterstützt.",
+    "certPrintBtn": "Drucken oder als PDF speichern",
+    "backHome": "← Zurück zum Lernpfad",
+    "tabLearn": "1. Lernen",
+    "tabPractice": "2. Üben",
+    "lessonDone": "✓ Abgeschlossen",
+    "modDone": "✓ Fertig",
+    "modScenarios": "{n} Szenarien",
+    "dailyMetaDefault": "Tageschallenge · 10 Fragen ohne Wiederholung in 31 Tagen",
+    "dailyMetaArea": "{area} Tageschallenge · {date} · 310 einzigartige Fragen in 31 Tagen",
+    "dailyHeading": "Tageschallenge nach Bereich (930 Fragen)",
+    "dailySub": "Jeder Bereich hat eine eigene Bank mit 310 Fragen: 10 pro Tag für 31 Tage (+10 XP/richtig und +25 XP Tagesbonus).",
+    "dailyTodayPill": "{n}/10 heute ({area})",
+    "dailyStreakPill": "Serie: {n} {unit}",
+    "dailyStreakDay": "Tag",
+    "dailyStreakDays": "Tage",
+    "repasoBtn": "Wiederholen ({n})",
+    "repasoHeading": "Fehlerwiederholung · {area} ({done}/{total})",
+    "repasoNote": "Ohne XP oder Änderung der Tagesserie",
+    "simStartBtn": "Probeprüfung (30 Fragen · 25 Min)",
+    "simTitle": "Probeprüfung · {area} ({answered}/{total} beantwortet)",
+    "simNote": "Bestanden ≥ 70%. Verändert weder Serie noch die 10 Tagesfragen.",
+    "simFinish": "Probeprüfung beenden",
+    "simCancel": "Abbrechen",
+    "simResultTitle": "Ergebnis der Probeprüfung · {area}",
+    "simPassed": "Bestanden (≥70%)",
+    "simFailed": "Nicht bestanden (<70%)",
+    "simReviewErrors": "Fehler dieser Probeprüfung ansehen ({n})",
+    "simNew": "Neue Probeprüfung",
+    "simBackDaily": "← Zurück zur Tageschallenge",
+    "simBreakdownTitle": "Aufschlüsselung nach Thema",
+    "simErrorsTitle": "Fehler der Probeprüfung · {area} ({n})",
+    "simErrorsNote": "Prüfe die richtige Antwort und Erklärung für jede falsche oder offene Frage.",
+    "simSeeSummary": "← Übersicht anzeigen",
+    "notasToggleBtn": "Lesezeichen & Notizen ({n})",
+    "bookmarksHeading": "Markierte Fragen & Notizen · {area} ({n})",
+    "closeBtn": "Schließen",
+    "weakPointsHeading": "Schwachstellen · {area}",
+    "weakPointsSub": "Basiert ausschließlich auf deinen Antworten in der Tageschallenge",
+    "weakPointsNoData": "Noch nicht genügend Daten",
+    "cmdEyebrow": "Kurzreferenz · 80 Befehle & Tastenkürzel",
+    "cmdHeading": "Office-, Access- und Power BI-Befehle",
+    "cmdSub": "Nach Bereich oder Kategorie filtern und jede Formel, Abfrage oder Tastenkombi per Klick kopieren.",
+    "cmdSearchPlaceholder": "Suchen (z. B. XVERWEIS, GROUP BY, CALCULATE, RLS)...",
+    "cmdAreaAll": "Alle (80)",
+    "cmdCopy": "Kopieren",
+    "cmdCopied": "✓ Kopiert",
+    "labEyebrow": "Offline-Übung · Formeln, SQL & Tastenkürzel",
+    "labHeading": "Praxislabor",
+    "labSub": "Übe Excel-Formeln auf Spanisch oder Englisch, Access-SQL-Abfragen und durchsuche die Kurzreferenz.",
+    "labTabsAria": "Labor-Tabs",
+    "labTabExcel": "Excel-Formeln (6)",
+    "labTabSql": "Access-SQL (5)",
+    "labTabQuickref": "Kürzel & Formeln",
+    "labExcelTableTitle": "Beispielblatt · Bereich A1:E6",
+    "labEvaluate": "Auswerten",
+    "labValidateSql": "Abfrage prüfen",
+    "labShowSol": "Lösung zeigen",
+    "labExpectedSol": "Erwartete Lösung: {sol}",
+    "labQuickrefPlaceholder": "Kürzel, Formel oder DAX suchen...",
+    "labNoResults": "Keine Ergebnisse für deine Suche.",
+    "certsEyebrow": "Prüfungsübersicht und offizielle Links",
+    "certsHeading": "Microsoft Office, Access, Power BI & Fabric Zertifizierungen",
+    "certsSub": "Sieh dir die Inhalte jeder Prüfung an (typische Bestehensgrenze: 700/1000) und öffne Microsoft Learn.",
+    "certsDisclaimerStrong": "Rechtlicher Hinweis:",
+    "certsDisclaimerText": "OtterOffice ist ein unabhängiger Lernleitfaden mit eigenen Inhalten auf Spanisch. Es ist nicht mit der Microsoft Corporation verbunden, von ihr gesponsert oder unterstützt und enthält keine geleakten Prüfungsfragen. Microsoft, Office, Word, Excel, PowerPoint, Outlook, Teams, OneDrive, Access, Power BI, Microsoft Fabric und Microsoft Learn sind Marken der Microsoft Corporation.",
+    "certOpenExam": "Prüfung bei Microsoft ansehen ↗",
+    "certOpenGuide": "Offizieller Leitfaden ↗",
+    "welcomeTitle": "Was möchtest du heute lernen?",
+    "welcomeTitleUser": "Was möchtest du heute lernen, {name}?",
+    "welcomeSub": "Wähle deinen Bereich, um mit der Grundlogik und dann den Aufgaben zu starten.",
+    "welcomeOfficeSub": "Logik + Word, Excel, PowerPoint, Outlook und 310 Tagesaufgaben.",
+    "welcomeAccessSub": "Tabellen, Normalisierung, SQL, Formulare, Berichte und 310 Tagesaufgaben.",
+    "welcomeBiSub": "PL-300, DP-600, DP-700, DAX, Power Query und 310 Tagesaufgaben.",
+    "welcomeEditProfile": "Name oder Avatar ändern",
+    "welcomeOpenCerts": "Offizielle Prüfungen ansehen ↗",
+    "nameModalTitle": "Wie heißt du?",
+    "nameModalSub": "Personalisiere dein lokales Profil und wähle deinen Otter-Avatar.",
+    "nameInputPlaceholder": "Dein Name oder Spitzname",
+    "btnCancel": "Abbrechen",
+    "btnSaveProfile": "Profil speichern",
+    "footerText": "OtterOffice · Lokaler Leitfaden für Microsoft Office, Access, Power BI und Fabric.",
+    "btnCheckUpdates": "Nach Updates suchen",
+    "btnExportProgress": "Fortschritt exportieren",
+    "btnImportProgress": "Fortschritt importieren",
+    "btnResetProgress": "Fortschritt zurücksetzen",
+    "importErrSize": "Die Datei überschreitet die maximal erlaubte Größe (10 MB). Dein Fortschritt wurde nicht geändert.",
+    "importErrRead": "Die ausgewählte Datei konnte nicht gelesen werden. Dein Fortschritt wurde nicht geändert.",
+    "importErrJson": "Die Datei ist beschädigt oder kein gültiges JSON. Dein Fortschritt wurde nicht geändert.",
+    "importErrInvalid": "Fortschritt konnte nicht importiert werden: {err} Dein aktueller Fortschritt wurde nicht geändert.",
+    "importConfirm": "Aktuellen Fortschritt durch die Datei ersetzen?\n\nApp: OtterOffice\nXP in Datei: {xp} XP\nAbgeschlossene Module: {done}",
+    "importErrSave": "Fortschritt konnte nicht im lokalen Speicher gesichert werden.",
+    "resetConfirm": "Möchtest du wirklich deinen gesamten OtterOffice-Fortschritt zurücksetzen?"
+  },
+  "it": {
+    "langLabel": "Lingua dell'interfaccia",
+    "pageTitle": "OtterOffice — Office, Access, Power BI e certificazioni Microsoft",
+    "brandHomeAria": "Home OtterOffice",
+    "brandSub": "Office · Access · Power BI · Fabric",
+    "navAria": "Navigazione principale",
+    "navHome": "Percorso",
+    "navDaily": "Sfida del giorno",
+    "navCommands": "Comandi",
+    "navLab": "Laboratorio",
+    "navCerts": "Certificazioni",
+    "progressAria": "I tuoi progressi",
+    "editNameTitle": "Cambia nome e avatar",
+    "yourName": "Il tuo nome",
+    "helloUser": "Ciao, {name}",
+    "openWelcomeTitle": "Cosa vuoi imparare oggi?",
+    "soundToggleAria": "Attiva o disattiva audio",
+    "soundOnTitle": "Audio attivo",
+    "soundOffTitle": "Audio disattivato",
+    "themeToggleAria": "Cambia tema visivo",
+    "themeTitle": "Tema: {label} (clic per {next})",
+    "themeLight": "Chiaro",
+    "themeDark": "Scuro",
+    "themeBlue": "Riposo visivo blu",
+    "progressBarAria": "Progresso generale",
+    "progressTrackTitle": "Progresso generale: {done}/{total} moduli ({pct}%)",
+    "updateAvailableDefault": "È disponibile una nuova versione di OtterOffice.",
+    "updateAvailableVer": "Nuova versione disponibile: OtterOffice v{version}",
+    "updateNow": "Aggiorna ora",
+    "updateLater": "Più tardi",
+    "updateSearching": "Ricerca…",
+    "updateDesktopOnly": "L'aggiornamento automatico funziona solo nell'app desktop.",
+    "updateUpToDate": "Hai già l'ultima versione di OtterOffice installata.",
+    "updateError": "Impossibile controllare gli aggiornamenti. {err}",
+    "updateDownloading": "Download…",
+    "updateDownloadingVer": "Download e installazione di OtterOffice v{version}…",
+    "updateInstallError": "Errore di installazione: {err}",
+    "updateRetry": "Riprova",
+    "contentLangNotice": "Nota: le domande e i contenuti didattici sono in spagnolo; l'interfaccia è tradotta nella lingua selezionata.",
+    "areaSwitcherAria": "Scegli area di apprendimento",
+    "areaOfficeTitle": "Microsoft Office",
+    "areaOfficeSub": "Word, Excel, PowerPoint, Outlook · 8 moduli · 310 sfide",
+    "areaAccessTitle": "Microsoft Access",
+    "areaAccessSub": "Tabelle, SQL, Maschere, Report · 8 moduli · 310 sfide",
+    "areaBiTitle": "Power BI & Fabric",
+    "areaBiSub": "PL-300, DP-600, DP-700 · 16 moduli · 310 sfide",
+    "modulesOfficeHeading": "Moduli Microsoft Office (8)",
+    "modulesOfficeSub": "Padroneggia Word, Excel, PowerPoint, Outlook e Microsoft 365 passo dopo passo.",
+    "modulesAccessHeading": "Moduli Microsoft Access (8)",
+    "modulesAccessSub": "Impara progettazione relazionale, normalizzazione, SQL, maschere e report.",
+    "modulesBiHeading": "Moduli Power BI & Fabric (16)",
+    "modulesBiSub": "Preparazione completa per PL-300 e le certificazioni DP-600 e DP-700.",
+    "jumpDailyArea": "Vai alla sfida del giorno di quest'area (10 oggi) →",
+    "filterAll": "Tutti",
+    "certRouteOffice": "Percorso Office",
+    "certRouteAccess": "Percorso Access",
+    "certRouteBi": "Percorso Power BI & Fabric",
+    "certBannerTitle": "{route} completato!",
+    "certBannerSub": "Scarica il tuo attestato personale di studio in HTML stampabile.",
+    "certDownloadBtn": "Scarica attestato",
+    "certDocTitle": "Attestato · {route} · OtterOffice",
+    "certBrand": "OtterOffice · Studio locale",
+    "certHeading": "Attestato di studio",
+    "certSubtitle": "Il presente attestato personale è conferito a",
+    "certDefaultStudent": "Studente",
+    "certRouteLine": "per aver completato tutti i moduli del {route} ({count} moduli).",
+    "certModulesHeading": "Moduli completati",
+    "certIssueDate": "Data di emissione: {date}",
+    "certDisclaimer": "Attestato personale di studio. Non è una certificazione ufficiale e non è approvato da Microsoft Corporation.",
+    "certPrintBtn": "Stampa o salva come PDF",
+    "backHome": "← Torna al percorso",
+    "tabLearn": "1. Impara",
+    "tabPractice": "2. Pratica",
+    "lessonDone": "✓ Completato",
+    "modDone": "✓ Fatto",
+    "modScenarios": "{n} scenari",
+    "dailyMetaDefault": "Sfida del giorno · 10 domande senza ripetizioni per 31 giorni",
+    "dailyMetaArea": "Sfida del giorno {area} · {date} · 310 domande uniche in 31 giorni",
+    "dailyHeading": "Sfida del giorno per area (930 domande uniche)",
+    "dailySub": "Ogni area ha una banca indipendente di 310 domande: 10 al giorno per 31 giorni (+10 XP/risposta esatta e +25 XP bonus).",
+    "dailyTodayPill": "{n}/10 oggi ({area})",
+    "dailyStreakPill": "Serie: {n} {unit}",
+    "dailyStreakDay": "giorno",
+    "dailyStreakDays": "giorni",
+    "repasoBtn": "Ripassa ({n})",
+    "repasoHeading": "Ripasso errori · {area} ({done}/{total})",
+    "repasoNote": "Senza XP né modifiche alla serie giornaliera",
+    "simStartBtn": "Simulazione (30 domande · 25 min)",
+    "simTitle": "Simulazione · {area} ({answered}/{total} risposte)",
+    "simNote": "Superato ≥ 70%. Non modifica la serie né le 10 domande giornaliere.",
+    "simFinish": "Termina simulazione",
+    "simCancel": "Annulla",
+    "simResultTitle": "Risultato simulazione · {area}",
+    "simPassed": "Superato (≥70%)",
+    "simFailed": "Non superato (<70%)",
+    "simReviewErrors": "Ripassa gli errori di questa simulazione ({n})",
+    "simNew": "Nuova simulazione",
+    "simBackDaily": "← Torna alla sfida del giorno",
+    "simBreakdownTitle": "Dettaglio per argomento",
+    "simErrorsTitle": "Errori della simulazione · {area} ({n})",
+    "simErrorsNote": "Rivedi la risposta corretta e la spiegazione per ogni domanda errata o non risposta.",
+    "simSeeSummary": "← Vedi riepilogo",
+    "notasToggleBtn": "Segnalibri e note ({n})",
+    "bookmarksHeading": "Domande salvate e note · {area} ({n})",
+    "closeBtn": "Chiudi",
+    "weakPointsHeading": "Punti deboli · {area}",
+    "weakPointsSub": "Basato esclusivamente sulle risposte della Sfida del giorno",
+    "weakPointsNoData": "Ancora dati insufficienti",
+    "cmdEyebrow": "Riferimento rapido · 80 comandi e scorciatoie",
+    "cmdHeading": "Comandi Office, Access e Power BI",
+    "cmdSub": "Filtra per area o categoria e copia qualsiasi formula, query o scorciatoia con un clic.",
+    "cmdSearchPlaceholder": "Cerca (es. CERCA.X, GROUP BY, CALCULATE, RLS)...",
+    "cmdAreaAll": "Tutti (80)",
+    "cmdCopy": "Copia",
+    "cmdCopied": "✓ Copiato",
+    "labEyebrow": "Pratica offline · Formule, SQL e scorciatoie",
+    "labHeading": "Laboratorio pratico",
+    "labSub": "Esercitati con le formule Excel in spagnolo o inglese, query SQL Access e consulta la guida rapida.",
+    "labTabsAria": "Schede del laboratorio",
+    "labTabExcel": "Formule Excel (6)",
+    "labTabSql": "SQL Access (5)",
+    "labTabQuickref": "Scorciatoie e formule",
+    "labExcelTableTitle": "Foglio di esempio · Intervallo A1:E6",
+    "labEvaluate": "Valuta",
+    "labValidateSql": "Valida query",
+    "labShowSol": "Mostra soluzione",
+    "labExpectedSol": "Soluzione attesa: {sol}",
+    "labQuickrefPlaceholder": "Cerca scorciatoia, formula o DAX (ignora accenti e maiuscole)...",
+    "labNoResults": "Nessun risultato per la ricerca.",
+    "certsEyebrow": "Panoramica esami e link ufficiali",
+    "certsHeading": "Certificazioni Microsoft Office, Access, Power BI e Fabric",
+    "certsSub": "Scopri cosa valuta ciascun esame (punteggio tipico per superare: 700/1000) e visita Microsoft Learn.",
+    "certsDisclaimerStrong": "Nota legale:",
+    "certsDisclaimerText": "OtterOffice è una guida allo studio indipendente con contenuti originali in spagnolo. Non è affiliato, sponsorizzato né approvato da Microsoft Corporation e non contiene domande d'esame trapelate. Microsoft, Office, Word, Excel, PowerPoint, Outlook, Teams, OneDrive, Access, Power BI, Microsoft Fabric e Microsoft Learn sono marchi di Microsoft Corporation.",
+    "certOpenExam": "Vedi esame su Microsoft ↗",
+    "certOpenGuide": "Guida ufficiale ↗",
+    "welcomeTitle": "Cosa vuoi imparare oggi?",
+    "welcomeTitleUser": "Cosa vuoi imparare oggi, {name}?",
+    "welcomeSub": "Scegli la tua area per iniziare dalla logica di base e poi dalle sfide.",
+    "welcomeOfficeSub": "Logica + Word, Excel, PowerPoint, Outlook e 310 sfide giornaliere.",
+    "welcomeAccessSub": "Tabelle, normalizzazione, SQL, maschere, report e 310 sfide giornaliere.",
+    "welcomeBiSub": "PL-300, DP-600, DP-700, DAX, Power Query e 310 sfide giornaliere.",
+    "welcomeEditProfile": "Cambia nome o avatar",
+    "welcomeOpenCerts": "Vedi esami ufficiali ↗",
+    "nameModalTitle": "Come ti chiami?",
+    "nameModalSub": "Personalizza il tuo profilo locale e scegli il tuo avatar della famiglia Otter.",
+    "nameInputPlaceholder": "Il tuo nome o soprannome",
+    "btnCancel": "Annulla",
+    "btnSaveProfile": "Salva profilo",
+    "footerText": "OtterOffice · Guida locale per Microsoft Office, Access, Power BI e Fabric.",
+    "btnCheckUpdates": "Controlla aggiornamenti",
+    "btnExportProgress": "Esporta progressi",
+    "btnImportProgress": "Importa progressi",
+    "btnResetProgress": "Azzera progressi",
+    "importErrSize": "Il file supera la dimensione massima consentita (10 MB). I tuoi progressi non sono stati modificati.",
+    "importErrRead": "Impossibile leggere il file selezionato. I tuoi progressi non sono stati modificati.",
+    "importErrJson": "Il file è danneggiato o non è un JSON valido. I tuoi progressi non sono stati modificati.",
+    "importErrInvalid": "Impossibile importare i progressi: {err} I tuoi progressi attuali non sono stati modificati.",
+    "importConfirm": "Sostituire i progressi attuali con quelli del file?\n\nApp: OtterOffice\nXP nel file: {xp} XP\nModuli completati: {done}",
+    "importErrSave": "Impossibile salvare i progressi nella memoria locale.",
+    "resetConfirm": "Vuoi davvero azzerare tutti i tuoi progressi su OtterOffice?"
+  },
+  "ja": {
+    "langLabel": "表示言語",
+    "pageTitle": "OtterOffice — Office・Access・Power BI と Microsoft 認定資格",
+    "brandHomeAria": "OtterOffice ホーム",
+    "brandSub": "Office · Access · Power BI · Fabric",
+    "navAria": "メインナビゲーション",
+    "navHome": "学習ルート",
+    "navDaily": "デイリー問題",
+    "navCommands": "コマンド",
+    "navLab": "ラボ",
+    "navCerts": "認定資格",
+    "progressAria": "進捗状況",
+    "editNameTitle": "名前とアバターを変更",
+    "yourName": "あなたの名前",
+    "helloUser": "こんにちは、{name}さん",
+    "openWelcomeTitle": "今日は何を学びますか？",
+    "soundToggleAria": "サウンドのオン/オフ",
+    "soundOnTitle": "サウンド有効",
+    "soundOffTitle": "サウンドミュート",
+    "themeToggleAria": "テーマを切り替え",
+    "themeTitle": "テーマ: {label} (クリックで {next})",
+    "themeLight": "ライト",
+    "themeDark": "ダーク",
+    "themeBlue": "ブルー（目に優しい）",
+    "progressBarAria": "全体の進捗",
+    "progressTrackTitle": "全体の進捗: {done}/{total} モジュール ({pct}%)",
+    "updateAvailableDefault": "OtterOffice の新しいバージョンが利用可能です。",
+    "updateAvailableVer": "新しいバージョンが利用可能です: OtterOffice v{version}",
+    "updateNow": "今すぐ更新",
+    "updateLater": "あとで",
+    "updateSearching": "確認中…",
+    "updateDesktopOnly": "自動更新はデスクトップアプリでのみ利用できます。",
+    "updateUpToDate": "最新バージョンの OtterOffice を使用しています。",
+    "updateError": "更新を確認できませんでした。{err}",
+    "updateDownloading": "ダウンロード中…",
+    "updateDownloadingVer": "OtterOffice v{version} をダウンロードしてインストール中…",
+    "updateInstallError": "インストールエラー: {err}",
+    "updateRetry": "再試行",
+    "contentLangNotice": "注記: 問題と学習コンテンツはスペイン語です。インターフェースは選択した言語に翻訳されています。",
+    "areaSwitcherAria": "学習分野を選択",
+    "areaOfficeTitle": "Microsoft Office",
+    "areaOfficeSub": "Word, Excel, PowerPoint, Outlook · 8 モジュール · 310 問",
+    "areaAccessTitle": "Microsoft Access",
+    "areaAccessSub": "テーブル, SQL, フォーム, レポート · 8 モジュール · 310 問",
+    "areaBiTitle": "Power BI & Fabric",
+    "areaBiSub": "PL-300, DP-600, DP-700 · 16 モジュール · 310 問",
+    "modulesOfficeHeading": "Microsoft Office モジュール (8)",
+    "modulesOfficeSub": "Word、Excel、PowerPoint、Outlook、Microsoft 365 を段階的に習得します。",
+    "modulesAccessHeading": "Microsoft Access モジュール (8)",
+    "modulesAccessSub": "リレーショナル設計、正規化、SQL、フォーム、レポートを学びます。",
+    "modulesBiHeading": "Power BI & Fabric モジュール (16)",
+    "modulesBiSub": "PL-300 および DP-600、DP-700 資格の完全な準備。",
+    "jumpDailyArea": "この分野のデイリー問題へ (今日 10 問) →",
+    "filterAll": "すべて",
+    "certRouteOffice": "Office ルート",
+    "certRouteAccess": "Access ルート",
+    "certRouteBi": "Power BI & Fabric ルート",
+    "certBannerTitle": "{route} 完了！",
+    "certBannerSub": "印刷可能な HTML 形式の個人学習記録をダウンロードできます。",
+    "certDownloadBtn": "学習記録をダウンロード",
+    "certDocTitle": "学習記録 · {route} · OtterOffice",
+    "certBrand": "OtterOffice · ローカル学習",
+    "certHeading": "学習記録",
+    "certSubtitle": "この個人学習記録を次の方に授与します",
+    "certDefaultStudent": "受講者",
+    "certRouteLine": "{route} の全モジュール（{count} モジュール）を修了しました。",
+    "certModulesHeading": "修了モジュール",
+    "certIssueDate": "発行日: {date}",
+    "certDisclaimer": "個人学習記録です。公式認定資格ではなく、Microsoft Corporation の推奨を受けたものではありません。",
+    "certPrintBtn": "印刷または PDF として保存",
+    "backHome": "← 学習ルートに戻る",
+    "tabLearn": "1. 学ぶ",
+    "tabPractice": "2. 練習",
+    "lessonDone": "✓ 完了",
+    "modDone": "✓ 完了",
+    "modScenarios": "{n} シナリオ",
+    "dailyMetaDefault": "デイリー問題 · 31日間重複なしの 10 問",
+    "dailyMetaArea": "{area} デイリー問題 · {date} · 31日間重複なしの 310 問",
+    "dailyHeading": "分野別デイリー問題 (全 930 問)",
+    "dailySub": "各分野に独立した 310 問の問題バンクがあります。1日10問×31日間（正解 +10 XP、ボーナス +25 XP）。",
+    "dailyTodayPill": "今日 {n}/10 ({area})",
+    "dailyStreakPill": "連続: {n} {unit}",
+    "dailyStreakDay": "日",
+    "dailyStreakDays": "日",
+    "repasoBtn": "復習 ({n})",
+    "repasoHeading": "間違い復習 · {area} ({done}/{total})",
+    "repasoNote": "XP や連続日数には影響しません",
+    "simStartBtn": "模擬試験 (30 問 · 25 分)",
+    "simTitle": "模擬試験 · {area} ({answered}/{total} 回答済み)",
+    "simNote": "合格基準 ≥ 70%。連続日数や今日の10問には影響しません。",
+    "simFinish": "模擬試験を終了",
+    "simCancel": "キャンセル",
+    "simResultTitle": "模擬試験の結果 · {area}",
+    "simPassed": "合格 (≥70%)",
+    "simFailed": "不合格 (<70%)",
+    "simReviewErrors": "この模擬試験の間違いを復習 ({n})",
+    "simNew": "新しい模擬試験",
+    "simBackDaily": "← デイリー問題に戻る",
+    "simBreakdownTitle": "トピック別内訳",
+    "simErrorsTitle": "模擬試験の間違い · {area} ({n})",
+    "simErrorsNote": "間違えた問題や未回答問題の正解と解説を確認しましょう。",
+    "simSeeSummary": "← 結果概要を見る",
+    "notasToggleBtn": "ブックマークとメモ ({n})",
+    "bookmarksHeading": "ブックマークとメモ · {area} ({n})",
+    "closeBtn": "閉じる",
+    "weakPointsHeading": "弱点分析 · {area}",
+    "weakPointsSub": "デイリー問題の回答のみに基づいています",
+    "weakPointsNoData": "データがまだ不足しています",
+    "cmdEyebrow": "クイックリファレンス · 80 コマンド＆ショートカット",
+    "cmdHeading": "Office・Access・Power BI コマンド",
+    "cmdSub": "分野やカテゴリで絞り込み、数式・クエリ・ショートカットをワンクリックでコピーできます。",
+    "cmdSearchPlaceholder": "検索 (例: XLOOKUP, GROUP BY, CALCULATE, RLS)...",
+    "cmdAreaAll": "すべて (80)",
+    "cmdCopy": "コピー",
+    "cmdCopied": "✓ コピー完了",
+    "labEyebrow": "オフライン練習 · 数式・SQL・ショートカット",
+    "labHeading": "実践ラボ",
+    "labSub": "Excel 数式（スペイン語/英語）や Access SQL クエリを練習し、ショートカット早見表を検索できます。",
+    "labTabsAria": "ラボのタブ",
+    "labTabExcel": "Excel 数式 (6)",
+    "labTabSql": "Access SQL (5)",
+    "labTabQuickref": "ショートカット＆数式",
+    "labExcelTableTitle": "サンプルシート · 範囲 A1:E6",
+    "labEvaluate": "判定する",
+    "labValidateSql": "クエリを検証",
+    "labShowSol": "解答を見る",
+    "labExpectedSol": "想定解答: {sol}",
+    "labQuickrefPlaceholder": "ショートカット、数式、DAX を検索...",
+    "labNoResults": "一致する結果が見つかりませんでした。",
+    "certsEyebrow": "試験概要と公式リンク",
+    "certsHeading": "Microsoft Office・Access・Power BI・Fabric 認定資格",
+    "certsSub": "各試験の出題内容（一般的な合格ライン: 700/1000）を確認し、Microsoft Learn 公式ページへアクセスできます。",
+    "certsDisclaimerStrong": "法的通知:",
+    "certsDisclaimerText": "OtterOffice はスペイン語の独自教材を含む独立した学習ガイドです。Microsoft Corporation と提携・後援・推奨されておらず、漏洩試験問題は含みません。Microsoft、Office、Word、Excel、PowerPoint、Outlook、Teams、OneDrive、Access、Power BI、Microsoft Fabric、Microsoft Learn は Microsoft Corporation の商標です。",
+    "certOpenExam": "Microsoft で試験を見る ↗",
+    "certOpenGuide": "公式ガイド ↗",
+    "welcomeTitle": "今日は何を学びますか？",
+    "welcomeTitleUser": "{name}さん、今日は何を学びますか？",
+    "welcomeSub": "分野を選んで、基本の考え方からチャレンジまで順に進めましょう。",
+    "welcomeOfficeSub": "基本ロジック + Word, Excel, PowerPoint, Outlook と 310 問。",
+    "welcomeAccessSub": "テーブル、正規化、SQL、フォーム、レポートと 310 問。",
+    "welcomeBiSub": "PL-300, DP-600, DP-700, DAX, Power Query と 310 問。",
+    "welcomeEditProfile": "名前またはアバターを変更",
+    "welcomeOpenCerts": "公式試験を見る ↗",
+    "nameModalTitle": "お名前を教えてください",
+    "nameModalSub": "ローカルプロフィールを設定し、Otter ファミリーのアバターを選びましょう。",
+    "nameInputPlaceholder": "名前またはニックネーム",
+    "btnCancel": "キャンセル",
+    "btnSaveProfile": "プロフィールを保存",
+    "footerText": "OtterOffice · Microsoft Office / Access / Power BI / Fabric ローカル学習ガイド。",
+    "btnCheckUpdates": "更新を確認",
+    "btnExportProgress": "進捗をエクスポート",
+    "btnImportProgress": "進捗をインポート",
+    "btnResetProgress": "進捗をリセット",
+    "importErrSize": "ファイルサイズが上限 (10 MB) を超えています。進捗は変更されていません。",
+    "importErrRead": "選択したファイルを読み込めませんでした。進捗は変更されていません。",
+    "importErrJson": "ファイルが破損しているか、有効な JSON ではありません。進捗は変更されていません。",
+    "importErrInvalid": "進捗をインポートできませんでした: {err} 現在の進捗は変更されていません。",
+    "importConfirm": "現在の進捗をファイルの内容で置き換えますか？\n\nアプリ: OtterOffice\nファイル内の XP: {xp} XP\n完了モジュール: {done}",
+    "importErrSave": "ローカルストレージに進捗を保存できませんでした。",
+    "resetConfirm": "OtterOffice のすべての進捗をリセットしてもよろしいですか？"
+  },
+  "zh": {
+    "langLabel": "界面语言",
+    "pageTitle": "OtterOffice — Office、Access、Power BI 与 Microsoft 认证",
+    "brandHomeAria": "OtterOffice 首页",
+    "brandSub": "Office · Access · Power BI · Fabric",
+    "navAria": "主导航",
+    "navHome": "学习路线",
+    "navDaily": "每日挑战",
+    "navCommands": "命令参考",
+    "navLab": "练习实验室",
+    "navCerts": "官方认证",
+    "progressAria": "学习进度",
+    "editNameTitle": "修改姓名和头像",
+    "yourName": "你的名字",
+    "helloUser": "你好，{name}",
+    "openWelcomeTitle": "今天想学什么？",
+    "soundToggleAria": "开启或关闭声音",
+    "soundOnTitle": "声音已开启",
+    "soundOffTitle": "声音已静音",
+    "themeToggleAria": "切换视觉主题",
+    "themeTitle": "主题：{label}（点击切换至 {next}）",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "themeBlue": "护眼蓝",
+    "progressBarAria": "总体进度",
+    "progressTrackTitle": "总体进度：{done}/{total} 模块 ({pct}%)",
+    "updateAvailableDefault": "有新版本的 OtterOffice 可用。",
+    "updateAvailableVer": "发现新版本：OtterOffice v{version}",
+    "updateNow": "立即更新",
+    "updateLater": "稍后",
+    "updateSearching": "检查中…",
+    "updateDesktopOnly": "自动更新仅在桌面应用中可用。",
+    "updateUpToDate": "你已安装最新版本的 OtterOffice。",
+    "updateError": "无法检查更新。{err}",
+    "updateDownloading": "下载中…",
+    "updateDownloadingVer": "正在下载并安装 OtterOffice v{version}…",
+    "updateInstallError": "安装失败：{err}",
+    "updateRetry": "重试",
+    "contentLangNotice": "提示：题目与课程内容目前为西班牙语，界面已翻译为所选语言。",
+    "areaSwitcherAria": "选择学习领域",
+    "areaOfficeTitle": "Microsoft Office",
+    "areaOfficeSub": "Word, Excel, PowerPoint, Outlook · 8 模块 · 310 题",
+    "areaAccessTitle": "Microsoft Access",
+    "areaAccessSub": "表、SQL、窗体、报表 · 8 模块 · 310 题",
+    "areaBiTitle": "Power BI & Fabric",
+    "areaBiSub": "PL-300, DP-600, DP-700 · 16 模块 · 310 题",
+    "modulesOfficeHeading": "Microsoft Office 模块 (8)",
+    "modulesOfficeSub": "循序渐进掌握 Word、Excel、PowerPoint、Outlook 与 Microsoft 365。",
+    "modulesAccessHeading": "Microsoft Access 模块 (8)",
+    "modulesAccessSub": "学习关系设计、范式、SQL、窗体与报表。",
+    "modulesBiHeading": "Power BI & Fabric 模块 (16)",
+    "modulesBiSub": "全面备战 PL-300 以及 DP-600、DP-700 认证。",
+    "jumpDailyArea": "前往此领域的每日挑战（今日 10 题）→",
+    "filterAll": "全部",
+    "certRouteOffice": "Office 路线",
+    "certRouteAccess": "Access 路线",
+    "certRouteBi": "Power BI & Fabric 路线",
+    "certBannerTitle": "{route} 已完成！",
+    "certBannerSub": "下载可打印的 HTML 格式个人学习记录。",
+    "certDownloadBtn": "下载学习记录",
+    "certDocTitle": "学习记录 · {route} · OtterOffice",
+    "certBrand": "OtterOffice · 本地学习",
+    "certHeading": "个人学习记录",
+    "certSubtitle": "特此颁发本个人学习记录予",
+    "certDefaultStudent": "学员",
+    "certRouteLine": "以表彰完成 {route} 的全部课程（共 {count} 个模块）。",
+    "certModulesHeading": "已完成模块",
+    "certIssueDate": "签发日期：{date}",
+    "certDisclaimer": "个人学习记录，非官方认证，亦未获 Microsoft Corporation 认可。",
+    "certPrintBtn": "打印或另存为 PDF",
+    "backHome": "← 返回路线",
+    "tabLearn": "1. 学习",
+    "tabPractice": "2. 练习",
+    "lessonDone": "✓ 已完成",
+    "modDone": "✓ 已完成",
+    "modScenarios": "{n} 个场景",
+    "dailyMetaDefault": "每日挑战 · 31 天不重复 10 题",
+    "dailyMetaArea": "{area} 每日挑战 · {date} · 31 天不重复 310 题",
+    "dailyHeading": "分领域每日挑战（共 930 题）",
+    "dailySub": "每个领域拥有独立 310 题题库：每日 10 题连续 31 天（答对 +10 XP，每日奖励 +25 XP）。",
+    "dailyTodayPill": "今日 {n}/10 ({area})",
+    "dailyStreakPill": "连续：{n} {unit}",
+    "dailyStreakDay": "天",
+    "dailyStreakDays": "天",
+    "repasoBtn": "错题复习 ({n})",
+    "repasoHeading": "错题复习 · {area} ({done}/{total})",
+    "repasoNote": "不影响 XP 和连续天数",
+    "simStartBtn": "模拟考试 (30 题 · 25 分钟)",
+    "simTitle": "模拟考试 · {area} ({answered}/{total} 已答)",
+    "simNote": "合格线 ≥ 70%。不影响连续天数和每日 10 题。",
+    "simFinish": "结束模拟考试",
+    "simCancel": "取消",
+    "simResultTitle": "模拟考试结果 · {area}",
+    "simPassed": "通过 (≥70%)",
+    "simFailed": "未通过 (<70%)",
+    "simReviewErrors": "复习本次错题 ({n})",
+    "simNew": "重新模拟",
+    "simBackDaily": "← 返回每日挑战",
+    "simBreakdownTitle": "按主题统计",
+    "simErrorsTitle": "模拟考试错题 · {area} ({n})",
+    "simErrorsNote": "查看每道答错或未答题目的正确答案和解析。",
+    "simSeeSummary": "← 查看总结",
+    "notasToggleBtn": "收藏与笔记 ({n})",
+    "bookmarksHeading": "收藏题目与笔记 · {area} ({n})",
+    "closeBtn": "关闭",
+    "weakPointsHeading": "薄弱环节 · {area}",
+    "weakPointsSub": "仅基于你的每日挑战作答记录",
+    "weakPointsNoData": "数据尚不充足",
+    "cmdEyebrow": "快速参考 · 80 个命令与快捷键",
+    "cmdHeading": "Office、Access 与 Power BI 命令",
+    "cmdSub": "按领域或分类筛选，一键复制公式、查询或快捷键。",
+    "cmdSearchPlaceholder": "搜索（如 XLOOKUP、GROUP BY、CALCULATE、RLS）...",
+    "cmdAreaAll": "全部 (80)",
+    "cmdCopy": "复制",
+    "cmdCopied": "✓ 已复制",
+    "labEyebrow": "离线练习 · 公式、SQL 与快捷键",
+    "labHeading": "实践实验室",
+    "labSub": "离线练习西班牙语/英语 Excel 公式、Access SQL 查询，并搜索快捷键速查表。",
+    "labTabsAria": "实验室标签页",
+    "labTabExcel": "Excel 公式 (6)",
+    "labTabSql": "Access SQL (5)",
+    "labTabQuickref": "快捷键与公式",
+    "labExcelTableTitle": "示例工作表 · 范围 A1:E6",
+    "labEvaluate": "评估",
+    "labValidateSql": "验证查询",
+    "labShowSol": "查看答案",
+    "labExpectedSol": "参考答案：{sol}",
+    "labQuickrefPlaceholder": "搜索快捷键、公式或 DAX...",
+    "labNoResults": "未找到匹配结果。",
+    "certsEyebrow": "考试概览与官方链接",
+    "certsHeading": "Microsoft Office、Access、Power BI 与 Fabric 认证",
+    "certsSub": "查看各考试大纲（常见合格分：700/1000）并直达 Microsoft Learn 官方页面。",
+    "certsDisclaimerStrong": "法律声明：",
+    "certsDisclaimerText": "OtterOffice 是包含原创西班牙语内容的独立学习指南，与 Microsoft Corporation 无关联，亦未获其赞助或认可，不包含泄题内容。Microsoft、Office、Word、Excel、PowerPoint、Outlook、Teams、OneDrive、Access、Power BI、Microsoft Fabric 和 Microsoft Learn 均为 Microsoft Corporation 的商标。",
+    "certOpenExam": "在 Microsoft 查看考试 ↗",
+    "certOpenGuide": "官方指南 ↗",
+    "welcomeTitle": "今天想学什么？",
+    "welcomeTitleUser": "{name}，今天想学什么？",
+    "welcomeSub": "选择学习领域，先理解核心逻辑，再进行挑战练习。",
+    "welcomeOfficeSub": "核心逻辑 + Word、Excel、PowerPoint、Outlook 与 310 题。",
+    "welcomeAccessSub": "表、范式、SQL、窗体、报表与 310 题。",
+    "welcomeBiSub": "PL-300、DP-600、DP-700、DAX、Power Query 与 310 题。",
+    "welcomeEditProfile": "修改姓名或头像",
+    "welcomeOpenCerts": "查看官方考试 ↗",
+    "nameModalTitle": "怎么称呼你？",
+    "nameModalSub": "个性化你的本地资料，选择你的 Otter 家族头像。",
+    "nameInputPlaceholder": "你的名字或昵称",
+    "btnCancel": "取消",
+    "btnSaveProfile": "保存资料",
+    "footerText": "OtterOffice · Microsoft Office、Access、Power BI 与 Fabric 本地学习指南。",
+    "btnCheckUpdates": "检查更新",
+    "btnExportProgress": "导出进度",
+    "btnImportProgress": "导入进度",
+    "btnResetProgress": "重置进度",
+    "importErrSize": "文件超过最大允许大小 (10 MB)。未修改你的进度。",
+    "importErrRead": "无法读取所选文件。未修改你的进度。",
+    "importErrJson": "文件已损坏或不是有效的 JSON。未修改你的进度。",
+    "importErrInvalid": "无法导入进度：{err} 未修改你当前的进度。",
+    "importConfirm": "用该文件替换你当前的进度？\n\n应用：OtterOffice\n文件中的 XP：{xp} XP\n已完成模块：{done}",
+    "importErrSave": "无法将进度保存到本地存储。",
+    "resetConfirm": "确定要重置所有 OtterOffice 学习进度吗？"
+  },
+  "lt": {
+    "langLabel": "Sąsajos kalba",
+    "pageTitle": "OtterOffice — Office, Access, Power BI ir Microsoft sertifikatai",
+    "brandHomeAria": "OtterOffice pradžia",
+    "brandSub": "Office · Access · Power BI · Fabric",
+    "navAria": "Pagrindinė navigacija",
+    "navHome": "Maršrutas",
+    "navDaily": "Dienos iššūkis",
+    "navCommands": "Komandos",
+    "navLab": "Laboratorija",
+    "navCerts": "Sertifikatai",
+    "progressAria": "Tavo pažanga",
+    "editNameTitle": "Keisti vardą ir avatarą",
+    "yourName": "Tavo vardas",
+    "helloUser": "Labas, {name}",
+    "openWelcomeTitle": "Ką nori išmokti šiandien?",
+    "soundToggleAria": "Įjungti arba išjungti garsą",
+    "soundOnTitle": "Garsas įjungtas",
+    "soundOffTitle": "Garsas išjungtas",
+    "themeToggleAria": "Keisti temą",
+    "themeTitle": "Tema: {label} (spustelėk: {next})",
+    "themeLight": "Šviesi",
+    "themeDark": "Tamsi",
+    "themeBlue": "Mėlyna akių komfortui",
+    "progressBarAria": "Bendra pažanga",
+    "progressTrackTitle": "Bendra pažanga: {done}/{total} moduliai ({pct}%)",
+    "updateAvailableDefault": "Yra nauja OtterOffice versija.",
+    "updateAvailableVer": "Yra nauja versija: OtterOffice v{version}",
+    "updateNow": "Atnaujinti dabar",
+    "updateLater": "Vėliau",
+    "updateSearching": "Ieškoma…",
+    "updateDesktopOnly": "Automatinis atnaujinimas veikia tik darbalaukio programoje.",
+    "updateUpToDate": "Jau turi naujausią OtterOffice versiją.",
+    "updateError": "Nepavyko patikrinti atnaujinimų. {err}",
+    "updateDownloading": "Atsisiunčiama…",
+    "updateDownloadingVer": "Atsisiunčiama ir diegiama OtterOffice v{version}…",
+    "updateInstallError": "Diegimo klaida: {err}",
+    "updateRetry": "Bandyti dar kartą",
+    "contentLangNotice": "Pastaba: klausimai ir mokomoji medžiaga yra ispanų kalba; sąsaja išversta į pasirinktą kalbą.",
+    "areaSwitcherAria": "Pasirinkti mokymosi sritį",
+    "areaOfficeTitle": "Microsoft Office",
+    "areaOfficeSub": "Word, Excel, PowerPoint, Outlook · 8 moduliai · 310 užduočių",
+    "areaAccessTitle": "Microsoft Access",
+    "areaAccessSub": "Lentelės, SQL, Formos, Ataskaitos · 8 moduliai · 310 užduočių",
+    "areaBiTitle": "Power BI & Fabric",
+    "areaBiSub": "PL-300, DP-600, DP-700 · 16 modulių · 310 užduočių",
+    "modulesOfficeHeading": "Microsoft Office moduliai (8)",
+    "modulesOfficeSub": "Išmok Word, Excel, PowerPoint, Outlook ir Microsoft 365 žingsnis po žingsnio.",
+    "modulesAccessHeading": "Microsoft Access moduliai (8)",
+    "modulesAccessSub": "Išmok reliacinį projektavimą, normalizavimą, SQL, formas ir ataskaitas.",
+    "modulesBiHeading": "Power BI & Fabric moduliai (16)",
+    "modulesBiSub": "Visapusiškas pasiruošimas PL-300, DP-600 ir DP-700 egzaminams.",
+    "jumpDailyArea": "Eiti į šios srities dienos iššūkį (10 šiandien) →",
+    "filterAll": "Visi",
+    "certRouteOffice": "Office maršrutas",
+    "certRouteAccess": "Access maršrutas",
+    "certRouteBi": "Power BI & Fabric maršrutas",
+    "certBannerTitle": "{route} baigtas!",
+    "certBannerSub": "Atsisiųsk savo asmeninę studijų pažymą spausdinamu HTML formatu.",
+    "certDownloadBtn": "Atsisiųsti pažymą",
+    "certDocTitle": "Pažyma · {route} · OtterOffice",
+    "certBrand": "OtterOffice · Vietinės studijos",
+    "certHeading": "Studijų pažyma",
+    "certSubtitle": "Ši asmeninė pažyma skiriama",
+    "certDefaultStudent": "Studentui",
+    "certRouteLine": "už visų {route} modulių baigimą ({count} moduliai).",
+    "certModulesHeading": "Baigti moduliai",
+    "certIssueDate": "Išdavimo data: {date}",
+    "certDisclaimer": "Asmeninė studijų pažyma. Tai nėra oficialus sertifikatas ir nėra patvirtinta Microsoft Corporation.",
+    "certPrintBtn": "Spausdinti arba išsaugoti kaip PDF",
+    "backHome": "← Grįžti į maršrutą",
+    "tabLearn": "1. Mokytis",
+    "tabPractice": "2. Praktikuotis",
+    "lessonDone": "✓ Baigta",
+    "modDone": "✓ Atlikta",
+    "modScenarios": "{n} scenarijai",
+    "dailyMetaDefault": "Dienos iššūkis · 10 nesikartojančių klausimų per 31 dieną",
+    "dailyMetaArea": "{area} dienos iššūkis · {date} · 310 klausimų per 31 dieną",
+    "dailyHeading": "Dienos iššūkis pagal sritį (930 klausimų)",
+    "dailySub": "Kiekviena sritis turi atskirą 310 klausimų banką: po 10 per dieną 31 dieną (+10 XP už teisingą ir +25 XP premija).",
+    "dailyTodayPill": "{n}/10 šiandien ({area})",
+    "dailyStreakPill": "Serija: {n} {unit}",
+    "dailyStreakDay": "diena",
+    "dailyStreakDays": "dienos",
+    "repasoBtn": "Kartoti ({n})",
+    "repasoHeading": "Klaidų kartojimas · {area} ({done}/{total})",
+    "repasoNote": "Be XP ir be įtakos dienos serijai",
+    "simStartBtn": "Bandomasis egzaminas (30 kl. · 25 min)",
+    "simTitle": "Bandomasis egzaminas · {area} ({answered}/{total} atsakyta)",
+    "simNote": "Išlaikyta ≥ 70%. Nekeičia serijos ir 10 dienos klausimų.",
+    "simFinish": "Baigti egzaminą",
+    "simCancel": "Atšaukti",
+    "simResultTitle": "Bandomojo egzamino rezultatas · {area}",
+    "simPassed": "Išlaikyta (≥70%)",
+    "simFailed": "Neišlaikyta (<70%)",
+    "simReviewErrors": "Peržiūrėti šio egzamino klaidas ({n})",
+    "simNew": "Naujas bandomasis",
+    "simBackDaily": "← Grįžti į dienos iššūkį",
+    "simBreakdownTitle": "Rezultatai pagal temas",
+    "simErrorsTitle": "Bandomojo klaidos · {area} ({n})",
+    "simErrorsNote": "Peržiūrėk teisingą atsakymą ir paaiškinimą kiekvienam neteisingam ar neatsakytam klausimui.",
+    "simSeeSummary": "← Žiūrėti suvestinę",
+    "notasToggleBtn": "Žymės ir pastabos ({n})",
+    "bookmarksHeading": "Pažymėti klausimai ir pastabos · {area} ({n})",
+    "closeBtn": "Uždaryti",
+    "weakPointsHeading": "Silpnosios vietos · {area}",
+    "weakPointsSub": "Remiantis tik tavo dienos iššūkio atsakymais",
+    "weakPointsNoData": "Dar nepakanka duomenų",
+    "cmdEyebrow": "Trumpa nuoroda · 80 komandų ir sparčiųjų klavišų",
+    "cmdHeading": "Office, Access ir Power BI komandos",
+    "cmdSub": "Filtruok pagal sritį ar kategoriją ir nukopijuok formulę, užklausą ar derinį vienu paspaudimu.",
+    "cmdSearchPlaceholder": "Ieškoti (pvz., XLOOKUP, GROUP BY, CALCULATE, RLS)...",
+    "cmdAreaAll": "Visi (80)",
+    "cmdCopy": "Kopijuoti",
+    "cmdCopied": "✓ Nukopijuota",
+    "labEyebrow": "Praktika neprisijungus · Formulės, SQL ir klavišai",
+    "labHeading": "Praktinė laboratorija",
+    "labSub": "Praktikuokis Excel formules, Access SQL užklausas ir ieškok sparčiųjų klavišų žinyne.",
+    "labTabsAria": "Laboratorijos skirtukai",
+    "labTabExcel": "Excel formulės (6)",
+    "labTabSql": "Access SQL (5)",
+    "labTabQuickref": "Klavišai ir formulės",
+    "labExcelTableTitle": "Pavyzdinis lapas · Sritis A1:E6",
+    "labEvaluate": "Įvertinti",
+    "labValidateSql": "Tikrinti užklausą",
+    "labShowSol": "Rodyti sprendimą",
+    "labExpectedSol": "Tikėtinas sprendimas: {sol}",
+    "labQuickrefPlaceholder": "Ieškoti klavišo, formulės ar DAX...",
+    "labNoResults": "Paieškai rezultatų nerasta.",
+    "certsEyebrow": "Egzaminų apžvalga ir oficialios nuorodos",
+    "certsHeading": "Microsoft Office, Access, Power BI ir Fabric sertifikatai",
+    "certsSub": "Peržiūrėk, ką vertina kiekvienas egzaminas (tipinis išlaikymo balas: 700/1000), ir eik į Microsoft Learn.",
+    "certsDisclaimerStrong": "Teisinis pranešimas:",
+    "certsDisclaimerText": "OtterOffice yra nepriklausomas mokymosi gidas su originaliu turiniu ispanų kalba. Jis nėra susijęs su Microsoft Corporation, jos neremiamas ir nepatvirtintas bei neturi nutekintų egzamino klausimų. Microsoft, Office, Word, Excel, PowerPoint, Outlook, Teams, OneDrive, Access, Power BI, Microsoft Fabric ir Microsoft Learn yra Microsoft Corporation prekių ženklai.",
+    "certOpenExam": "Peržiūrėti egzaminą Microsoft ↗",
+    "certOpenGuide": "Oficialus gidas ↗",
+    "welcomeTitle": "Ką nori išmokti šiandien?",
+    "welcomeTitleUser": "Ką nori išmokti šiandien, {name}?",
+    "welcomeSub": "Pasirink sritį, kad pradėtum nuo pagrindinės logikos, o tada pereitum prie užduočių.",
+    "welcomeOfficeSub": "Logika + Word, Excel, PowerPoint, Outlook ir 310 dienos užduočių.",
+    "welcomeAccessSub": "Lentelės, normalizavimas, SQL, formos, ataskaitos ir 310 užduočių.",
+    "welcomeBiSub": "PL-300, DP-600, DP-700, DAX, Power Query ir 310 užduočių.",
+    "welcomeEditProfile": "Keisti mano vardą ar avatarą",
+    "welcomeOpenCerts": "Žiūrėti oficialius egzaminus ↗",
+    "nameModalTitle": "Koks tavo vardas?",
+    "nameModalSub": "Suasmenink vietinį profilį ir pasirink Otter šeimos avatarą.",
+    "nameInputPlaceholder": "Tavo vardas arba slapyvardis",
+    "btnCancel": "Atšaukti",
+    "btnSaveProfile": "Išsaugoti profilį",
+    "footerText": "OtterOffice · Vietinis Microsoft Office, Access, Power BI ir Fabric gidas.",
+    "btnCheckUpdates": "Tikrinti atnaujinimus",
+    "btnExportProgress": "Eksportuoti pažangą",
+    "btnImportProgress": "Importuoti pažangą",
+    "btnResetProgress": "Atkurti pažangą",
+    "importErrSize": "Failas viršija didžiausią leistiną dydį (10 MB). Pažanga nepakeista.",
+    "importErrRead": "Nepavyko perskaityti pasirinkto failo. Pažanga nepakeista.",
+    "importErrJson": "Failas sugadintas arba nėra tinkamas JSON. Pažanga nepakeista.",
+    "importErrInvalid": "Nepavyko importuoti pažangos: {err} Dabartinė pažanga nepakeista.",
+    "importConfirm": "Pakeisti dabartinę pažangą failo duomenimis?\n\nPrograma: OtterOffice\nXP faile: {xp} XP\nBaigti moduliai: {done}",
+    "importErrSave": "Nepavyko išsaugoti pažangos vietinėje saugykloje.",
+    "resetConfirm": "Ar tikrai nori atkurti visą savo OtterOffice pažangą?"
+  },
+  "hi": {
+    "langLabel": "इंटरफ़ेस भाषा",
+    "pageTitle": "OtterOffice — Office, Access, Power BI और Microsoft प्रमाणपत्र",
+    "brandHomeAria": "OtterOffice होम",
+    "brandSub": "Office · Access · Power BI · Fabric",
+    "navAria": "मुख्य नेविगेशन",
+    "navHome": "मार्ग",
+    "navDaily": "दैनिक चुनौती",
+    "navCommands": "कमांड",
+    "navLab": "प्रयोगशाला",
+    "navCerts": "प्रमाणपत्र",
+    "progressAria": "आपकी प्रगति",
+    "editNameTitle": "अपना नाम और अवतार बदलें",
+    "yourName": "आपका नाम",
+    "helloUser": "नमस्ते, {name}",
+    "openWelcomeTitle": "आज आप क्या सीखना चाहते हैं?",
+    "soundToggleAria": "ध्वनि चालू या बंद करें",
+    "soundOnTitle": "ध्वनि चालू है",
+    "soundOffTitle": "ध्वनि बंद है",
+    "themeToggleAria": "थीम बदलें",
+    "themeTitle": "थीम: {label} ({next} के लिए क्लिक करें)",
+    "themeLight": "हल्का",
+    "themeDark": "डार्क",
+    "themeBlue": "नीला (आँखों के आराम के लिए)",
+    "progressBarAria": "कुल प्रगति",
+    "progressTrackTitle": "कुल प्रगति: {done}/{total} मॉड्यूल ({pct}%)",
+    "updateAvailableDefault": "OtterOffice का नया संस्करण उपलब्ध है।",
+    "updateAvailableVer": "नया संस्करण उपलब्ध है: OtterOffice v{version}",
+    "updateNow": "अभी अपडेट करें",
+    "updateLater": "बाद में",
+    "updateSearching": "खोज रहे हैं…",
+    "updateDesktopOnly": "ऑटो-अपडेटर केवल डेस्कटॉप ऐप में काम करता है।",
+    "updateUpToDate": "आपके पास पहले से ही OtterOffice का नवीनतम संस्करण है।",
+    "updateError": "अपडेट की जाँच नहीं हो सकी। {err}",
+    "updateDownloading": "डाउनलोड हो रहा है…",
+    "updateDownloadingVer": "OtterOffice v{version} डाउनलोड और इंस्टॉल हो रहा है…",
+    "updateInstallError": "इंस्टॉल त्रुटि: {err}",
+    "updateRetry": "पुनः प्रयास करें",
+    "contentLangNotice": "नोट: प्रश्न और शैक्षिक सामग्री अभी स्पेनिश में हैं; इंटरफ़ेस आपकी चुनी गई भाषा में अनुवादित है।",
+    "areaSwitcherAria": "अध्ययन क्षेत्र चुनें",
+    "areaOfficeTitle": "Microsoft Office",
+    "areaOfficeSub": "Word, Excel, PowerPoint, Outlook · 8 मॉड्यूल · 310 चुनौतियाँ",
+    "areaAccessTitle": "Microsoft Access",
+    "areaAccessSub": "टेबल, SQL, फ़ॉर्म, रिपोर्ट · 8 मॉड्यूल · 310 चुनौतियाँ",
+    "areaBiTitle": "Power BI & Fabric",
+    "areaBiSub": "PL-300, DP-600, DP-700 · 16 मॉड्यूल · 310 चुनौतियाँ",
+    "modulesOfficeHeading": "Microsoft Office मॉड्यूल (8)",
+    "modulesOfficeSub": "Word, Excel, PowerPoint, Outlook और Microsoft 365 को चरण-दर-चरण सीखें।",
+    "modulesAccessHeading": "Microsoft Access मॉड्यूल (8)",
+    "modulesAccessSub": "रिलेशनल डिज़ाइन, नॉर्मलाइज़ेशन, SQL, फ़ॉर्म और रिपोर्ट सीखें।",
+    "modulesBiHeading": "Power BI & Fabric मॉड्यूल (16)",
+    "modulesBiSub": "PL-300 और DP-600, DP-700 प्रमाणपत्रों की पूरी तैयारी।",
+    "jumpDailyArea": "इस क्षेत्र की दैनिक चुनौती पर जाएँ (आज 10) →",
+    "filterAll": "सभी",
+    "certRouteOffice": "Office मार्ग",
+    "certRouteAccess": "Access मार्ग",
+    "certRouteBi": "Power BI & Fabric मार्ग",
+    "certBannerTitle": "{route} पूरा हुआ!",
+    "certBannerSub": "अपना व्यक्तिगत अध्ययन रिकॉर्ड प्रिंट करने योग्य HTML में डाउनलोड करें।",
+    "certDownloadBtn": "रिकॉर्ड डाउनलोड करें",
+    "certDocTitle": "अध्ययन रिकॉर्ड · {route} · OtterOffice",
+    "certBrand": "OtterOffice · स्थानीय अध्ययन",
+    "certHeading": "अध्ययन रिकॉर्ड",
+    "certSubtitle": "यह व्यक्तिगत अध्ययन रिकॉर्ड प्रदान किया जाता है",
+    "certDefaultStudent": "विद्यार्थी",
+    "certRouteLine": "{route} के सभी मॉड्यूल ({count} मॉड्यूल) पूरे करने के लिए।",
+    "certModulesHeading": "पूर्ण मॉड्यूल",
+    "certIssueDate": "जारी करने की तिथि: {date}",
+    "certDisclaimer": "व्यक्तिगत अध्ययन रिकॉर्ड। यह आधिकारिक प्रमाणपत्र नहीं है और Microsoft Corporation द्वारा समर्थित नहीं है।",
+    "certPrintBtn": "प्रिंट करें या PDF के रूप में सहेजें",
+    "backHome": "← मार्ग पर वापस जाएँ",
+    "tabLearn": "1. सीखें",
+    "tabPractice": "2. अभ्यास करें",
+    "lessonDone": "✓ पूर्ण",
+    "modDone": "✓ हो गया",
+    "modScenarios": "{n} परिदृश्य",
+    "dailyMetaDefault": "दैनिक चुनौती · 31 दिनों में बिना दोहराव के 10 प्रश्न",
+    "dailyMetaArea": "{area} दैनिक चुनौती · {date} · 31 दिनों में 310 अद्वितीय प्रश्न",
+    "dailyHeading": "क्षेत्र के अनुसार दैनिक चुनौती (930 प्रश्न)",
+    "dailySub": "प्रत्येक क्षेत्र का अपना 310 प्रश्नों का स्वतंत्र बैंक है: 31 दिनों तक प्रतिदिन 10 प्रश्न (+10 XP/सही उत्तर और +25 XP बोनस)।",
+    "dailyTodayPill": "आज {n}/10 ({area})",
+    "dailyStreakPill": "लगातार: {n} {unit}",
+    "dailyStreakDay": "दिन",
+    "dailyStreakDays": "दिन",
+    "repasoBtn": "दोहराएँ ({n})",
+    "repasoHeading": "गलतियों की समीक्षा · {area} ({done}/{total})",
+    "repasoNote": "XP या दैनिक स्ट्रीक में कोई बदलाव नहीं",
+    "simStartBtn": "मॉक टेस्ट (30 प्रश्न · 25 मिनट)",
+    "simTitle": "मॉक टेस्ट · {area} ({answered}/{total} उत्तरित)",
+    "simNote": "उत्तीर्ण ≥ 70%। आपकी स्ट्रीक या दैनिक 10 प्रश्नों पर कोई प्रभाव नहीं।",
+    "simFinish": "मॉक टेस्ट समाप्त करें",
+    "simCancel": "रद्द करें",
+    "simResultTitle": "मॉक टेस्ट परिणाम · {area}",
+    "simPassed": "उत्तीर्ण (≥70%)",
+    "simFailed": "अनुत्तीर्ण (<70%)",
+    "simReviewErrors": "इस मॉक टेस्ट की गलतियाँ देखें ({n})",
+    "simNew": "नया मॉक टेस्ट",
+    "simBackDaily": "← दैनिक चुनौती पर वापस जाएँ",
+    "simBreakdownTitle": "विषय के अनुसार विवरण",
+    "simErrorsTitle": "मॉक टेस्ट की गलतियाँ · {area} ({n})",
+    "simErrorsNote": "हर गलत या बिना उत्तर दिए गए प्रश्न का सही उत्तर और व्याख्या देखें।",
+    "simSeeSummary": "← सारांश देखें",
+    "notasToggleBtn": "बुकमार्क और नोट्स ({n})",
+    "bookmarksHeading": "सहेजे गए प्रश्न और नोट्स · {area} ({n})",
+    "closeBtn": "बंद करें",
+    "weakPointsHeading": "कमज़ोर बिंदु · {area}",
+    "weakPointsSub": "केवल आपकी दैनिक चुनौती के उत्तरों पर आधारित",
+    "weakPointsNoData": "अभी पर्याप्त डेटा नहीं है",
+    "cmdEyebrow": "त्वरित संदर्भ · 80 कमांड और शॉर्टकट",
+    "cmdHeading": "Office, Access और Power BI कमांड",
+    "cmdSub": "क्षेत्र या श्रेणी के अनुसार फ़िल्टर करें और एक क्लिक में फ़ॉर्मूला, क्वेरी या शॉर्टकट कॉपी करें।",
+    "cmdSearchPlaceholder": "खोजें (जैसे XLOOKUP, GROUP BY, CALCULATE, RLS)...",
+    "cmdAreaAll": "सभी (80)",
+    "cmdCopy": "कॉपी करें",
+    "cmdCopied": "✓ कॉपी हो गया",
+    "labEyebrow": "ऑफ़लाइन अभ्यास · फ़ॉर्मूले, SQL और शॉर्टकट",
+    "labHeading": "प्रैक्टिकल लैब",
+    "labSub": "Excel फ़ॉर्मूलों, Access SQL क्वेरीज़ का अभ्यास करें और शॉर्टकट संदर्भ शीट खोजें।",
+    "labTabsAria": "लैब टैब",
+    "labTabExcel": "Excel फ़ॉर्मूले (6)",
+    "labTabSql": "Access SQL (5)",
+    "labTabQuickref": "शॉर्टकट और फ़ॉर्मूले",
+    "labExcelTableTitle": "उदाहरण शीट · रेंज A1:E6",
+    "labEvaluate": "जाँचें",
+    "labValidateSql": "क्वेरी सत्यापित करें",
+    "labShowSol": "समाधान देखें",
+    "labExpectedSol": "अपेक्षित समाधान: {sol}",
+    "labQuickrefPlaceholder": "शॉर्टकट, फ़ॉर्मूला या DAX खोजें...",
+    "labNoResults": "आपकी खोज के लिए कोई परिणाम नहीं।",
+    "certsEyebrow": "परीक्षा विवरण और आधिकारिक लिंक",
+    "certsHeading": "Microsoft Office, Access, Power BI और Fabric प्रमाणपत्र",
+    "certsSub": "प्रत्येक परीक्षा का विवरण देखें (सामान्य उत्तीर्ण अंक: 700/1000) और सीधे Microsoft Learn पर जाएँ।",
+    "certsDisclaimerStrong": "कानूनी सूचना:",
+    "certsDisclaimerText": "OtterOffice एक स्वतंत्र अध्ययन गाइड है जिसमें स्पेनिश में मूल सामग्री है। यह Microsoft Corporation से संबद्ध, प्रायोजित या समर्थित नहीं है और इसमें कोई लीक परीक्षा प्रश्न नहीं हैं। Microsoft, Office, Word, Excel, PowerPoint, Outlook, Teams, OneDrive, Access, Power BI, Microsoft Fabric और Microsoft Learn, Microsoft Corporation के ट्रेडमार्क हैं।",
+    "certOpenExam": "Microsoft पर परीक्षा देखें ↗",
+    "certOpenGuide": "आधिकारिक गाइड ↗",
+    "welcomeTitle": "आज आप क्या सीखना चाहते हैं?",
+    "welcomeTitleUser": "{name}, आज आप क्या सीखना चाहते हैं?",
+    "welcomeSub": "बुनियादी तर्क से शुरू करने और फिर चुनौतियों तक पहुँचने के लिए अपना क्षेत्र चुनें।",
+    "welcomeOfficeSub": "मूल तर्क + Word, Excel, PowerPoint, Outlook और 310 दैनिक चुनौतियाँ।",
+    "welcomeAccessSub": "टेबल, नॉर्मलाइज़ेशन, SQL, फ़ॉर्म, रिपोर्ट और 310 दैनिक चुनौतियाँ।",
+    "welcomeBiSub": "PL-300, DP-600, DP-700, DAX, Power Query और 310 दैनिक चुनौतियाँ।",
+    "welcomeEditProfile": "मेरा नाम या अवतार बदलें",
+    "welcomeOpenCerts": "आधिकारिक परीक्षाएँ देखें ↗",
+    "nameModalTitle": "आपका नाम क्या है?",
+    "nameModalSub": "अपनी स्थानीय प्रोफ़ाइल बनाएँ और Otter परिवार से अपना अवतार चुनें।",
+    "nameInputPlaceholder": "आपका नाम या उपनाम",
+    "btnCancel": "रद्द करें",
+    "btnSaveProfile": "प्रोफ़ाइल सहेजें",
+    "footerText": "OtterOffice · Microsoft Office, Access, Power BI और Fabric स्थानीय गाइड।",
+    "btnCheckUpdates": "अपडेट खोजें",
+    "btnExportProgress": "प्रगति निर्यात करें",
+    "btnImportProgress": "प्रगति आयात करें",
+    "btnResetProgress": "प्रगति रीसेट करें",
+    "importErrSize": "फ़ाइल अधिकतम अनुमत आकार (10 MB) से बड़ी है। आपकी प्रगति नहीं बदली गई।",
+    "importErrRead": "चयनित फ़ाइल पढ़ी नहीं जा सकी। आपकी प्रगति नहीं बदली गई।",
+    "importErrJson": "फ़ाइल क्षतिग्रस्त है या मान्य JSON नहीं है। आपकी प्रगति नहीं बदली गई।",
+    "importErrInvalid": "प्रगति आयात नहीं हो सकी: {err} आपकी वर्तमान प्रगति नहीं बदली गई।",
+    "importConfirm": "क्या अपनी वर्तमान प्रगति को फ़ाइल की प्रगति से बदलें?\n\nऐप: OtterOffice\nफ़ाइल में XP: {xp} XP\nपूर्ण मॉड्यूल: {done}",
+    "importErrSave": "प्रगति को स्थानीय संग्रहण में सहेजा नहीं जा सका।",
+    "resetConfirm": "क्या आप वाकई अपनी सभी OtterOffice प्रगति रीसेट करना चाहते हैं?"
+  }
+};
   const $ = (id) => document.getElementById(id);
+
+  function loadLanguage() {
+    try {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      if (SUPPORTED_LANGS.includes(saved)) return saved;
+    } catch (_) {}
+    return "es";
+  }
+  let currentLang = loadLanguage();
+  function t(key, vars) {
+    const dict = window.OTTER_I18N[currentLang] || window.OTTER_I18N.es;
+    const fallback = window.OTTER_I18N.es;
+    let str = (dict && dict[key]) || fallback[key] || key;
+    if (vars) {
+      for (const [k, v] of Object.entries(vars)) {
+        str = str.replaceAll("{" + k + "}", String(v));
+      }
+    }
+    return str;
+  }
+  function setText(id, text) {
+    const el = $(id);
+    if (el) el.textContent = text;
+  }
+  function setAttr(id, attr, val) {
+    const el = $(id);
+    if (el) el.setAttribute(attr, val);
+  }
+  function updateLangNotices() {
+    const show = currentLang !== "es";
+    const msg = t("contentLangNotice");
+    ["home-lang-notice", "daily-lang-notice"].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.textContent = show ? msg : "";
+      el.hidden = !show;
+    });
+  }
+  function applyStaticI18n() {
+    document.documentElement.lang = currentLang;
+    document.title = t("pageTitle");
+    const sel = $("lang-select");
+    if (sel) {
+      sel.value = currentLang;
+      sel.setAttribute("aria-label", t("langLabel"));
+    }
+    setAttr("brand-home", "aria-label", t("brandHomeAria"));
+    setText("brand-sub", t("brandSub"));
+    setAttr("main-nav", "aria-label", t("navAria"));
+    setText("nav-home", t("navHome"));
+    setText("nav-daily", t("navDaily"));
+    setText("nav-commands", t("navCommands"));
+    setText("nav-lab", t("navLab"));
+    setText("nav-certs", t("navCerts"));
+    setAttr("progress-summary", "aria-label", t("progressAria"));
+    setAttr("btn-edit-name", "title", t("editNameTitle"));
+    setAttr("btn-open-welcome", "title", t("openWelcomeTitle"));
+    setAttr("btn-toggle-sound", "aria-label", t("soundToggleAria"));
+    setAttr("btn-toggle-theme", "aria-label", t("themeToggleAria"));
+    setAttr("top-progress-track", "aria-label", t("progressBarAria"));
+    setText("update-banner-text", t("updateAvailableDefault"));
+    setText("btn-install-update", t("updateNow"));
+    setText("btn-dismiss-update", t("updateLater"));
+    setAttr("area-switcher", "aria-label", t("areaSwitcherAria"));
+    setText("area-office-title", t("areaOfficeTitle"));
+    setText("area-office-sub", t("areaOfficeSub"));
+    setText("area-access-title", t("areaAccessTitle"));
+    setText("area-access-sub", t("areaAccessSub"));
+    setText("area-bi-title", t("areaBiTitle"));
+    setText("area-bi-sub", t("areaBiSub"));
+    setText("btn-jump-daily-area", t("jumpDailyArea"));
+    setText("btn-back-home", t("backHome"));
+    setText("tab-learn", t("tabLearn"));
+    setText("tab-practice", t("tabPractice"));
+    setText("daily-heading", t("dailyHeading"));
+    setText("daily-sub", t("dailySub"));
+    setText("btn-sim-start", t("simStartBtn"));
+    setText("cmd-eyebrow", t("cmdEyebrow"));
+    setText("cmd-heading", t("cmdHeading"));
+    setText("cmd-sub", t("cmdSub"));
+    setAttr("cmd-search", "placeholder", t("cmdSearchPlaceholder"));
+    setText("cmd-area-all", t("cmdAreaAll"));
+    setText("lab-eyebrow", t("labEyebrow"));
+    setText("lab-heading", t("labHeading"));
+    setText("lab-sub", t("labSub"));
+    setAttr("lab-tabs", "aria-label", t("labTabsAria"));
+    setText("lab-tab-excel", t("labTabExcel"));
+    setText("lab-tab-sql", t("labTabSql"));
+    setText("lab-tab-quickref", t("labTabQuickref"));
+    setText("certs-eyebrow", t("certsEyebrow"));
+    setText("certs-heading", t("certsHeading"));
+    setText("certs-sub", t("certsSub"));
+    setText("certs-disclaimer-strong", t("certsDisclaimerStrong"));
+    setText("certs-disclaimer-text", t("certsDisclaimerText"));
+    setText("welcome-sub", t("welcomeSub"));
+    setText("welcome-office-sub", t("welcomeOfficeSub"));
+    setText("welcome-access-sub", t("welcomeAccessSub"));
+    setText("welcome-bi-sub", t("welcomeBiSub"));
+    setText("welcome-edit-profile", t("welcomeEditProfile"));
+    setText("welcome-open-certs", t("welcomeOpenCerts"));
+    setText("name-modal-title", t("nameModalTitle"));
+    setText("name-modal-sub", t("nameModalSub"));
+    setAttr("user-name-input", "placeholder", t("nameInputPlaceholder"));
+    setText("btn-skip-name", t("btnCancel"));
+    setText("btn-save-profile", t("btnSaveProfile"));
+    setText("footer-text", t("footerText"));
+    setText("btn-check-updates", t("btnCheckUpdates"));
+    setText("btn-export-progress", t("btnExportProgress"));
+    setText("btn-import-progress", t("btnImportProgress"));
+    setText("btn-reset-all-progress", t("btnResetProgress"));
+    updateLangNotices();
+  }
+  function setLanguage(lang) {
+    if (!SUPPORTED_LANGS.includes(lang)) lang = "es";
+    currentLang = lang;
+    try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (_) {}
+    applyStaticI18n();
+    renderSoundButton();
+    applyTheme(state.progress.theme);
+    renderHeader();
+    const wTitle = $("welcome-title");
+    if (wTitle) {
+      wTitle.textContent = state.progress.user_name
+        ? t("welcomeTitleUser", { name: state.progress.user_name })
+        : t("welcomeTitle");
+    }
+    renderModules();
+    if ($("view-daily") && $("view-daily").classList.contains("active")) renderDailyQuiz();
+    if ($("view-commands") && $("view-commands").classList.contains("active")) renderCommands();
+    if ($("view-lab") && $("view-lab").classList.contains("active")) renderLab();
+    if ($("view-certs") && $("view-certs").classList.contains("active")) renderCerts();
+    if ($("view-lesson") && $("view-lesson").classList.contains("active")) renderLesson();
+  }
 
   function todayStr() {
     const d = new Date();
@@ -917,6 +2719,7 @@ window.OTTER_DAILY = {
     btn.textContent = on ? "🔊" : "🔇";
     btn.classList.toggle("muted", !on);
     btn.setAttribute("aria-pressed", String(on));
+    btn.title = on ? t("soundOnTitle") : t("soundOffTitle");
   }
 
   // --- Temas ---
@@ -930,8 +2733,10 @@ window.OTTER_DAILY = {
     const v = THEME_META[theme] ? theme : "light";
     document.documentElement.dataset.theme = v;
     const m = THEME_META[v];
+    const themeNames = { light: t("themeLight"), dark: t("themeDark"), blue: t("themeBlue") };
+    const nextKey = THEME_ORDER[(THEME_ORDER.indexOf(v) + 1) % THEME_ORDER.length];
     $("btn-toggle-theme").textContent = m.icon;
-    $("btn-toggle-theme").title = `Tema: ${m.label} (clic para ${m.next})`;
+    $("btn-toggle-theme").title = t("themeTitle", { label: themeNames[v], next: themeNames[nextKey] });
   }
   function cycleTheme() {
     const cur = THEME_META[state.progress.theme] ? state.progress.theme : "light";
@@ -950,7 +2755,7 @@ window.OTTER_DAILY = {
     $("update-banner-text").textContent = msg;
     $("btn-install-update").hidden = !showBtn;
     $("btn-install-update").disabled = false;
-    $("btn-install-update").textContent = "Actualizar ahora";
+    $("btn-install-update").textContent = t("updateNow");
     $("update-banner").hidden = false;
   }
   async function syncAppVersionLabel() {
@@ -960,29 +2765,29 @@ window.OTTER_DAILY = {
   }
   async function checkForUpdates(manual) {
     const btn = $("btn-check-updates");
-    if (manual) { btn.disabled = true; btn.textContent = "Buscando…"; }
+    if (manual) { btn.disabled = true; btn.textContent = t("updateSearching"); }
     try {
       const p = tauriInvoke("check_for_update");
-      if (!p) { if (manual) showUpdateBanner("El autoactualizador solo funciona en la app de escritorio.", false); return; }
+      if (!p) { if (manual) showUpdateBanner(t("updateDesktopOnly"), false); return; }
       const res = await p;
       if (res && res.available) {
         pendingUpdateVersion = res.version || "";
-        showUpdateBanner(`Nueva versión disponible: OtterOffice v${pendingUpdateVersion}`, true);
+        showUpdateBanner(t("updateAvailableVer", { version: pendingUpdateVersion }), true);
       } else if (manual) {
-        showUpdateBanner("Ya tienes la última versión de OtterOffice instalada.", false);
+        showUpdateBanner(t("updateUpToDate"), false);
       }
     } catch (err) {
-      if (manual) showUpdateBanner(`No se pudo comprobar actualizaciones. ${String(err || "").slice(0, 100)}`, false);
+      if (manual) showUpdateBanner(t("updateError", { err: String(err || "").slice(0, 100) }), false);
     } finally {
-      if (manual) { btn.disabled = false; btn.textContent = "Buscar actualizaciones"; }
+      if (manual) { btn.disabled = false; btn.textContent = t("btnCheckUpdates"); }
     }
   }
   async function installAppUpdate() {
     const btn = $("btn-install-update");
-    btn.disabled = true; btn.textContent = "Descargando…";
-    $("update-banner-text").textContent = `Descargando e instalando OtterOffice v${pendingUpdateVersion || "nueva"}…`;
+    btn.disabled = true; btn.textContent = t("updateDownloading");
+    $("update-banner-text").textContent = t("updateDownloadingVer", { version: pendingUpdateVersion || "" });
     try { const p = tauriInvoke("install_update"); if (p) await p; }
-    catch (err) { $("update-banner-text").textContent = `Error al instalar: ${String(err || "").slice(0, 120)}`; btn.disabled = false; btn.textContent = "Reintentar"; }
+    catch (err) { $("update-banner-text").textContent = t("updateInstallError", { err: String(err || "").slice(0, 120) }); btn.disabled = false; btn.textContent = t("updateRetry"); }
   }
 
   // --- Header & Perfil ---
@@ -994,9 +2799,9 @@ window.OTTER_DAILY = {
     $("modules-done-display").textContent = `${done}/${total}`;
     $("top-progress-fill").style.width = `${pct}%`;
     $("top-progress-track").setAttribute("aria-valuenow", String(pct));
-    $("top-progress-track").title = `Progreso general: ${done}/${total} módulos (${pct}%)`;
+    $("top-progress-track").title = t("progressTrackTitle", { done, total, pct });
     const name = state.progress.user_name;
-    $("header-user-name").textContent = name ? `Hola, ${name}` : "Tu nombre";
+    $("header-user-name").textContent = name ? t("helloUser", { name }) : t("yourName");
     const av = window.OTTER_AVATARS.find((a) => a.id === state.progress.user_avatar);
     const img = $("header-user-avatar");
     if (av) { img.src = av.src; img.hidden = false; } else { img.hidden = true; }
@@ -1005,8 +2810,8 @@ window.OTTER_DAILY = {
   function openWelcomeModal() {
     const name = state.progress.user_name;
     $("welcome-title").textContent = name
-      ? `¿Qué quieres aprender hoy, ${name}?`
-      : "¿Qué quieres aprender hoy?";
+      ? t("welcomeTitleUser", { name })
+      : t("welcomeTitle");
     $("welcome-modal").hidden = false;
   }
 
@@ -1072,11 +2877,15 @@ window.OTTER_DAILY = {
   };
 
   function formatLocalDateHuman(d = new Date()) {
-    const months = [
-      "enero", "febrero", "marzo", "abril", "mayo", "junio",
-      "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
-    ];
-    return `${d.getDate()} de ${months[d.getMonth()]} de ${d.getFullYear()}`;
+    try {
+      return new Intl.DateTimeFormat(currentLang, { day: "numeric", month: "long", year: "numeric" }).format(d);
+    } catch (_) {
+      const months = [
+        "enero", "febrero", "marzo", "abril", "mayo", "junio",
+        "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+      ];
+      return `${d.getDate()} de ${months[d.getMonth()]} de ${d.getFullYear()}`;
+    }
   }
 
   function formatLocalDateFile(d = new Date()) {
@@ -1086,8 +2895,10 @@ window.OTTER_DAILY = {
   function buildCertificateHtml(area, opts = {}) {
     const now = opts.date || new Date();
     const rawName = (opts.name !== undefined ? opts.name : (state.progress.user_name || "")).trim();
-    const studentName = escapeHtml(rawName || "Estudiante");
-    const routeTitle = escapeHtml(AREA_CERT_LABELS[area] || area);
+    const routeMap = { office: t("certRouteOffice"), access: t("certRouteAccess"), bi: t("certRouteBi") };
+    const studentName = escapeHtml(rawName || t("certDefaultStudent"));
+    const routeRaw = routeMap[area] || AREA_CERT_LABELS[area] || area;
+    const routeTitle = escapeHtml(routeRaw);
     const areaMods = (opts.modules || window.OTTER_MODULES).filter((m) => m.area === area);
     const itemsHtml = areaMods
       .map((m) => `<li>${escapeHtml(m.title)}</li>`)
@@ -1095,11 +2906,11 @@ window.OTTER_DAILY = {
     const issueDate = escapeHtml(formatLocalDateHuman(now));
 
     return `<!DOCTYPE html>
-<html lang="es">
+<html lang="${escapeHtml(currentLang)}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Constancia · ${routeTitle} · OtterOffice</title>
+  <title>${escapeHtml(t("certDocTitle", { route: routeRaw }))}</title>
   <style>
     @page { size: A4 landscape; margin: 16mm; }
     * { box-sizing: border-box; }
@@ -1218,22 +3029,22 @@ window.OTTER_DAILY = {
 </head>
 <body>
   <main class="sheet">
-    <p class="brand">OtterOffice · Estudio Local</p>
-    <h1>Constancia de estudio</h1>
-    <p class="subtitle">Se otorga la presente constancia personal a</p>
+    <p class="brand">${escapeHtml(t("certBrand"))}</p>
+    <h1>${escapeHtml(t("certHeading"))}</h1>
+    <p class="subtitle">${escapeHtml(t("certSubtitle"))}</p>
     <div class="student">${studentName}</div>
-    <p class="route">por completar todos los módulos de la <strong>${routeTitle}</strong> (${areaMods.length} módulos).</p>
+    <p class="route">${escapeHtml(t("certRouteLine", { route: routeRaw, count: areaMods.length }))}</p>
     <section class="mods-box">
-      <h2>Módulos completados</h2>
+      <h2>${escapeHtml(t("certModulesHeading"))}</h2>
       <ul>
         ${itemsHtml}
       </ul>
     </section>
-    <p class="date">Fecha de emisión: ${issueDate}</p>
-    <p class="disclaimer">Constancia de estudio personal. No es una certificación oficial y no está avalada por Microsoft Corporation.</p>
+    <p class="date">${escapeHtml(t("certIssueDate", { date: formatLocalDateHuman(now) }))}</p>
+    <p class="disclaimer">${escapeHtml(t("certDisclaimer"))}</p>
   </main>
   <div class="actions no-print">
-    <button type="button" class="btn-print" id="btn-print-cert">Imprimir o guardar como PDF</button>
+    <button type="button" class="btn-print" id="btn-print-cert">${escapeHtml(t("certPrintBtn"))}</button>
   </div>
   <script>
     (function () {
@@ -1269,22 +3080,36 @@ window.OTTER_DAILY = {
       return;
     }
     banner.hidden = false;
-    banner.innerHTML = `<div class="cert-banner-text">
-      <strong>¡${escapeHtml(AREA_CERT_LABELS[area] || area)} completada!</strong>
-      <span>Descarga tu constancia de estudio personal en formato HTML imprimible.</span>
-    </div>`;
+    const routeMap = { office: t("certRouteOffice"), access: t("certRouteAccess"), bi: t("certRouteBi") };
+    const routeName = routeMap[area] || AREA_CERT_LABELS[area] || area;
+    banner.innerHTML = "";
+    const txtDiv = document.createElement("div");
+    txtDiv.className = "cert-banner-text";
+    const strong = document.createElement("strong");
+    strong.textContent = t("certBannerTitle", { route: routeName });
+    const span = document.createElement("span");
+    span.textContent = t("certBannerSub");
+    txtDiv.appendChild(strong);
+    txtDiv.appendChild(span);
+    banner.appendChild(txtDiv);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "btn btn-primary";
-    btn.textContent = "Descargar constancia";
+    btn.textContent = t("certDownloadBtn");
     btn.addEventListener("click", () => downloadCertificate(area));
     banner.appendChild(btn);
   }
 
   function renderModules() {
-    const [heading, sub] = AREA_TITLES[state.area];
+    const areaHeadMap = {
+      office: [t("modulesOfficeHeading"), t("modulesOfficeSub")],
+      access: [t("modulesAccessHeading"), t("modulesAccessSub")],
+      bi: [t("modulesBiHeading"), t("modulesBiSub")]
+    };
+    const [heading, sub] = areaHeadMap[state.area] || AREA_TITLES[state.area];
     $("modules-heading").textContent = heading;
     $("modules-sub").textContent = sub;
+    updateLangNotices();
     renderAreaCertBanner(state.area);
 
     const areaMods = window.OTTER_MODULES.filter((m) => m.area === state.area);
@@ -1296,7 +3121,7 @@ window.OTTER_DAILY = {
       b.type = "button";
       b.className = `chip${state.track === tr ? " active" : ""}`;
       const cnt = tr === "all" ? areaMods.length : areaMods.filter((m) => m.track === tr).length;
-      b.textContent = `${tr === "all" ? "Todos" : (TRACK_LABELS[tr] || tr)} (${cnt})`;
+      b.textContent = `${tr === "all" ? t("filterAll") : (TRACK_LABELS[tr] || tr)} (${cnt})`;
       b.addEventListener("click", () => { state.track = tr; renderModules(); });
       fbar.appendChild(b);
     });
@@ -1311,10 +3136,10 @@ window.OTTER_DAILY = {
         card.type = "button";
         card.className = `module-card${isDone ? " done" : ""}`;
         card.innerHTML = `
-          <div class="mod-top"><span>${TRACK_LABELS[m.track] || m.track} · M${m.order}</span><span class="mod-badge${isDone ? " done" : ""}">${isDone ? "✓ Listo" : `+${m.xp} XP`}</span></div>
+          <div class="mod-top"><span>${TRACK_LABELS[m.track] || m.track} · M${m.order}</span><span class="mod-badge${isDone ? " done" : ""}">${isDone ? escapeHtml(t("modDone")) : `+${m.xp} XP`}</span></div>
           <h3>${escapeHtml(m.title)}</h3>
           <p>${escapeHtml(m.subtitle)}</p>
-          <div class="mod-meta"><span>${m.time}</span><span>${m.quiz.length} escenarios</span></div>
+          <div class="mod-meta"><span>${m.time}</span><span>${escapeHtml(t("modScenarios", { n: m.quiz.length }))}</span></div>
         `;
         card.addEventListener("click", () => openModule(m));
         grid.appendChild(card);
@@ -1334,7 +3159,7 @@ window.OTTER_DAILY = {
   function renderLesson() {
     const mod = state.activeModule; if (!mod) return;
     const isDone = state.progress.completed_modules.includes(mod.id);
-    $("lesson-xp-tag").textContent = isDone ? "✓ Completado" : `+${mod.xp} XP`;
+    $("lesson-xp-tag").textContent = isDone ? t("lessonDone") : `+${mod.xp} XP`;
     $("tab-learn").classList.toggle("active", state.phase === "learn");
     $("tab-practice").classList.toggle("active", state.phase === "practice");
     const box = $("lesson-content");
@@ -1439,7 +3264,7 @@ window.OTTER_DAILY = {
     const btn = $("btn-notas-toggle");
     if (!btn) return;
     const count = getSavedCountForArea(state.dailyArea);
-    btn.textContent = `Marcadas y notas (${count})`;
+    btn.textContent = t("notasToggleBtn", { n: count });
   }
 
   function renderBookmarksPanel(area) {
@@ -1463,13 +3288,13 @@ window.OTTER_DAILY = {
     const head = document.createElement("div");
     head.className = "weak-points-head";
     const h2 = document.createElement("h2");
-    h2.textContent = `Preguntas marcadas y notas · ${label} (${keys.length})`;
+    h2.textContent = t("bookmarksHeading", { area: label, n: keys.length });
     const closeBtn = document.createElement("button");
     closeBtn.type = "button";
     closeBtn.className = "btn btn-secondary";
     closeBtn.style.padding = "0.26rem 0.65rem";
     closeBtn.style.fontSize = "0.78rem";
-    closeBtn.textContent = "Cerrar";
+    closeBtn.textContent = t("closeBtn");
     closeBtn.addEventListener("click", () => {
       state.bookmarksOpen = false;
       renderBookmarksPanel(area);
@@ -1775,7 +3600,7 @@ window.OTTER_DAILY = {
       const title = document.createElement("h2");
       title.style.margin = "0";
       title.style.fontFamily = "var(--font-display)";
-      title.textContent = `Resultado del simulacro · ${label}`;
+      title.textContent = t("simResultTitle", { area: label });
       const sub = document.createElement("p");
       sub.style.margin = "0.2rem 0 0";
       sub.style.fontSize = "0.86rem";
@@ -1787,7 +3612,7 @@ window.OTTER_DAILY = {
       titleWrap.appendChild(sub);
       const badge = document.createElement("span");
       badge.className = `sim-badge ${passed ? "pass" : "fail"}`;
-      badge.textContent = passed ? "Aprobado (≥70%)" : "No aprobado (<70%)";
+      badge.textContent = passed ? t("simPassed") : t("simFailed");
       top.appendChild(titleWrap);
       top.appendChild(badge);
       summary.appendChild(top);
@@ -1815,7 +3640,7 @@ window.OTTER_DAILY = {
       const bdTitle = document.createElement("h3");
       bdTitle.style.margin = "0.2rem 0 0.55rem";
       bdTitle.style.fontSize = "0.95rem";
-      bdTitle.textContent = "Desglose por tema";
+      bdTitle.textContent = t("simBreakdownTitle");
       summary.appendChild(bdTitle);
 
       const bdList = document.createElement("div");
@@ -1858,7 +3683,7 @@ window.OTTER_DAILY = {
       const reviewBtn = document.createElement("button");
       reviewBtn.type = "button";
       reviewBtn.className = "btn btn-teal";
-      reviewBtn.textContent = `Repasar errores de este simulacro (${wrongCount})`;
+      reviewBtn.textContent = t("simReviewErrors", { n: wrongCount });
       reviewBtn.disabled = wrongCount === 0;
       reviewBtn.addEventListener("click", () => {
         state.simOnlyErrors = true;
@@ -1868,13 +3693,13 @@ window.OTTER_DAILY = {
       const retryBtn = document.createElement("button");
       retryBtn.type = "button";
       retryBtn.className = "btn btn-primary";
-      retryBtn.textContent = "Nuevo simulacro";
+      retryBtn.textContent = t("simNew");
       retryBtn.addEventListener("click", startSimulacroSession);
 
       const backBtn = document.createElement("button");
       backBtn.type = "button";
       backBtn.className = "btn btn-secondary";
-      backBtn.textContent = "← Volver al reto diario";
+      backBtn.textContent = t("simBackDaily");
       backBtn.addEventListener("click", () => {
         resetSimulacroSession();
         renderDailyQuiz();
@@ -1896,12 +3721,12 @@ window.OTTER_DAILY = {
       const title = document.createElement("p");
       title.className = "quiz-q";
       title.style.margin = "0";
-      title.textContent = `Errores del simulacro · ${label} (${wrongItems.length})`;
+      title.textContent = t("simErrorsTitle", { area: label, n: wrongItems.length });
       const note = document.createElement("p");
       note.style.margin = "0.2rem 0 0";
       note.style.fontSize = "0.85rem";
       note.style.color = "var(--ink-secondary)";
-      note.textContent = "Revisa la respuesta correcta y la explicación de cada pregunta fallada o sin responder.";
+      note.textContent = t("simErrorsNote");
       info.appendChild(title);
       info.appendChild(note);
       const acts = document.createElement("div");
@@ -1911,7 +3736,7 @@ window.OTTER_DAILY = {
       const resBtn = document.createElement("button");
       resBtn.type = "button";
       resBtn.className = "btn btn-secondary";
-      resBtn.textContent = "← Ver resumen";
+      resBtn.textContent = t("simSeeSummary");
       resBtn.addEventListener("click", () => { state.simOnlyErrors = false; renderDailyQuiz(); });
       const backBtn = document.createElement("button");
       backBtn.type = "button";
@@ -1956,12 +3781,12 @@ window.OTTER_DAILY = {
     const title = document.createElement("p");
     title.className = "quiz-q";
     title.style.margin = "0";
-    title.textContent = `Simulacro · ${label} (${answeredCount}/${total} respondidas)`;
+    title.textContent = t("simTitle", { area: label, answered: answeredCount, total });
     const note = document.createElement("p");
     note.style.margin = "0.2rem 0 0";
     note.style.fontSize = "0.83rem";
     note.style.color = "var(--ink-secondary)";
-    note.textContent = "Aprobado ≥ 70%. No altera tu racha ni tus 10 preguntas diarias.";
+    note.textContent = t("simNote");
     info.appendChild(title);
     info.appendChild(note);
 
@@ -1979,7 +3804,7 @@ window.OTTER_DAILY = {
     const finBtn = document.createElement("button");
     finBtn.type = "button";
     finBtn.className = "btn btn-teal";
-    finBtn.textContent = "Finalizar simulacro";
+    finBtn.textContent = t("simFinish");
     finBtn.addEventListener("click", () => {
       const rem = total - Object.keys(state.simAnswers).length;
       if (rem > 0 && !confirm(`Te quedan ${rem} pregunta${rem === 1 ? "" : "s"} sin responder. ¿Finalizar el simulacro ahora?`)) return;
@@ -1989,7 +3814,7 @@ window.OTTER_DAILY = {
     const cancelBtn = document.createElement("button");
     cancelBtn.type = "button";
     cancelBtn.className = "btn btn-secondary";
-    cancelBtn.textContent = "Cancelar";
+    cancelBtn.textContent = t("simCancel");
     cancelBtn.addEventListener("click", () => {
       if (!confirm("¿Salir del simulacro actual? Se perderán las respuestas de esta sesión.")) return;
       resetSimulacroSession();
@@ -2030,7 +3855,7 @@ window.OTTER_DAILY = {
           b.style.background = "var(--accent-soft)";
           b.style.fontWeight = "700";
           const newCount = Object.keys(state.simAnswers).length;
-          title.textContent = `Simulacro · ${label} (${newCount}/${total} respondidas)`;
+          title.textContent = t("simTitle", { area: label, answered: newCount, total });
         });
         optsEl.appendChild(b);
       });
@@ -2134,7 +3959,7 @@ window.OTTER_DAILY = {
         return `<div class="weak-point-row">
           <span class="weak-point-name">${escapeHtml(r.label)}</span>
           <div class="weak-point-bar"><div class="weak-point-fill" style="width:0%"></div></div>
-          <span class="weak-point-val">Aún sin datos suficientes</span>
+          <span class="weak-point-val">${escapeHtml(t("weakPointsNoData"))}</span>
         </div>`;
       }
       const cls = r.pct < 50 ? " low" : r.pct < 80 ? " mid" : "";
@@ -2145,8 +3970,8 @@ window.OTTER_DAILY = {
       </div>`;
     }).join("");
     panel.innerHTML = `<div class="weak-points-head">
-      <h2>Puntos débiles · ${escapeHtml(areaLabel)}</h2>
-      <span>Basado únicamente en tus respuestas del Reto Diario</span>
+      <h2>${escapeHtml(t("weakPointsHeading", { area: areaLabel }))}</h2>
+      <span>${escapeHtml(t("weakPointsSub"))}</span>
     </div>
     <div class="weak-points-list">${listHtml}</div>`;
   }
@@ -2165,7 +3990,7 @@ window.OTTER_DAILY = {
     const due = getRepasoDueList(area, today);
     const repasoBtn = $("btn-repaso-start");
     if (repasoBtn) {
-      repasoBtn.textContent = `Repasar (${due.length})`;
+      repasoBtn.textContent = t("repasoBtn", { n: due.length });
       repasoBtn.disabled = due.length === 0;
       repasoBtn.hidden = state.repasoActive || state.simActive;
     }
@@ -2174,9 +3999,10 @@ window.OTTER_DAILY = {
     updateBookmarksButton();
     renderBookmarksPanel(area);
 
-    $("daily-progress-pill").textContent = `${Object.keys(dq.answered).length}/10 hoy (${label})`;
-    $("daily-streak-pill").textContent = `Racha: ${dq.streak} día${dq.streak === 1 ? "" : "s"}`;
-    $("daily-meta").textContent = `Reto diario de ${label} · ${today} · 310 preguntas sin repetir en 31 días`;
+    $("daily-progress-pill").textContent = t("dailyTodayPill", { n: Object.keys(dq.answered).length, area: label });
+    $("daily-streak-pill").textContent = t("dailyStreakPill", { n: dq.streak, unit: dq.streak === 1 ? t("dailyStreakDay") : t("dailyStreakDays") });
+    $("daily-meta").textContent = t("dailyMetaArea", { area: label, date: today });
+    updateLangNotices();
     renderWeakPoints(area);
 
     const container = $("daily-questions-container");
@@ -2201,12 +4027,12 @@ window.OTTER_DAILY = {
       const title = document.createElement("p");
       title.className = "quiz-q";
       title.style.margin = "0";
-      title.textContent = `Repaso de errores · ${label} (${doneCount}/${queue.length})`;
+      title.textContent = t("repasoHeading", { area: label, done: doneCount, total: queue.length });
       const note = document.createElement("p");
       note.style.margin = "0.2rem 0 0";
       note.style.fontSize = "0.85rem";
       note.style.color = "var(--ink-secondary)";
-      note.textContent = "Sin XP ni cambios en tu racha diaria";
+      note.textContent = t("repasoNote");
       info.appendChild(title);
       info.appendChild(note);
       const backBtn = document.createElement("button");
@@ -2865,7 +4691,7 @@ window.OTTER_DAILY = {
     if (state.labTab === "excel") {
       const grid = document.createElement("div");
       grid.className = "lab-data-grid";
-      grid.appendChild(buildDataTable("Hoja de ejemplo · Rango A1:E6", LAB_EXCEL_HEADERS, LAB_EXCEL_ROWS, true));
+      grid.appendChild(buildDataTable(t("labExcelTableTitle"), LAB_EXCEL_HEADERS, LAB_EXCEL_ROWS, true));
       box.appendChild(grid);
 
       LAB_EXCEL_EXERCISES.forEach((ex) => {
@@ -2899,12 +4725,12 @@ window.OTTER_DAILY = {
         const checkBtn = document.createElement("button");
         checkBtn.type = "button";
         checkBtn.className = "btn btn-teal";
-        checkBtn.textContent = "Evaluar";
+        checkBtn.textContent = t("labEvaluate");
 
         const solBtn = document.createElement("button");
         solBtn.type = "button";
         solBtn.className = "btn btn-secondary";
-        solBtn.textContent = "Ver solución";
+        solBtn.textContent = t("labShowSol");
 
         const fb = document.createElement("div");
         fb.className = "lab-feedback";
@@ -2913,7 +4739,7 @@ window.OTTER_DAILY = {
         const solBox = document.createElement("div");
         solBox.className = "lab-sol-box";
         solBox.hidden = true;
-        solBox.textContent = `Solución esperada: ${ex.solution}`;
+        solBox.textContent = t("labExpectedSol", { sol: ex.solution });
 
         const evaluate = () => {
           const res = evalExcelFormula(input.value);
@@ -3011,12 +4837,12 @@ window.OTTER_DAILY = {
         const checkBtn = document.createElement("button");
         checkBtn.type = "button";
         checkBtn.className = "btn btn-teal";
-        checkBtn.textContent = "Validar consulta";
+        checkBtn.textContent = t("labValidateSql");
 
         const solBtn = document.createElement("button");
         solBtn.type = "button";
         solBtn.className = "btn btn-secondary";
-        solBtn.textContent = "Ver solución";
+        solBtn.textContent = t("labShowSol");
 
         const fb = document.createElement("div");
         fb.className = "lab-feedback";
@@ -3076,7 +4902,7 @@ window.OTTER_DAILY = {
     const search = document.createElement("input");
     search.type = "search";
     search.className = "cheat-search";
-    search.placeholder = "Buscar atajo, fórmula o DAX (ignora tildes y mayúsculas)...";
+    search.placeholder = t("labQuickrefPlaceholder");
     search.value = state.quickrefQuery;
 
     const filterBar = document.createElement("div");
@@ -3099,7 +4925,7 @@ window.OTTER_DAILY = {
       if (filtered.length === 0) {
         const p = document.createElement("p");
         p.style.color = "var(--ink-secondary)";
-        p.textContent = "Sin resultados para tu búsqueda.";
+        p.textContent = t("labNoResults");
         grid.appendChild(p);
         return;
       }
@@ -3123,13 +4949,13 @@ window.OTTER_DAILY = {
         cb.style.padding = "0.26rem 0.62rem";
         cb.style.fontSize = "0.78rem";
         cb.style.marginTop = "0.2rem";
-        cb.textContent = "Copiar";
+        cb.textContent = t("cmdCopy");
         cb.addEventListener("click", () => {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(item.code).catch(() => {});
           }
-          cb.textContent = "✓ Copiado";
-          setTimeout(() => { cb.textContent = "Copiar"; }, 1200);
+          cb.textContent = t("cmdCopied");
+          setTimeout(() => { cb.textContent = t("cmdCopy"); }, 1200);
         });
         card.appendChild(cat);
         card.appendChild(code);
@@ -3172,7 +4998,7 @@ window.OTTER_DAILY = {
     const fbar = $("cmd-filters"); fbar.innerHTML = "";
     cats.forEach((cat) => {
       const b = document.createElement("button");
-      b.type = "button"; b.className = `chip${state.cmdCat === cat ? " active" : ""}`; b.textContent = cat;
+      b.type = "button"; b.className = `chip${state.cmdCat === cat ? " active" : ""}`; b.textContent = cat === "Todos" ? t("filterAll") : cat;
       b.addEventListener("click", () => { state.cmdCat = cat; renderCommands(); });
       fbar.appendChild(b);
     });
@@ -3183,11 +5009,12 @@ window.OTTER_DAILY = {
       .forEach((c) => {
         const card = document.createElement("article");
         card.className = "cheat-card";
-        card.innerHTML = `<span class="cheat-cat">${escapeHtml(c.cat)}</span><code>${escapeHtml(c.tag)}</code><p style="margin:0;font-size:0.85rem;color:var(--ink-secondary);">${escapeHtml(c.desc)}</p><button type="button" class="btn btn-secondary" style="align-self:flex-start;padding:0.26rem 0.62rem;font-size:0.78rem;margin-top:0.2rem;">Copiar</button>`;
+        card.innerHTML = `<span class="cheat-cat">${escapeHtml(c.cat)}</span><code>${escapeHtml(c.tag)}</code><p style="margin:0;font-size:0.85rem;color:var(--ink-secondary);">${escapeHtml(c.desc)}</p><button type="button" class="btn btn-secondary" style="align-self:flex-start;padding:0.26rem 0.62rem;font-size:0.78rem;margin-top:0.2rem;"></button>`;
         const cb = card.querySelector("button");
+        cb.textContent = t("cmdCopy");
         cb.addEventListener("click", () => {
           if (navigator.clipboard) navigator.clipboard.writeText(c.tag).catch(() => {});
-          cb.textContent = "✓ Copiado"; setTimeout(() => { cb.textContent = "Copiar"; }, 1200);
+          cb.textContent = t("cmdCopied"); setTimeout(() => { cb.textContent = t("cmdCopy"); }, 1200);
         });
         grid.appendChild(card);
       });
@@ -3216,8 +5043,8 @@ window.OTTER_DAILY = {
           <p style="margin:0;font-size:0.88rem;color:var(--ink-secondary);">${escapeHtml(c.desc)}</p>
           <ul>${c.domains.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}</ul>
           <div class="cert-actions">
-            <a class="btn btn-primary" href="${c.exam_url}" target="_blank" rel="noopener noreferrer">Presentar examen en Microsoft ↗</a>
-            <a class="btn btn-secondary" href="${c.guide_url}" target="_blank" rel="noopener noreferrer">Guía oficial ↗</a>
+            <a class="btn btn-primary" href="${c.exam_url}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("certOpenExam"))}</a>
+            <a class="btn btn-secondary" href="${c.guide_url}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("certOpenGuide"))}</a>
           </div>
         `;
         grid.appendChild(card);
@@ -3285,6 +5112,10 @@ window.OTTER_DAILY = {
     if (state.progress.sound_enabled) playChime("step");
   });
   $("btn-toggle-theme").addEventListener("click", cycleTheme);
+  const langSelectEl = $("lang-select");
+  if (langSelectEl) {
+    langSelectEl.addEventListener("change", () => setLanguage(langSelectEl.value));
+  }
   $("btn-check-updates").addEventListener("click", () => checkForUpdates(true));
   $("btn-install-update").addEventListener("click", installAppUpdate);
   $("btn-dismiss-update").addEventListener("click", () => { $("update-banner").hidden = true; });
@@ -3466,13 +5297,13 @@ window.OTTER_DAILY = {
     if (!file) return;
     if (file.size > IMPORT_MAX_BYTES) {
       importFileInput.value = "";
-      alert("El archivo supera el tamaño máximo permitido (10 MB). No se modificó tu progreso.");
+      alert(t("importErrSize"));
       return;
     }
     const reader = new FileReader();
     reader.onerror = () => {
       importFileInput.value = "";
-      alert("No se pudo leer el archivo seleccionado. No se modificó tu progreso.");
+      alert(t("importErrRead"));
     };
     reader.onload = () => {
       importFileInput.value = "";
@@ -3480,17 +5311,17 @@ window.OTTER_DAILY = {
       try {
         parsed = JSON.parse(String(reader.result || ""));
       } catch (_) {
-        alert("El archivo está dañado o no es un JSON válido. No se modificó tu progreso.");
+        alert(t("importErrJson"));
         return;
       }
       let cleanProgress;
       try {
         cleanProgress = validateImportedProgress(parsed);
       } catch (err) {
-        alert(`No se pudo importar el progreso: ${err.message} No se modificó tu progreso actual.`);
+        alert(t("importErrInvalid", { err: err.message }));
         return;
       }
-      if (!confirm(`¿Reemplazar tu progreso actual con el del archivo?\n\nApp: OtterOffice\nXP en el archivo: ${cleanProgress.xp} XP\nMódulos completados: ${cleanProgress.completed_modules.length}`)) {
+      if (!confirm(t("importConfirm", { xp: cleanProgress.xp, done: cleanProgress.completed_modules.length }))) {
         return;
       }
       importingReload = true;
@@ -3498,7 +5329,7 @@ window.OTTER_DAILY = {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanProgress));
       } catch (_) {
         importingReload = false;
-        alert("No se pudo guardar el progreso en el almacenamiento local.");
+        alert(t("importErrSave"));
         return;
       }
       location.reload();
@@ -3507,7 +5338,7 @@ window.OTTER_DAILY = {
   });
 
   $("btn-reset-all-progress").addEventListener("click", () => {
-    if (!confirm("¿Seguro que quieres reiniciar todo tu progreso de OtterOffice?")) return;
+    if (!confirm(t("resetConfirm"))) return;
     localStorage.removeItem(STORAGE_KEY);
     state.progress = defaultProgress();
     resetRepasoSession();
@@ -3517,6 +5348,7 @@ window.OTTER_DAILY = {
   });
 
   // Arranque: siempre pregunta qué quieres aprender hoy (y si aún no hay nombre, primero pide perfil)
+  applyStaticI18n();
   renderSoundButton();
   applyTheme(state.progress.theme);
   renderHeader();

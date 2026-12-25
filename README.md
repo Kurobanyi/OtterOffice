@@ -68,6 +68,7 @@ Accesible desde la pestaña **Laboratorio** en la navegación principal, 100 % l
 Buscador instantáneo con filtro por área (**Office · Access · Power BI**), subcategoría y botón **Copiar**.
 
 ### 🎨 Comodidad visual y perfil local
+* **10 idiomas de interfaz** desde la cabecera (`Español`, `English`, `Português`, `Français`, `Deutsch`, `Italiano`, `日本語`, `中文`, `Lietuvių`, `हिन्दी`), guardados en `otter_office_lang_v1` y sincronizados con `document.documentElement.lang` (misma lista que OtterSwiss; cuando se elige un idioma distinto de `es`, la app muestra un aviso sutil indicando que las preguntas y el contenido educativo siguen en español mientras la interfaz está traducida).
 * **3 temas visuales** desde la cabecera: **☀️ Claro**, **🌙 Oscuro** y **💧 Descanso visual azul** (sin parpadeo al abrir).
 * **Barra de progreso superior**, **timbre suave** (Web Audio API) y **perfil local** con **30 avatares** seleccionables.
 * **Constancia de estudio personal:** al completar todos los módulos de una ruta (`Office`, `Access` o `Power BI & Fabric`) aparece el botón **Descargar constancia**, que genera un archivo `.html` autocontenido e imprimible (CSS `@page`/`@media print`, fecha local, nombre escapado, sin recursos externos ni logos de Microsoft). Incluye el aviso *«Constancia de estudio personal. No es una certificación oficial y no está avalada por Microsoft Corporation.»*
