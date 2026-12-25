@@ -1,6 +1,6 @@
 [package]
 name = "otter-office"
-version = "2.0.0"
+version = "2.1.0"
 edition = "2021"
 description = "OtterOffice: app de escritorio local para dominar Microsoft Office, Access, Power BI y Fabric con 930 retos diarios y autoactualizador."
 license = "MIT"
