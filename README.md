@@ -60,6 +60,7 @@ Buscador instantáneo con filtro por área (**Office · Access · Power BI**), s
 ### 🎨 Comodidad visual y perfil local
 * **3 temas visuales** desde la cabecera: **☀️ Claro**, **🌙 Oscuro** y **💧 Descanso visual azul** (sin parpadeo al abrir).
 * **Barra de progreso superior**, **timbre suave** (Web Audio API) y **perfil local** con **30 avatares** seleccionables.
+* **Respaldo local (`Exportar progreso` / `Importar progreso`):** descarga y restaura `otter_office_progress_v1` en un archivo `OtterOffice-progreso-AAAA-MM-DD.json` (`formato: 1`), con límite de 10 MB, validación estricta de tipos, IDs de módulos y avatares, y confirmación antes de reemplazar.
 
 ---
 
