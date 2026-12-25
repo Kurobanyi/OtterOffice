@@ -226,6 +226,22 @@ a { color: var(--teal); }
 .quiz-opt.wrong { border-color: var(--brick); background: var(--brick-soft); }
 .quiz-exp { margin-top: 0.5rem; font-size: 0.85rem; color: var(--ink-secondary); }
 #btn-repaso-start[hidden] { display: none; }
+.weak-points-panel { margin-top: 1.15rem; padding: 1rem 1.15rem; background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: var(--radius-md); }
+.weak-points-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.weak-points-head h2 { font-size: 1rem; margin: 0; }
+.weak-points-head span { font-size: 0.82rem; color: var(--ink-secondary); }
+.weak-points-list { display: grid; gap: 0.6rem; }
+.weak-point-row { display: grid; grid-template-columns: minmax(110px, 160px) 1fr auto; align-items: center; gap: 0.75rem; font-size: 0.9rem; }
+.weak-point-name { font-weight: 700; color: var(--ink-primary); }
+.weak-point-bar { height: 8px; border-radius: 999px; background: var(--bg-inset); border: 1px solid var(--border-warm); overflow: hidden; }
+.weak-point-fill { height: 100%; border-radius: 999px; background: var(--moss); transition: width 0.25s ease; }
+.weak-point-fill.low { background: var(--brick); }
+.weak-point-fill.mid { background: var(--amber); }
+.weak-point-val { font-size: 0.84rem; font-weight: 600; color: var(--ink-secondary); white-space: nowrap; }
+@media (max-width: 560px) {
+  .weak-point-row { grid-template-columns: 1fr auto; }
+  .weak-point-bar { grid-column: 1 / -1; order: 3; }
+}
 
 .cheat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-top: 0.85rem; }
 .cheat-card { background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: var(--radius-md); padding: 0.92rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; }
@@ -403,6 +419,7 @@ a { color: var(--teal); }
           </div>
         </div>
         <div id="daily-questions-container"></div>
+        <div id="daily-weak-points" class="weak-points-panel" aria-live="polite"></div>
       </section>
 
       <!-- Vista Comandos -->
@@ -527,6 +544,40 @@ window.OTTER_DAILY = {
   }
   const BAD_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
+  function isPlainObject(v) {
+    return v !== null && typeof v === "object" && !Array.isArray(v);
+  }
+
+  function sanitizeStatsMap(raw, strict) {
+    if (!isPlainObject(raw)) {
+      if (strict) throw new Error("'stats' debe ser un objeto válido.");
+      return {};
+    }
+    const out = {};
+    for (const key of Object.keys(raw)) {
+      if (BAD_KEYS.has(key)) {
+        if (strict) throw new Error("'stats' contiene una clave no permitida.");
+        continue;
+      }
+      const entry = raw[key];
+      if (!isPlainObject(entry)) {
+        if (strict) throw new Error("'stats' contiene una entrada con formato inválido.");
+        continue;
+      }
+      const { ok, total } = entry;
+      if (
+        typeof ok !== "number" || !Number.isFinite(ok) || !Number.isInteger(ok) || ok < 0 ||
+        typeof total !== "number" || !Number.isFinite(total) || !Number.isInteger(total) || total < 0 ||
+        ok > total
+      ) {
+        if (strict) throw new Error("'stats' contiene valores inválidos (ok y total deben ser enteros >= 0 con ok <= total).");
+        continue;
+      }
+      out[key] = { ok, total };
+    }
+    return out;
+  }
+
   function isValidDateKey(str) {
     if (typeof str !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
     const [y, m, d] = str.split("-").map(Number);
@@ -582,7 +633,8 @@ window.OTTER_DAILY = {
       theme: "light",
       last_area: "office",
       daily: { office: emptyDaily(), access: emptyDaily(), bi: emptyDaily() },
-      repaso: { office: {}, access: {}, bi: {} }
+      repaso: { office: {}, access: {}, bi: {} },
+      stats: { office: {}, access: {}, bi: {} }
     };
   }
   function loadProgress() {
@@ -590,7 +642,8 @@ window.OTTER_DAILY = {
       const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (!p || typeof p !== "object") return defaultProgress();
       const d = p.daily && typeof p.daily === "object" ? p.daily : {};
-      const r = p.repaso && typeof p.repaso === "object" && !Array.isArray(p.repaso) ? p.repaso : {};
+      const r = isPlainObject(p.repaso) ? p.repaso : {};
+      const s = isPlainObject(p.stats) ? p.stats : {};
       const norm = (x) => x && typeof x === "object" ? {
         date: typeof x.date === "string" ? x.date : "",
         answered: x.answered && typeof x.answered === "object" ? x.answered : {},
@@ -612,6 +665,11 @@ window.OTTER_DAILY = {
           office: sanitizeRepasoMap(r.office, false),
           access: sanitizeRepasoMap(r.access, false),
           bi: sanitizeRepasoMap(r.bi, false)
+        },
+        stats: {
+          office: sanitizeStatsMap(s.office, false),
+          access: sanitizeStatsMap(s.access, false),
+          bi: sanitizeStatsMap(s.bi, false)
         }
       };
     } catch (_) { return defaultProgress(); }
@@ -995,6 +1053,61 @@ window.OTTER_DAILY = {
     renderDailyQuiz();
   }
 
+  const DAILY_AREA_TRACKS = {
+    office: ["word", "excel", "ppt", "collab"],
+    access: ["tables", "queries", "forms", "reports"],
+    bi: ["prep", "model", "viz", "gov", "fabric"]
+  };
+
+  function renderWeakPoints(area) {
+    const panel = $("daily-weak-points");
+    if (!panel) return;
+    const areaStats = isPlainObject(state.progress.stats) && isPlainObject(state.progress.stats[area])
+      ? state.progress.stats[area]
+      : {};
+    const tracks = new Set(DAILY_AREA_TRACKS[area] || []);
+    for (const k of Object.keys(areaStats)) {
+      if (!BAD_KEYS.has(k)) tracks.add(k);
+    }
+    const rows = Array.from(tracks).map((tr) => {
+      const entry = areaStats[tr];
+      const ok = entry && Number.isInteger(entry.ok) && entry.ok >= 0 ? entry.ok : 0;
+      const total = entry && Number.isInteger(entry.total) && entry.total >= 0 && ok <= entry.total ? entry.total : 0;
+      const enough = total >= 5;
+      const pct = enough ? Math.round((ok / total) * 100) : null;
+      return { tr, label: TRACK_LABELS[tr] || tr, ok, total, enough, pct };
+    });
+    rows.sort((a, b) => {
+      if (a.enough !== b.enough) return a.enough ? -1 : 1;
+      if (a.enough && b.enough) {
+        const diff = (a.ok / a.total) - (b.ok / b.total);
+        if (diff !== 0) return diff;
+      }
+      return a.label.localeCompare(b.label);
+    });
+    const areaLabel = area === "office" ? "Office" : (area === "access" ? "Access" : "Power BI & Fabric");
+    const listHtml = rows.map((r) => {
+      if (!r.enough) {
+        return `<div class="weak-point-row">
+          <span class="weak-point-name">${escapeHtml(r.label)}</span>
+          <div class="weak-point-bar"><div class="weak-point-fill" style="width:0%"></div></div>
+          <span class="weak-point-val">Aún sin datos suficientes</span>
+        </div>`;
+      }
+      const cls = r.pct < 50 ? " low" : r.pct < 80 ? " mid" : "";
+      return `<div class="weak-point-row">
+        <span class="weak-point-name">${escapeHtml(r.label)}</span>
+        <div class="weak-point-bar"><div class="weak-point-fill${cls}" style="width:${r.pct}%"></div></div>
+        <span class="weak-point-val">${r.pct}% (${r.ok}/${r.total})</span>
+      </div>`;
+    }).join("");
+    panel.innerHTML = `<div class="weak-points-head">
+      <h2>Puntos débiles · ${escapeHtml(areaLabel)}</h2>
+      <span>Basado únicamente en tus respuestas del Reto Diario</span>
+    </div>
+    <div class="weak-points-list">${listHtml}</div>`;
+  }
+
   function renderDailyQuiz() {
     const area = state.dailyArea;
     document.querySelectorAll("#daily-area-tabs .chip").forEach((c) => c.classList.toggle("active", c.dataset.dailyArea === area));
@@ -1017,6 +1130,7 @@ window.OTTER_DAILY = {
     $("daily-progress-pill").textContent = `${Object.keys(dq.answered).length}/10 hoy (${label})`;
     $("daily-streak-pill").textContent = `Racha: ${dq.streak} día${dq.streak === 1 ? "" : "s"}`;
     $("daily-meta").textContent = `Reto diario de ${label} · ${today} · 310 preguntas sin repetir en 31 días`;
+    renderWeakPoints(area);
 
     const container = $("daily-questions-container");
     container.innerHTML = "";
@@ -1134,6 +1248,19 @@ window.OTTER_DAILY = {
         b.addEventListener("click", () => {
           if (dq.answered[entry.idx] !== undefined) return;
           dq.answered[entry.idx] = oi;
+          if (!isPlainObject(state.progress.stats)) {
+            state.progress.stats = { office: {}, access: {}, bi: {} };
+          }
+          if (!isPlainObject(state.progress.stats[area])) {
+            state.progress.stats[area] = {};
+          }
+          const prevStat = state.progress.stats[area][q.track];
+          const sOk = prevStat && Number.isInteger(prevStat.ok) && prevStat.ok >= 0 ? prevStat.ok : 0;
+          const sTotal = prevStat && Number.isInteger(prevStat.total) && prevStat.total >= 0 ? prevStat.total : 0;
+          state.progress.stats[area][q.track] = {
+            ok: sOk + (oi === q.ans ? 1 : 0),
+            total: sTotal + 1
+          };
           if (oi === q.ans) {
             state.progress.xp += 10; playChime("step");
           } else {
@@ -1293,9 +1420,6 @@ window.OTTER_DAILY = {
     renderHeader();
     if ($("name-modal").dataset.afterWelcome) openWelcomeModal();
   });
-  function isPlainObject(v) {
-    return v !== null && typeof v === "object" && !Array.isArray(v);
-  }
   function formatLocalDate(d = new Date()) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
@@ -1380,6 +1504,15 @@ window.OTTER_DAILY = {
       }
     }
 
+    let stats = { office: {}, access: {}, bi: {} };
+    if (p.stats !== undefined) {
+      if (!isPlainObject(p.stats)) throw new Error("'stats' debe ser un objeto.");
+      stats = {};
+      for (const a of ["office", "access", "bi"]) {
+        stats[a] = p.stats[a] === undefined ? {} : sanitizeStatsMap(p.stats[a], true);
+      }
+    }
+
     return {
       completed_modules: completedModules,
       xp: p.xp,
@@ -1394,7 +1527,8 @@ window.OTTER_DAILY = {
         access: validateDailyArea(p.daily.access, "access"),
         bi: validateDailyArea(p.daily.bi, "bi")
       },
-      repaso
+      repaso,
+      stats
     };
   }
 
