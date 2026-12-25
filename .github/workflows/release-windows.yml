@@ -65,8 +65,39 @@ jobs:
         with:
           name: OtterOffice-windows
           path: dist/*
+      - name: Generar notas de release desde CHANGELOG.md
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, re
+          tag = os.environ.get("GITHUB_REF_NAME", "").strip()
+          out_path = "dist/release-notes.md"
+          os.makedirs("dist", exist_ok=True)
+          body = ""
+          if os.path.exists("CHANGELOG.md") and tag:
+              content = open("CHANGELOG.md", encoding="utf-8").read()
+              tag_clean = tag.lstrip("v")
+              # Busca encabezado "## [vX.Y.Z]" o "## [X.Y.Z]" o "## vX.Y.Z"
+              pattern = re.compile(
+                  r"^##\s+\[?v?" + re.escape(tag_clean) + r"\]?(?:\s*[-–—][^\r\n]*)?\r?\n(.*?)(?=^##\s+|\Z)",
+                  re.MULTILINE | re.DOTALL,
+              )
+              m = pattern.search(content)
+              if m:
+                  body = m.group(1).strip()
+          if not body:
+              body = (
+                  f"## OtterOffice {tag or 'release'}\n\n"
+                  "Consulta el historial de cambios completo en `CHANGELOG.md`."
+              )
+          with open(out_path, "w", encoding="utf-8") as f:
+              f.write(body + "\n")
+          print(f"Generated {out_path} ({len(body)} chars) for {tag}")
+          PY
       - name: Adjuntar al release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*
+          body_path: dist/release-notes.md

@@ -30,7 +30,7 @@ Al iniciar la app te pregunta **`¿Qué quieres aprender hoy, {tu nombre}?`** pa
 |---|---|
 | `app-ui/index.html` | Interfaz completa (selector inicial, lógica por área, 32 módulos, 930 retos diarios en 3 bancos independientes de 310, simulacros cronometrados, laboratorio offline de Excel/SQL, hoja rápida buscable, notas/marcadores por pregunta, 80 comandos/atajos, enlaces oficiales Microsoft Learn, 30 avatares, 3 temas visuales y cliente del autoactualizador). |
 | `src-tauri/` | Aplicación nativa de escritorio en **Rust + Tauri v2** con `tauri-plugin-updater` firmado con Minisign. |
-| `.github/workflows/release-windows.yml` | Compilación, firma del instalador NSIS y publicación automática de `latest.json` en cada tag `v*`. |
+| `.github/workflows/release-windows.yml` | Compilación, firma del instalador NSIS, generación de notas de release desde `CHANGELOG.md` y publicación automática de `latest.json` en cada tag `v*`. |
 
 ---
 
@@ -55,13 +55,15 @@ Tres bancos **separados**:
 Cada área lleva su propia racha, explicación inmediata, `+10 XP` por acierto y `+25 XP` de bono diario.
 * **Repaso de errores por área:** cada pregunta fallada en el reto diario se guarda de forma independiente en su área (`office`, `access` o `bi`) para el día siguiente y se activa desde el botón **Repasar (N)**. Cada sesión muestra hasta 10 preguntas pendientes (las más atrasadas primero) con opciones mezcladas y sin afectar XP ni racha diaria: al acertar avanza `+3 días` → `+7 días` → se elimina de la cola; al fallar reinicia a `+1 día`. Los respaldos anteriores sin `repaso` siguen siendo compatibles al importar.
 * **Puntos débiles por área y tema:** el panel inferior del Reto Diario muestra el porcentaje de acierto por tema del área seleccionada (`TRACK_LABELS`), ordenado del más bajo al más alto. Solo cuenta las respuestas del Reto Diario (no del repaso); si un tema tiene menos de 5 respuestas aparece al final como *«Aún sin datos suficientes»*.
-* **Simulacro de certificación cronometrado por área:** desde el Reto Diario, el botón **Simulacro (30 preguntas · 25 min)** lanza una sesión aleatoria del área activa (`office`, `access`, `bi`) con opciones mezcladas (conservando `oi`), cronómetro en vivo `MM:SS` (alerta visual `<2 min` y cierre automático al llegar a `00:00`), resultado con puntaje, porcentaje, estado aprobado (`≥70%`), tiempo usado, desglose por tema y repaso solo de errores. No altera la racha ni las 10 diarias.
+* **Simulacro de certificación cronometrado por área:** desde el Reto Diario, el botón **Simulacro (30 preguntas · 25 min)** lanza una sesión aleatoria del área activa (`office`, `access`, `bi`) con opciones mezcladas (conservando `oi`), cronómetro en vivo `MM:SS` (alerta visual `<2 min` y cierre automático al llegar a `00:00`), resultado con puntaje, porcentaje, estado aprobado (`≥70%`), tiempo usado, desglose por tema y repaso solo de errores. Incluye el toggle opcional **Estudio guiado (ver explicación al responder)** para mostrar acierto/error y la explicación (`exp`) de inmediato antes de avanzar. No altera la racha ni las 10 diarias.
 * **Notas personales y marcadores por pregunta:** en el Reto Diario, Repaso y Simulacro puedes marcar preguntas con estrella (`★`) y añadir notas breves (`progress.marcadas[area][q]` y `progress.notas[area][q]`), consultarlas desde **Marcadas y notas (N)** en el área activa, e importar respaldos antiguos sin esos campos.
 
 ### 🧪 Laboratorio offline y hoja de referencia rápida
 Accesible desde la pestaña **Laboratorio** en la navegación principal, 100 % local y sin `eval`:
 * **Fórmulas Excel (6 ejercicios):** `SUMA`, `PROMEDIO`, `SI`, `CONTAR.SI`, `BUSCARV`/`BUSCARX` y `MAX`/`MIN` sobre una tabla de ejemplo en pantalla, aceptando fórmulas en español o inglés y separadores `;` o `,`.
 * **SQL Access (5 ejercicios):** `SELECT`, `WHERE`, `ORDER BY`, `GROUP BY` e `INNER JOIN` sobre `Clientes` y `Pedidos` con validación determinista y vista de la tabla de resultados esperada.
+* **DAX Power BI (5 ejercicios):** `CALCULATE`, `SUMX`, `RELATED`, `FILTER` y `DIVIDE` sobre `Ventas` y `Categorias`, con evaluador determinista local (sin `eval`) y pista opcional.
+* **Tu propia tabla (CSV) en Excel y SQL:** pega líneas CSV o carga un `.csv` local (máx. 200 filas / 512 KB) para obtener vista previa segura (HTML escapado) y resumen rápido (filas, columnas, suma, promedio, mínimo y máximo de la primera columna numérica).
 * **Atajos y fórmulas (42 entradas buscables):** referencia rápida de **Excel**, **Word**, **Access** y **Power BI (DAX)** con búsqueda insensible a mayúsculas y tildes, filtro por aplicación y botón **Copiar**.
 
 ### 🛠️ 80 Comandos, fórmulas y atajos

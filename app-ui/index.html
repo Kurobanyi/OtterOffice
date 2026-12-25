@@ -359,6 +359,21 @@ a { color: var(--teal); }
 .lab-sol-box { margin-top: 0.5rem; padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); background: var(--bg-inset); border: 1px dashed var(--border-strong); font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-primary); }
 .lab-sol-box[hidden] { display: none; }
 .lab-result-wrap { margin-top: 0.6rem; overflow-x: auto; }
+.lab-hint-box { margin-top: 0.45rem; padding: 0.48rem 0.72rem; border-radius: var(--radius-sm); background: var(--amber-soft); border: 1px dashed var(--amber); font-size: 0.84rem; color: var(--ink-primary); }
+.lab-hint-box[hidden] { display: none; }
+.sim-guided-toggle { display: inline-flex; align-items: center; gap: 0.42rem; font-size: 0.82rem; font-weight: 600; color: var(--ink-secondary); background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: 999px; padding: 0.34rem 0.72rem; cursor: pointer; user-select: none; }
+.sim-guided-toggle:hover { border-color: var(--teal); color: var(--ink-primary); }
+.sim-guided-toggle[hidden] { display: none; }
+.sim-guided-toggle input { accent-color: var(--teal); width: 14px; height: 14px; margin: 0; cursor: pointer; }
+.csv-importer { background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: var(--radius-md); padding: 0.9rem 1.05rem; margin-bottom: 1rem; }
+.csv-importer-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+.csv-importer-title { margin: 0; font-size: 0.92rem; font-weight: 800; color: var(--ink-primary); }
+.csv-importer-sub { margin: 0 0 0.55rem; font-size: 0.8rem; color: var(--ink-secondary); }
+.csv-importer-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+.csv-file-label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+.csv-summary-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.65rem; }
+.csv-kpi { background: var(--bg-inset); border: 1px solid var(--border-warm); border-radius: var(--radius-sm); padding: 0.32rem 0.62rem; font-size: 0.78rem; color: var(--ink-secondary); font-family: var(--font-mono); }
+.csv-kpi strong { color: var(--ink-primary); }
 @media (max-width: 760px) {
   .sim-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lab-data-grid.two-col { grid-template-columns: 1fr; }
@@ -528,6 +543,10 @@ a { color: var(--teal); }
             <span class="module-counter" id="daily-streak-pill">Racha: 0 días</span>
             <button type="button" class="btn btn-secondary" id="btn-repaso-start" disabled>Repasar (0)</button>
             <button type="button" class="btn btn-teal" id="btn-sim-start">Simulacro (30 preguntas · 25 min)</button>
+            <label class="sim-guided-toggle" id="sim-guided-wrap">
+              <input type="checkbox" id="sim-guided-toggle" />
+              <span id="sim-guided-label">Estudio guiado (ver explicación al responder)</span>
+            </label>
             <button type="button" class="btn btn-secondary" id="btn-notas-toggle">Marcadas y notas (0)</button>
           </div>
         </div>
@@ -564,6 +583,7 @@ a { color: var(--teal); }
           <div class="filter-bar" id="lab-tabs" role="tablist" aria-label="Pestañas del laboratorio">
             <button type="button" class="chip active" data-lab-tab="excel" id="lab-tab-excel">Fórmulas Excel (6)</button>
             <button type="button" class="chip" data-lab-tab="sql" id="lab-tab-sql">SQL Access (5)</button>
+            <button type="button" class="chip" data-lab-tab="dax" id="lab-tab-dax">DAX (Power BI) (5)</button>
             <button type="button" class="chip" data-lab-tab="quickref" id="lab-tab-quickref">Atajos y fórmulas</button>
           </div>
         </div>
@@ -824,7 +844,25 @@ window.OTTER_DAILY = {
     "importErrInvalid": "No se pudo importar el progreso: {err} No se modificó tu progreso actual.",
     "importConfirm": "¿Reemplazar tu progreso actual con el del archivo?\n\nApp: OtterOffice\nXP en el archivo: {xp} XP\nMódulos completados: {done}",
     "importErrSave": "No se pudo guardar el progreso en el almacenamiento local.",
-    "resetConfirm": "¿Seguro que quieres reiniciar todo tu progreso de OtterOffice?"
+    "resetConfirm": "¿Seguro que quieres reiniciar todo tu progreso de OtterOffice?",
+    "labTabDax": "DAX (Power BI) (5)",
+    "labDaxHintBtn": "Pista",
+    "labDaxHintLabel": "Pista: {hint}",
+    "simGuidedLabel": "Estudio guiado (ver explicación al responder)",
+    "csvTitle": "Tu propia tabla (CSV)",
+    "csvSub": "Pega líneas CSV o carga un archivo local (.csv, máx. 200 filas / 512 KB) para ver vista previa y resumen numérico.",
+    "csvPlaceholder": "Producto,Cantidad,Precio\nTeclado,4,30\nMonitor,2,200",
+    "csvParseBtn": "Analizar CSV",
+    "csvLoadFileBtn": "Cargar .csv",
+    "csvClearBtn": "Limpiar",
+    "csvSummaryRows": "Filas",
+    "csvSummaryCols": "Columnas",
+    "csvSummaryNumCol": "Columna numérica",
+    "csvSummarySum": "Suma",
+    "csvSummaryAvg": "Promedio",
+    "csvSummaryMin": "Mínimo",
+    "csvSummaryMax": "Máximo",
+    "csvNoNumeric": "No se detectó ninguna columna numérica."
   },
   "en": {
     "langLabel": "Interface language",
@@ -986,7 +1024,25 @@ window.OTTER_DAILY = {
     "importErrInvalid": "Could not import progress: {err} Your current progress was not changed.",
     "importConfirm": "Replace your current progress with the file?\n\nApp: OtterOffice\nXP in file: {xp} XP\nCompleted modules: {done}",
     "importErrSave": "Could not save progress to local storage.",
-    "resetConfirm": "Are you sure you want to reset all your OtterOffice progress?"
+    "resetConfirm": "Are you sure you want to reset all your OtterOffice progress?",
+    "labTabDax": "DAX (Power BI) (5)",
+    "labDaxHintBtn": "Hint",
+    "labDaxHintLabel": "Hint: {hint}",
+    "simGuidedLabel": "Guided study (show explanation when answering)",
+    "csvTitle": "Your own table (CSV)",
+    "csvSub": "Paste CSV lines or load a local file (.csv, max 200 rows / 512 KB) for a preview and numeric summary.",
+    "csvPlaceholder": "Product,Quantity,Price\nKeyboard,4,30\nMonitor,2,200",
+    "csvParseBtn": "Parse CSV",
+    "csvLoadFileBtn": "Load .csv",
+    "csvClearBtn": "Clear",
+    "csvSummaryRows": "Rows",
+    "csvSummaryCols": "Columns",
+    "csvSummaryNumCol": "Numeric column",
+    "csvSummarySum": "Sum",
+    "csvSummaryAvg": "Average",
+    "csvSummaryMin": "Min",
+    "csvSummaryMax": "Max",
+    "csvNoNumeric": "No numeric column detected."
   },
   "pt": {
     "langLabel": "Idioma da interface",
@@ -1148,7 +1204,25 @@ window.OTTER_DAILY = {
     "importErrInvalid": "Não foi possível importar o progresso: {err} Seu progresso atual não foi alterado.",
     "importConfirm": "Substituir seu progresso atual pelo arquivo?\n\nApp: OtterOffice\nXP no arquivo: {xp} XP\nMódulos concluídos: {done}",
     "importErrSave": "Não foi possível salvar o progresso no armazenamento local.",
-    "resetConfirm": "Tem certeza de que deseja redefinir todo o seu progresso do OtterOffice?"
+    "resetConfirm": "Tem certeza de que deseja redefinir todo o seu progresso do OtterOffice?",
+    "labTabDax": "DAX (Power BI) (5)",
+    "labDaxHintBtn": "Dica",
+    "labDaxHintLabel": "Dica: {hint}",
+    "simGuidedLabel": "Estudo guiado (ver explicação ao responder)",
+    "csvTitle": "Sua própria tabela (CSV)",
+    "csvSub": "Cole linhas CSV ou carregue um arquivo local (.csv, máx. 200 linhas / 512 KB) para pré-visualizar e resumir números.",
+    "csvPlaceholder": "Produto,Quantidade,Preço\nTeclado,4,30\nMonitor,2,200",
+    "csvParseBtn": "Analisar CSV",
+    "csvLoadFileBtn": "Carregar .csv",
+    "csvClearBtn": "Limpar",
+    "csvSummaryRows": "Linhas",
+    "csvSummaryCols": "Colunas",
+    "csvSummaryNumCol": "Coluna numérica",
+    "csvSummarySum": "Soma",
+    "csvSummaryAvg": "Média",
+    "csvSummaryMin": "Mínimo",
+    "csvSummaryMax": "Máximo",
+    "csvNoNumeric": "Nenhuma coluna numérica detectada."
   },
   "fr": {
     "langLabel": "Langue de l'interface",
@@ -1310,7 +1384,25 @@ window.OTTER_DAILY = {
     "importErrInvalid": "Impossible d'importer la progression : {err} Votre progression actuelle n'a pas été modifiée.",
     "importConfirm": "Remplacer votre progression actuelle par celle du fichier ?\n\nApp : OtterOffice\nXP dans le fichier : {xp} XP\nModules terminés : {done}",
     "importErrSave": "Impossible d'enregistrer la progression dans le stockage local.",
-    "resetConfirm": "Voulez-vous vraiment réinitialiser toute votre progression OtterOffice ?"
+    "resetConfirm": "Voulez-vous vraiment réinitialiser toute votre progression OtterOffice ?",
+    "labTabDax": "DAX (Power BI) (5)",
+    "labDaxHintBtn": "Indice",
+    "labDaxHintLabel": "Indice : {hint}",
+    "simGuidedLabel": "Étude guidée (voir l’explication en répondant)",
+    "csvTitle": "Votre propre tableau (CSV)",
+    "csvSub": "Collez des lignes CSV ou chargez un fichier local (.csv, max 200 lignes / 512 Ko) pour l’aperçu et le résumé numérique.",
+    "csvPlaceholder": "Produit,Quantité,Prix\nClavier,4,30\nÉcran,2,200",
+    "csvParseBtn": "Analyser CSV",
+    "csvLoadFileBtn": "Charger .csv",
+    "csvClearBtn": "Effacer",
+    "csvSummaryRows": "Lignes",
+    "csvSummaryCols": "Colonnes",
+    "csvSummaryNumCol": "Colonne numérique",
+    "csvSummarySum": "Somme",
+    "csvSummaryAvg": "Moyenne",
+    "csvSummaryMin": "Min",
+    "csvSummaryMax": "Max",
+    "csvNoNumeric": "Aucune colonne numérique détectée."
   },
   "de": {
     "langLabel": "Oberflächensprache",
@@ -1472,7 +1564,25 @@ window.OTTER_DAILY = {
     "importErrInvalid": "Fortschritt konnte nicht importiert werden: {err} Dein aktueller Fortschritt wurde nicht geändert.",
     "importConfirm": "Aktuellen Fortschritt durch die Datei ersetzen?\n\nApp: OtterOffice\nXP in Datei: {xp} XP\nAbgeschlossene Module: {done}",
     "importErrSave": "Fortschritt konnte nicht im lokalen Speicher gesichert werden.",
-    "resetConfirm": "Möchtest du wirklich deinen gesamten OtterOffice-Fortschritt zurücksetzen?"
+    "resetConfirm": "Möchtest du wirklich deinen gesamten OtterOffice-Fortschritt zurücksetzen?",
+    "labTabDax": "DAX (Power BI) (5)",
+    "labDaxHintBtn": "Hinweis",
+    "labDaxHintLabel": "Hinweis: {hint}",
+    "simGuidedLabel": "Geführtes Lernen (Erklärung sofort anzeigen)",
+    "csvTitle": "Eigene Tabelle (CSV)",
+    "csvSub": "CSV-Zeilen einfügen oder lokale Datei (.csv, max. 200 Zeilen / 512 KB) laden für Vorschau und Kennzahlen.",
+    "csvPlaceholder": "Produkt,Menge,Preis\nTastatur,4,30\nMonitor,2,200",
+    "csvParseBtn": "CSV analysieren",
+    "csvLoadFileBtn": ".csv laden",
+    "csvClearBtn": "Leeren",
+    "csvSummaryRows": "Zeilen",
+    "csvSummaryCols": "Spalten",
+    "csvSummaryNumCol": "Zahlenspalte",
+    "csvSummarySum": "Summe",
+    "csvSummaryAvg": "Durchschnitt",
+    "csvSummaryMin": "Min",
+    "csvSummaryMax": "Max",
+    "csvNoNumeric": "Keine numerische Spalte erkannt."
   },
   "it": {
     "langLabel": "Lingua dell'interfaccia",
@@ -1634,7 +1744,25 @@ window.OTTER_DAILY = {
     "importErrInvalid": "Impossibile importare i progressi: {err} I tuoi progressi attuali non sono stati modificati.",
     "importConfirm": "Sostituire i progressi attuali con quelli del file?\n\nApp: OtterOffice\nXP nel file: {xp} XP\nModuli completati: {done}",
     "importErrSave": "Impossibile salvare i progressi nella memoria locale.",
-    "resetConfirm": "Vuoi davvero azzerare tutti i tuoi progressi su OtterOffice?"
+    "resetConfirm": "Vuoi davvero azzerare tutti i tuoi progressi su OtterOffice?",
+    "labTabDax": "DAX (Power BI) (5)",
+    "labDaxHintBtn": "Suggerimento",
+    "labDaxHintLabel": "Suggerimento: {hint}",
+    "simGuidedLabel": "Studio guidato (mostra spiegazione alla risposta)",
+    "csvTitle": "La tua tabella (CSV)",
+    "csvSub": "Incolla righe CSV o carica un file locale (.csv, max 200 righe / 512 KB) per anteprima e riepilogo numerico.",
+    "csvPlaceholder": "Prodotto,Quantità,Prezzo\nTastiera,4,30\nMonitor,2,200",
+    "csvParseBtn": "Analizza CSV",
+    "csvLoadFileBtn": "Carica .csv",
+    "csvClearBtn": "Pulisci",
+    "csvSummaryRows": "Righe",
+    "csvSummaryCols": "Colonne",
+    "csvSummaryNumCol": "Colonna numerica",
+    "csvSummarySum": "Somma",
+    "csvSummaryAvg": "Media",
+    "csvSummaryMin": "Minimo",
+    "csvSummaryMax": "Massimo",
+    "csvNoNumeric": "Nessuna colonna numerica rilevata."
   },
   "ja": {
     "langLabel": "表示言語",
@@ -1796,7 +1924,25 @@ window.OTTER_DAILY = {
     "importErrInvalid": "進捗をインポートできませんでした: {err} 現在の進捗は変更されていません。",
     "importConfirm": "現在の進捗をファイルの内容で置き換えますか？\n\nアプリ: OtterOffice\nファイル内の XP: {xp} XP\n完了モジュール: {done}",
     "importErrSave": "ローカルストレージに進捗を保存できませんでした。",
-    "resetConfirm": "OtterOffice のすべての進捗をリセットしてもよろしいですか？"
+    "resetConfirm": "OtterOffice のすべての進捗をリセットしてもよろしいですか？",
+    "labTabDax": "DAX (Power BI) (5)",
+    "labDaxHintBtn": "ヒント",
+    "labDaxHintLabel": "ヒント: {hint}",
+    "simGuidedLabel": "ガイド付き学習（回答時に解説を表示）",
+    "csvTitle": "自分のテーブル (CSV)",
+    "csvSub": "CSV行を貼り付けるかローカルファイル（.csv、最大200行 / 512 KB）を読み込んでプレビューと数値集計を表示します。",
+    "csvPlaceholder": "商品,数量,価格\nキーボード,4,30\nモニター,2,200",
+    "csvParseBtn": "CSVを解析",
+    "csvLoadFileBtn": ".csvを読み込む",
+    "csvClearBtn": "クリア",
+    "csvSummaryRows": "行数",
+    "csvSummaryCols": "列数",
+    "csvSummaryNumCol": "数値列",
+    "csvSummarySum": "合計",
+    "csvSummaryAvg": "平均",
+    "csvSummaryMin": "最小",
+    "csvSummaryMax": "最大",
+    "csvNoNumeric": "数値列が見つかりませんでした。"
   },
   "zh": {
     "langLabel": "界面语言",
@@ -1958,7 +2104,25 @@ window.OTTER_DAILY = {
     "importErrInvalid": "无法导入进度：{err} 未修改你当前的进度。",
     "importConfirm": "用该文件替换你当前的进度？\n\n应用：OtterOffice\n文件中的 XP：{xp} XP\n已完成模块：{done}",
     "importErrSave": "无法将进度保存到本地存储。",
-    "resetConfirm": "确定要重置所有 OtterOffice 学习进度吗？"
+    "resetConfirm": "确定要重置所有 OtterOffice 学习进度吗？",
+    "labTabDax": "DAX (Power BI) (5)",
+    "labDaxHintBtn": "提示",
+    "labDaxHintLabel": "提示：{hint}",
+    "simGuidedLabel": "引导学习（作答后立即显示解析）",
+    "csvTitle": "自定义表格 (CSV)",
+    "csvSub": "粘贴 CSV 内容或加载本地文件（.csv，最多 200 行 / 512 KB）以查看预览和数值汇总。",
+    "csvPlaceholder": "产品,数量,价格\n键盘,4,30\n显示器,2,200",
+    "csvParseBtn": "解析 CSV",
+    "csvLoadFileBtn": "加载 .csv",
+    "csvClearBtn": "清空",
+    "csvSummaryRows": "行数",
+    "csvSummaryCols": "列数",
+    "csvSummaryNumCol": "数值列",
+    "csvSummarySum": "总和",
+    "csvSummaryAvg": "平均值",
+    "csvSummaryMin": "最小值",
+    "csvSummaryMax": "最大值",
+    "csvNoNumeric": "未检测到数值列。"
   },
   "lt": {
     "langLabel": "Sąsajos kalba",
@@ -2120,7 +2284,25 @@ window.OTTER_DAILY = {
     "importErrInvalid": "Nepavyko importuoti pažangos: {err} Dabartinė pažanga nepakeista.",
     "importConfirm": "Pakeisti dabartinę pažangą failo duomenimis?\n\nPrograma: OtterOffice\nXP faile: {xp} XP\nBaigti moduliai: {done}",
     "importErrSave": "Nepavyko išsaugoti pažangos vietinėje saugykloje.",
-    "resetConfirm": "Ar tikrai nori atkurti visą savo OtterOffice pažangą?"
+    "resetConfirm": "Ar tikrai nori atkurti visą savo OtterOffice pažangą?",
+    "labTabDax": "DAX (Power BI) (5)",
+    "labDaxHintBtn": "Užuomina",
+    "labDaxHintLabel": "Užuomina: {hint}",
+    "simGuidedLabel": "Vedamas mokymasis (rodyti paaiškinimą atsakius)",
+    "csvTitle": "Tavo lentelė (CSV)",
+    "csvSub": "Įklijuokite CSV eilutes arba įkelkite vietinį failą (.csv, maks. 200 eilučių / 512 KB) peržiūrai ir skaičių suvestinei.",
+    "csvPlaceholder": "Produktas,Kiekis,Kaina\nKlaviatūra,4,30\nMonitorius,2,200",
+    "csvParseBtn": "Analizuoti CSV",
+    "csvLoadFileBtn": "Įkelti .csv",
+    "csvClearBtn": "Išvalyti",
+    "csvSummaryRows": "Eilutės",
+    "csvSummaryCols": "Stulpeliai",
+    "csvSummaryNumCol": "Skaičių stulpelis",
+    "csvSummarySum": "Suma",
+    "csvSummaryAvg": "Vidurkis",
+    "csvSummaryMin": "Min",
+    "csvSummaryMax": "Maks",
+    "csvNoNumeric": "Skaičių stulpelis nerastas."
   },
   "hi": {
     "langLabel": "इंटरफ़ेस भाषा",
@@ -2282,7 +2464,25 @@ window.OTTER_DAILY = {
     "importErrInvalid": "प्रगति आयात नहीं हो सकी: {err} आपकी वर्तमान प्रगति नहीं बदली गई।",
     "importConfirm": "क्या अपनी वर्तमान प्रगति को फ़ाइल की प्रगति से बदलें?\n\nऐप: OtterOffice\nफ़ाइल में XP: {xp} XP\nपूर्ण मॉड्यूल: {done}",
     "importErrSave": "प्रगति को स्थानीय संग्रहण में सहेजा नहीं जा सका।",
-    "resetConfirm": "क्या आप वाकई अपनी सभी OtterOffice प्रगति रीसेट करना चाहते हैं?"
+    "resetConfirm": "क्या आप वाकई अपनी सभी OtterOffice प्रगति रीसेट करना चाहते हैं?",
+    "labTabDax": "DAX (Power BI) (5)",
+    "labDaxHintBtn": "संकेत",
+    "labDaxHintLabel": "संकेत: {hint}",
+    "simGuidedLabel": "निर्देशित अध्ययन (उत्तर देते ही व्याख्या दिखाएं)",
+    "csvTitle": "आपकी अपनी तालिका (CSV)",
+    "csvSub": "पूर्वावलोकन और संख्यात्मक सारांश के लिए CSV पंक्तियाँ पेस्ट करें या स्थानीय फ़ाइल (.csv, अधिकतम 200 पंक्तियाँ / 512 KB) लोड करें।",
+    "csvPlaceholder": "उत्पाद,मात्रा,मूल्य\nकीबोर्ड,4,30\nमॉनिटर,2,200",
+    "csvParseBtn": "CSV विश्लेषण करें",
+    "csvLoadFileBtn": ".csv लोड करें",
+    "csvClearBtn": "साफ़ करें",
+    "csvSummaryRows": "पंक्तियाँ",
+    "csvSummaryCols": "स्तंभ",
+    "csvSummaryNumCol": "संख्यात्मक स्तंभ",
+    "csvSummarySum": "योग",
+    "csvSummaryAvg": "औसत",
+    "csvSummaryMin": "न्यूनतम",
+    "csvSummaryMax": "अधिकतम",
+    "csvNoNumeric": "कोई संख्यात्मक स्तंभ नहीं मिला।"
   }
 };
   const $ = (id) => document.getElementById(id);
@@ -2363,6 +2563,7 @@ window.OTTER_DAILY = {
     setText("daily-heading", t("dailyHeading"));
     setText("daily-sub", t("dailySub"));
     setText("btn-sim-start", t("simStartBtn"));
+    setText("sim-guided-label", t("simGuidedLabel"));
     setText("cmd-eyebrow", t("cmdEyebrow"));
     setText("cmd-heading", t("cmdHeading"));
     setText("cmd-sub", t("cmdSub"));
@@ -2374,6 +2575,7 @@ window.OTTER_DAILY = {
     setAttr("lab-tabs", "aria-label", t("labTabsAria"));
     setText("lab-tab-excel", t("labTabExcel"));
     setText("lab-tab-sql", t("labTabSql"));
+    setText("lab-tab-dax", t("labTabDax"));
     setText("lab-tab-quickref", t("labTabQuickref"));
     setText("certs-eyebrow", t("certsEyebrow"));
     setText("certs-heading", t("certsHeading"));
@@ -2638,10 +2840,15 @@ window.OTTER_DAILY = {
     simUsedSec: 0,
     simTimerId: null,
     simAutoFinished: false,
+    simGuided: false,
     bookmarksOpen: false,
     labTab: "excel",
     labExcelSolved: {},
     labSqlSolved: {},
+    labDaxSolved: {},
+    labCsv: null,
+    labCsvRaw: "",
+    labCsvError: "",
     quickrefApp: "Todas",
     quickrefQuery: "",
     cmdArea: "all",
@@ -3821,6 +4028,23 @@ window.OTTER_DAILY = {
       renderDailyQuiz();
     });
 
+    const guidedWrap = document.createElement("label");
+    guidedWrap.className = "sim-guided-toggle";
+    const guidedInput = document.createElement("input");
+    guidedInput.type = "checkbox";
+    guidedInput.checked = Boolean(state.simGuided);
+    guidedInput.addEventListener("change", () => {
+      state.simGuided = guidedInput.checked;
+      const preToggle = $("sim-guided-toggle");
+      if (preToggle) preToggle.checked = state.simGuided;
+      renderDailyQuiz();
+    });
+    const guidedTxt = document.createElement("span");
+    guidedTxt.textContent = t("simGuidedLabel");
+    guidedWrap.appendChild(guidedInput);
+    guidedWrap.appendChild(guidedTxt);
+
+    right.appendChild(guidedWrap);
     right.appendChild(timerEl);
     right.appendChild(finBtn);
     right.appendChild(cancelBtn);
@@ -3832,33 +4056,52 @@ window.OTTER_DAILY = {
       const pickedOi = state.simAnswers[n];
       const card = document.createElement("div");
       card.className = "quiz-card";
-      card.innerHTML = `<p class="quiz-q">${n + 1}. [${escapeHtml(TRACK_LABELS[item.track] || item.track)}] ${escapeHtml(item.q)}</p><div class="quiz-opts"></div>`;
+      card.innerHTML = `<p class="quiz-q">${n + 1}. [${escapeHtml(TRACK_LABELS[item.track] || item.track)}] ${escapeHtml(item.q)}</p><div class="quiz-opts"></div><div class="quiz-exp" hidden></div>`;
       const optsEl = card.querySelector(".quiz-opts");
+      const expEl = card.querySelector(".quiz-exp");
+
+      const paintSimCard = (selOi) => {
+        const hasAns = selOi !== undefined;
+        optsEl.querySelectorAll(".quiz-opt").forEach((btn) => {
+          const oi = Number(btn.dataset.oi);
+          btn.classList.remove("correct", "wrong");
+          btn.style.borderColor = "";
+          btn.style.background = "";
+          btn.style.fontWeight = "";
+          if (!hasAns) return;
+          if (state.simGuided) {
+            if (oi === item.ans) btn.classList.add("correct");
+            else if (oi === selOi) btn.classList.add("wrong");
+          } else if (oi === selOi) {
+            btn.style.borderColor = "var(--accent)";
+            btn.style.background = "var(--accent-soft)";
+            btn.style.fontWeight = "700";
+          }
+        });
+        if (state.simGuided && hasAns) {
+          expEl.hidden = false;
+          expEl.textContent = `${selOi === item.ans ? "✓ Correcto" : "✗ Incorrecto"} — ${item.exp}`;
+        } else {
+          expEl.hidden = true;
+          expEl.textContent = "";
+        }
+      };
+
       item.options.forEach((opt) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "quiz-opt";
+        b.dataset.oi = String(opt.oi);
         b.textContent = opt.text;
-        if (pickedOi === opt.oi) {
-          b.style.borderColor = "var(--accent)";
-          b.style.background = "var(--accent-soft)";
-          b.style.fontWeight = "700";
-        }
         b.addEventListener("click", () => {
           state.simAnswers[n] = opt.oi;
-          optsEl.querySelectorAll(".quiz-opt").forEach((btn) => {
-            btn.style.borderColor = "";
-            btn.style.background = "";
-            btn.style.fontWeight = "";
-          });
-          b.style.borderColor = "var(--accent)";
-          b.style.background = "var(--accent-soft)";
-          b.style.fontWeight = "700";
+          paintSimCard(opt.oi);
           const newCount = Object.keys(state.simAnswers).length;
           title.textContent = t("simTitle", { area: label, answered: newCount, total });
         });
         optsEl.appendChild(b);
       });
+      paintSimCard(pickedOi);
       card.appendChild(createQuestionMetaBar(area, item.q));
       card.appendChild(createReportIssueLink(`simulacro-${area}`, item.track, item.q));
       container.appendChild(card);
@@ -3996,6 +4239,10 @@ window.OTTER_DAILY = {
     }
     const simBtn = $("btn-sim-start");
     if (simBtn) simBtn.hidden = state.repasoActive || state.simActive;
+    const simGuidedWrap = $("sim-guided-wrap");
+    if (simGuidedWrap) simGuidedWrap.hidden = state.repasoActive || state.simActive;
+    const simGuidedToggle = $("sim-guided-toggle");
+    if (simGuidedToggle) simGuidedToggle.checked = Boolean(state.simGuided);
     updateBookmarksButton();
     renderBookmarksPanel(area);
 
@@ -4569,6 +4816,407 @@ window.OTTER_DAILY = {
     }
   ];
 
+  /* --- Laboratorio DAX (Power BI) sin eval --- */
+  const LAB_DAX_VENTAS = [
+    { id: 1, producto: "Teclado", categoria: "Periféricos", cantidad: 4, precio: 30 },
+    { id: 2, producto: "Monitor", categoria: "Pantallas", cantidad: 2, precio: 200 },
+    { id: 3, producto: "Mouse", categoria: "Periféricos", cantidad: 5, precio: 20 },
+    { id: 4, producto: "Laptop", categoria: "Equipos", cantidad: 1, precio: 900 },
+    { id: 5, producto: "Dock", categoria: "Periféricos", cantidad: 2, precio: 80 }
+  ];
+  const LAB_DAX_CATEGORIAS = [
+    { categoria: "Periféricos", margen: 0.30 },
+    { categoria: "Pantallas", margen: 0.25 },
+    { categoria: "Equipos", margen: 0.15 }
+  ];
+  const LAB_DAX_MARGEN_MAP = Object.fromEntries(LAB_DAX_CATEGORIAS.map((c) => [c.categoria.toLowerCase(), c.margen]));
+
+  const LAB_DAX_EXERCISES = [
+    {
+      id: "dax-calculate",
+      tag: "CALCULATE",
+      title: "1. Unidades de Periféricos",
+      prompt: "Calcula el total de unidades (Ventas[cantidad]) únicamente para la categoría \"Periféricos\" usando CALCULATE y SUM.",
+      placeholder: "CALCULATE(SUM(Ventas[cantidad]), Ventas[categoria] = \"Periféricos\")",
+      hint: "Usa CALCULATE(SUM(Ventas[cantidad]), Ventas[categoria] = \"Periféricos\").",
+      solution: "CALCULATE(SUM(Ventas[cantidad]), Ventas[categoria] = \"Periféricos\")",
+      expected: 11
+    },
+    {
+      id: "dax-sumx",
+      tag: "SUMX",
+      title: "2. Ingreso total fila por fila",
+      prompt: "Calcula el ingreso total de la tabla Ventas multiplicando Ventas[cantidad] * Ventas[precio] con SUMX.",
+      placeholder: "SUMX(Ventas, Ventas[cantidad] * Ventas[precio])",
+      hint: "Itera sobre Ventas con SUMX(Ventas, Ventas[cantidad] * Ventas[precio]).",
+      solution: "SUMX(Ventas, Ventas[cantidad] * Ventas[precio])",
+      expected: 1680
+    },
+    {
+      id: "dax-related",
+      tag: "RELATED",
+      title: "3. Ganancia estimada con tabla relacionada",
+      prompt: "Calcula la ganancia total multiplicando cada venta por el margen de la tabla relacionada Categorias mediante RELATED(Categorias[margen]).",
+      placeholder: "SUMX(Ventas, Ventas[cantidad] * Ventas[precio] * RELATED(Categorias[margen]))",
+      hint: "Combina SUMX sobre Ventas con Ventas[cantidad] * Ventas[precio] * RELATED(Categorias[margen]).",
+      solution: "SUMX(Ventas, Ventas[cantidad] * Ventas[precio] * RELATED(Categorias[margen]))",
+      expected: 349
+    },
+    {
+      id: "dax-filter",
+      tag: "FILTER",
+      title: "4. Contar ventas de precio alto",
+      prompt: "Cuenta cuántas filas de Ventas tienen Ventas[precio] >= 100 usando COUNTROWS y FILTER.",
+      placeholder: "COUNTROWS(FILTER(Ventas, Ventas[precio] >= 100))",
+      hint: "Envuelve FILTER(Ventas, Ventas[precio] >= 100) dentro de COUNTROWS(...).",
+      solution: "COUNTROWS(FILTER(Ventas, Ventas[precio] >= 100))",
+      expected: 2
+    },
+    {
+      id: "dax-divide",
+      tag: "DIVIDE",
+      title: "5. Precio promedio ponderado",
+      prompt: "Divide el ingreso total (SUMX) entre el total de unidades (SUM) usando DIVIDE(..., ..., 0).",
+      placeholder: "DIVIDE(SUMX(Ventas, Ventas[cantidad] * Ventas[precio]), SUM(Ventas[cantidad]), 0)",
+      hint: "Usa DIVIDE(SUMX(Ventas, Ventas[cantidad] * Ventas[precio]), SUM(Ventas[cantidad]), 0).",
+      solution: "DIVIDE(SUMX(Ventas, Ventas[cantidad] * Ventas[precio]), SUM(Ventas[cantidad]), 0)",
+      expected: 120
+    }
+  ];
+
+  function evalDaxExercise(raw, ex) {
+    let expr = String(raw || "").trim();
+    if (!expr) return { error: "Escribe una expresión DAX antes de evaluar." };
+    // Permite formato "NombreMedida = ..." o "= ..."
+    const assignMatch = expr.match(/^[a-záéíóúüñ0-9_\s[\]]{0,40}=\s*(.+)$/i);
+    if (assignMatch && !/^calculate\s*\(/i.test(expr)) expr = assignMatch[1].trim();
+    const norm = expr.replace(/\s+/g, " ").trim();
+    const lower = norm.toLowerCase();
+
+    if (ex.id === "dax-calculate") {
+      if (!/\bcalculate\s*\(/.test(lower)) return { error: "Debes usar la función CALCULATE." };
+      if (!/\bsum\s*\(\s*ventas\s*\[\s*cantidad\s*\]\s*\)/.test(lower)) return { error: "Usa SUM(Ventas[cantidad]) como expresión base." };
+      const fm = norm.match(/ventas\s*\[\s*categoria\s*\]\s*=\s*"([^"]+)"/i) || norm.match(/ventas\s*\[\s*categoria\s*\]\s*=\s*'([^']+)'/i);
+      if (!fm) return { error: "Agrega el filtro Ventas[categoria] = \"Periféricos\"." };
+      const cat = normalizeSearchText(fm[1].trim());
+      const value = LAB_DAX_VENTAS
+        .filter((r) => normalizeSearchText(r.categoria) === cat)
+        .reduce((s, r) => s + r.cantidad, 0);
+      return { value };
+    }
+
+    if (ex.id === "dax-sumx") {
+      if (!/\bsumx\s*\(\s*ventas\s*,/.test(lower)) return { error: "Debes usar SUMX(Ventas, ...)." };
+      const hasQty = /ventas\s*\[\s*cantidad\s*\]/.test(lower);
+      const hasPrice = /ventas\s*\[\s*precio\s*\]/.test(lower);
+      if (!hasQty || !hasPrice || !/\*/.test(lower)) {
+        return { error: "Multiplica Ventas[cantidad] * Ventas[precio] dentro de SUMX." };
+      }
+      if (/\brelated\s*\(/.test(lower)) {
+        return { error: "En este ejercicio no uses RELATED; solo ingreso = cantidad * precio." };
+      }
+      const value = LAB_DAX_VENTAS.reduce((s, r) => s + r.cantidad * r.precio, 0);
+      return { value };
+    }
+
+    if (ex.id === "dax-related") {
+      if (!/\bsumx\s*\(\s*ventas\s*,/.test(lower)) return { error: "Debes iterar sobre Ventas usando SUMX(Ventas, ...)." };
+      if (!/\brelated\s*\(\s*categorias\s*\[\s*margen\s*\]\s*\)/.test(lower)) {
+        return { error: "Incluye RELATED(Categorias[margen]) en la expresión." };
+      }
+      const hasQty = /ventas\s*\[\s*cantidad\s*\]/.test(lower);
+      const hasPrice = /ventas\s*\[\s*precio\s*\]/.test(lower);
+      if (!hasQty || !hasPrice || !/\*/.test(lower)) {
+        return { error: "Multiplica Ventas[cantidad] * Ventas[precio] * RELATED(Categorias[margen])." };
+      }
+      const value = Math.round(LAB_DAX_VENTAS.reduce((s, r) => s + r.cantidad * r.precio * (LAB_DAX_MARGEN_MAP[r.categoria.toLowerCase()] || 0), 0) * 100) / 100;
+      return { value };
+    }
+
+    if (ex.id === "dax-filter") {
+      if (!/\bfilter\s*\(\s*ventas\s*,/.test(lower)) return { error: "Debes usar FILTER(Ventas, ...)." };
+      if (!/\bcountrows\s*\(/.test(lower)) return { error: "Envuelve el FILTER dentro de COUNTROWS(...)." };
+      const cm = lower.match(/ventas\s*\[\s*precio\s*\]\s*(>=|<=|>|<|=)\s*(\d+(?:\.\d+)?)/);
+      if (!cm) return { error: "Define la condición sobre Ventas[precio] (por ejemplo Ventas[precio] >= 100)." };
+      const op = cm[1];
+      const num = parseFloat(cm[2]);
+      const value = LAB_DAX_VENTAS.filter((r) => {
+        if (op === ">=") return r.precio >= num;
+        if (op === "<=") return r.precio <= num;
+        if (op === ">") return r.precio > num;
+        if (op === "<") return r.precio < num;
+        return r.precio === num;
+      }).length;
+      return { value };
+    }
+
+    if (ex.id === "dax-divide") {
+      if (!/\bdivide\s*\(/.test(lower)) return { error: "Debes usar la función DIVIDE(numerador, denominador, 0)." };
+      const hasNum = /\bsumx\s*\(\s*ventas\s*,/.test(lower)
+        && /ventas\s*\[\s*cantidad\s*\]/.test(lower)
+        && /ventas\s*\[\s*precio\s*\]/.test(lower);
+      const hasDen = /\bsum\s*\(\s*ventas\s*\[\s*cantidad\s*\]\s*\)/.test(lower);
+      if (!hasNum || !hasDen) {
+        return { error: "Usa SUMX(Ventas, Ventas[cantidad] * Ventas[precio]) como numerador y SUM(Ventas[cantidad]) como denominador." };
+      }
+      const totalRev = LAB_DAX_VENTAS.reduce((s, r) => s + r.cantidad * r.precio, 0);
+      const totalQty = LAB_DAX_VENTAS.reduce((s, r) => s + r.cantidad, 0);
+      const value = totalQty ? Math.round((totalRev / totalQty) * 100) / 100 : 0;
+      return { value };
+    }
+
+    return { error: "Ejercicio DAX no reconocido." };
+  }
+
+  /* --- Importador CSV propio seguro (Excel / SQL) --- */
+  const LAB_CSV_MAX_CHARS = 100000;
+  const LAB_CSV_MAX_BYTES = 512 * 1024;
+  const LAB_CSV_MAX_ROWS = 200;
+  const LAB_CSV_MAX_COLS = 20;
+  const LAB_CSV_PREVIEW_ROWS = 25;
+
+  function parseCsvSafe(text) {
+    const clean = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
+    if (!clean) return { error: "Pega líneas CSV o carga un archivo .csv primero." };
+    if (clean.length > LAB_CSV_MAX_CHARS) return { error: "El CSV supera el límite seguro de 100,000 caracteres." };
+
+    const firstLine = clean.split("\n")[0] || "";
+    const commas = (firstLine.match(/,/g) || []).length;
+    const semis = (firstLine.match(/;/g) || []).length;
+    const sep = semis > commas ? ";" : ",";
+
+    const rows = [];
+    let row = [];
+    let cell = "";
+    let inQuotes = false;
+
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i];
+      if (inQuotes) {
+        if (ch === "\"") {
+          if (clean[i + 1] === "\"") { cell += "\""; i++; }
+          else inQuotes = false;
+        } else {
+          cell += ch;
+        }
+      } else if (ch === "\"") {
+        inQuotes = true;
+      } else if (ch === sep) {
+        row.push(cell.trim());
+        cell = "";
+      } else if (ch === "\n") {
+        row.push(cell.trim());
+        if (row.some((v) => v !== "")) rows.push(row);
+        row = [];
+        cell = "";
+      } else {
+        cell += ch;
+      }
+    }
+    row.push(cell.trim());
+    if (row.some((v) => v !== "")) rows.push(row);
+
+    if (rows.length < 2) return { error: "Incluye una fila de encabezados y al menos una fila de datos." };
+    const colCount = Math.min(LAB_CSV_MAX_COLS, Math.max(1, rows[0].length));
+    const truncatedCols = rows[0].length > LAB_CSV_MAX_COLS;
+    const headers = rows[0].slice(0, colCount).map((h, idx) => h || `Col ${idx + 1}`);
+    const dataAll = rows.slice(1);
+    const truncatedRows = dataAll.length > LAB_CSV_MAX_ROWS;
+    const dataRows = dataAll.slice(0, LAB_CSV_MAX_ROWS).map((r) => {
+      const out = r.slice(0, colCount);
+      while (out.length < colCount) out.push("");
+      return out;
+    });
+
+    // Detecta la primera columna numérica
+    let summary = null;
+    for (let c = 0; c < colCount; c++) {
+      const nums = [];
+      for (let r = 0; r < dataRows.length; r++) {
+        const raw = dataRows[r][c].trim();
+        if (!raw) continue;
+        const normalized = raw.replace(/\s+/g, "").replace(",", ".");
+        if (/^-?\d+(?:\.\d+)?$/.test(normalized)) nums.push(parseFloat(normalized));
+      }
+      if (nums.length >= Math.max(1, Math.ceil(dataRows.length * 0.5))) {
+        const sum = nums.reduce((a, b) => a + b, 0);
+        summary = {
+          colName: headers[c],
+          count: nums.length,
+          sum: Math.round(sum * 100) / 100,
+          avg: Math.round((sum / nums.length) * 100) / 100,
+          min: Math.min(...nums),
+          max: Math.max(...nums)
+        };
+        break;
+      }
+    }
+
+    return { headers, rows: dataRows, sep, truncatedRows, truncatedCols, summary };
+  }
+
+  function buildCsvImporterBlock() {
+    const wrap = document.createElement("section");
+    wrap.className = "csv-importer";
+
+    const head = document.createElement("div");
+    head.className = "csv-importer-head";
+    const title = document.createElement("h3");
+    title.className = "csv-importer-title";
+    title.textContent = t("csvTitle");
+    head.appendChild(title);
+
+    const sub = document.createElement("p");
+    sub.className = "csv-importer-sub";
+    sub.textContent = t("csvSub");
+
+    const ta = document.createElement("textarea");
+    ta.className = "lab-textarea";
+    ta.placeholder = t("csvPlaceholder");
+    ta.value = state.labCsvRaw || "";
+    ta.spellcheck = false;
+
+    const actions = document.createElement("div");
+    actions.className = "csv-importer-actions";
+
+    const parseBtn = document.createElement("button");
+    parseBtn.type = "button";
+    parseBtn.className = "btn btn-teal";
+    parseBtn.textContent = t("csvParseBtn");
+
+    const fileLabel = document.createElement("label");
+    fileLabel.className = "btn btn-secondary csv-file-label";
+    fileLabel.textContent = t("csvLoadFileBtn");
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = ".csv,text/csv";
+    fileInput.hidden = true;
+    fileLabel.appendChild(fileInput);
+
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "btn btn-secondary";
+    clearBtn.textContent = t("csvClearBtn");
+
+    const fb = document.createElement("div");
+    fb.className = "lab-feedback err";
+    fb.hidden = !state.labCsvError;
+    fb.textContent = state.labCsvError ? `✗ ${state.labCsvError}` : "";
+
+    const preview = document.createElement("div");
+    preview.className = "lab-result-wrap";
+
+    const renderCsvPreview = () => {
+      preview.innerHTML = "";
+      if (state.labCsvError) {
+        fb.hidden = false;
+        fb.textContent = `✗ ${state.labCsvError}`;
+        return;
+      }
+      fb.hidden = true;
+      fb.textContent = "";
+      const parsed = state.labCsv;
+      if (!parsed) return;
+
+      const summaryBar = document.createElement("div");
+      summaryBar.className = "csv-summary-bar";
+      const addKpi = (lbl, val) => {
+        const k = document.createElement("span");
+        k.className = "csv-kpi";
+        k.innerHTML = `${escapeHtml(lbl)}: <strong>${escapeHtml(String(val))}</strong>`;
+        summaryBar.appendChild(k);
+      };
+      addKpi(t("csvSummaryRows"), parsed.rows.length);
+      addKpi(t("csvSummaryCols"), parsed.headers.length);
+      if (parsed.summary) {
+        addKpi(t("csvSummaryNumCol"), parsed.summary.colName);
+        addKpi(t("csvSummarySum"), parsed.summary.sum);
+        addKpi(t("csvSummaryAvg"), parsed.summary.avg);
+        addKpi(t("csvSummaryMin"), parsed.summary.min);
+        addKpi(t("csvSummaryMax"), parsed.summary.max);
+      } else {
+        const k = document.createElement("span");
+        k.className = "csv-kpi";
+        k.textContent = t("csvNoNumeric");
+        summaryBar.appendChild(k);
+      }
+      preview.appendChild(summaryBar);
+
+      const shownRows = parsed.rows.slice(0, LAB_CSV_PREVIEW_ROWS);
+      const tableTitle = parsed.rows.length > LAB_CSV_PREVIEW_ROWS
+        ? `${t("csvTitle")} (${shownRows.length}/${parsed.rows.length})`
+        : t("csvTitle");
+      preview.appendChild(buildDataTable(tableTitle, parsed.headers, shownRows, false));
+      if (parsed.truncatedRows || parsed.truncatedCols) {
+        const note = document.createElement("p");
+        note.style.margin = "0.35rem 0 0";
+        note.style.fontSize = "0.78rem";
+        note.style.color = "var(--ink-muted)";
+        note.textContent = `Vista limitada por seguridad (máx. ${LAB_CSV_MAX_ROWS} filas / ${LAB_CSV_MAX_COLS} columnas).`;
+        preview.appendChild(note);
+      }
+    };
+
+    const runParse = (rawText) => {
+      state.labCsvRaw = rawText;
+      const res = parseCsvSafe(rawText);
+      if (res.error) {
+        state.labCsv = null;
+        state.labCsvError = res.error;
+      } else {
+        state.labCsv = res;
+        state.labCsvError = "";
+      }
+      renderCsvPreview();
+    };
+
+    parseBtn.addEventListener("click", () => runParse(ta.value));
+    fileInput.addEventListener("change", () => {
+      const f = fileInput.files && fileInput.files[0];
+      if (!f) return;
+      if (f.size > LAB_CSV_MAX_BYTES) {
+        state.labCsv = null;
+        state.labCsvError = "El archivo CSV supera el tamaño máximo permitido (512 KB).";
+        renderCsvPreview();
+        fileInput.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const text = typeof reader.result === "string" ? reader.result : "";
+        ta.value = text.slice(0, LAB_CSV_MAX_CHARS);
+        runParse(text);
+        fileInput.value = "";
+      };
+      reader.onerror = () => {
+        state.labCsv = null;
+        state.labCsvError = "No se pudo leer el archivo CSV seleccionado.";
+        renderCsvPreview();
+        fileInput.value = "";
+      };
+      reader.readAsText(f, "utf-8");
+    });
+    clearBtn.addEventListener("click", () => {
+      ta.value = "";
+      state.labCsv = null;
+      state.labCsvRaw = "";
+      state.labCsvError = "";
+      renderCsvPreview();
+    });
+
+    actions.appendChild(parseBtn);
+    actions.appendChild(fileLabel);
+    actions.appendChild(clearBtn);
+    wrap.appendChild(head);
+    wrap.appendChild(sub);
+    wrap.appendChild(ta);
+    wrap.appendChild(actions);
+    wrap.appendChild(fb);
+    wrap.appendChild(preview);
+    renderCsvPreview();
+    return wrap;
+  }
+
   const LAB_QUICKREF = [
     // Excel (12)
     { app: "Excel", cat: "Fórmula", code: "=SUMA(A1:A10)", desc: "Suma todos los valores numéricos de un rango (inglés: SUM)." },
@@ -4689,6 +5337,7 @@ window.OTTER_DAILY = {
     box.innerHTML = "";
 
     if (state.labTab === "excel") {
+      box.appendChild(buildCsvImporterBlock());
       const grid = document.createElement("div");
       grid.className = "lab-data-grid";
       grid.appendChild(buildDataTable(t("labExcelTableTitle"), LAB_EXCEL_HEADERS, LAB_EXCEL_ROWS, true));
@@ -4789,6 +5438,7 @@ window.OTTER_DAILY = {
     }
 
     if (state.labTab === "sql") {
+      box.appendChild(buildCsvImporterBlock());
       const grid = document.createElement("div");
       grid.className = "lab-data-grid two-col";
       grid.appendChild(buildDataTable(
@@ -4893,6 +5543,121 @@ window.OTTER_DAILY = {
         card.appendChild(fb);
         card.appendChild(solBox);
         card.appendChild(resultWrap);
+        box.appendChild(card);
+      });
+      return;
+    }
+
+    if (state.labTab === "dax") {
+      const grid = document.createElement("div");
+      grid.className = "lab-data-grid two-col";
+      grid.appendChild(buildDataTable(
+        "Tabla: Ventas(id, producto, categoria, cantidad, precio)",
+        ["id", "producto", "categoria", "cantidad", "precio"],
+        LAB_DAX_VENTAS.map((v) => [v.id, v.producto, v.categoria, v.cantidad, v.precio]),
+        false
+      ));
+      grid.appendChild(buildDataTable(
+        "Tabla relacionada: Categorias(categoria, margen)",
+        ["categoria", "margen"],
+        LAB_DAX_CATEGORIAS.map((c) => [c.categoria, c.margen.toFixed(2)]),
+        false
+      ));
+      box.appendChild(grid);
+
+      LAB_DAX_EXERCISES.forEach((ex) => {
+        const card = document.createElement("article");
+        card.className = `lab-ex-card${state.labDaxSolved[ex.id] ? " solved" : ""}`;
+        const head = document.createElement("div");
+        head.className = "lab-ex-head";
+        const h3 = document.createElement("h3");
+        h3.style.margin = "0";
+        h3.style.fontSize = "1rem";
+        h3.textContent = ex.title;
+        const tag = document.createElement("span");
+        tag.className = "lab-ex-tag";
+        tag.textContent = state.labDaxSolved[ex.id] ? `✓ ${ex.tag}` : ex.tag;
+        head.appendChild(h3);
+        head.appendChild(tag);
+
+        const prompt = document.createElement("p");
+        prompt.className = "lab-ex-prompt";
+        prompt.textContent = ex.prompt;
+
+        const row = document.createElement("div");
+        row.className = "lab-input-row";
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "lab-input";
+        input.placeholder = ex.placeholder;
+        input.autocomplete = "off";
+        input.spellcheck = false;
+
+        const checkBtn = document.createElement("button");
+        checkBtn.type = "button";
+        checkBtn.className = "btn btn-teal";
+        checkBtn.textContent = t("labEvaluate");
+
+        const hintBtn = document.createElement("button");
+        hintBtn.type = "button";
+        hintBtn.className = "btn btn-secondary";
+        hintBtn.textContent = t("labDaxHintBtn");
+
+        const solBtn = document.createElement("button");
+        solBtn.type = "button";
+        solBtn.className = "btn btn-secondary";
+        solBtn.textContent = t("labShowSol");
+
+        const fb = document.createElement("div");
+        fb.className = "lab-feedback";
+        fb.hidden = true;
+
+        const hintBox = document.createElement("div");
+        hintBox.className = "lab-hint-box";
+        hintBox.hidden = true;
+        hintBox.textContent = t("labDaxHintLabel", { hint: ex.hint });
+
+        const solBox = document.createElement("div");
+        solBox.className = "lab-sol-box";
+        solBox.hidden = true;
+        solBox.textContent = t("labExpectedSol", { sol: ex.solution });
+
+        const evaluate = () => {
+          const res = evalDaxExercise(input.value, ex);
+          fb.hidden = false;
+          if (res.error) {
+            fb.className = "lab-feedback err";
+            fb.textContent = `✗ ${res.error}`;
+            return;
+          }
+          if (Math.abs(res.value - ex.expected) < 0.01) {
+            state.labDaxSolved[ex.id] = true;
+            card.classList.add("solved");
+            tag.textContent = `✓ ${ex.tag}`;
+            fb.className = "lab-feedback ok";
+            fb.textContent = `✓ ¡Correcto! Resultado DAX calculado: ${res.value} (esperado: ${ex.expected}).`;
+            playChime("step");
+          } else {
+            fb.className = "lab-feedback err";
+            fb.textContent = `✗ Tu expresión evaluó a ${res.value}, pero se esperaba ${ex.expected}.`;
+          }
+        };
+
+        checkBtn.addEventListener("click", evaluate);
+        input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); evaluate(); } });
+        hintBtn.addEventListener("click", () => { hintBox.hidden = !hintBox.hidden; });
+        solBtn.addEventListener("click", () => { solBox.hidden = !solBox.hidden; });
+
+        row.appendChild(input);
+        row.appendChild(checkBtn);
+        row.appendChild(hintBtn);
+        row.appendChild(solBtn);
+        card.appendChild(head);
+        card.appendChild(prompt);
+        card.appendChild(row);
+        card.appendChild(fb);
+        card.appendChild(hintBox);
+        card.appendChild(solBox);
         box.appendChild(card);
       });
       return;
@@ -5084,6 +5849,9 @@ window.OTTER_DAILY = {
   document.querySelectorAll(".area-tab").forEach((b) => b.addEventListener("click", () => selectArea(b.dataset.area)));
   $("btn-repaso-start").addEventListener("click", startRepasoSession);
   $("btn-sim-start").addEventListener("click", startSimulacroSession);
+  $("sim-guided-toggle").addEventListener("change", (e) => {
+    state.simGuided = Boolean(e.target.checked);
+  });
   $("btn-notas-toggle").addEventListener("click", () => {
     state.bookmarksOpen = !state.bookmarksOpen;
     renderBookmarksPanel(state.dailyArea);
