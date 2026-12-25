@@ -1,7 +1,7 @@
 <div align="center">
   <img src="static/img/otteroffice-logo-square.png" alt="OtterOffice" width="160" height="160" />
   <h1>OtterOffice v2.0</h1>
-  <p><strong>Aplicación de escritorio local para dominar la lógica de Microsoft Office, Access, Power BI y Fabric, con 930 retos diarios (310 por área), certificaciones oficiales y autoactualizador</strong></p>
+  <p><strong>Aplicación de escritorio local para aprender la lógica de Microsoft Office, Access, Power BI y Fabric, con 930 retos diarios (310 por área), certificaciones oficiales y autoactualizador</strong></p>
 
   <p>
     <img src="https://img.shields.io/badge/Version-2.0.0-informational" alt="Version 2.0.0" />
@@ -18,7 +18,7 @@
 
 ## ⚡ ¿Qué es OtterOffice?
 
-**OtterOffice** es una aplicación de escritorio nativa (Windows, hecha con **Rust + Tauri v2**) —evolución de *OtterBI*— diseñada para aprender desde la **lógica fundamental** hasta la preparación para certificaciones oficiales en tres áreas completas:
+**OtterOffice** es una aplicación de escritorio nativa (Windows, hecha con **Rust + Tauri v2**, evolución de *OtterBI*) diseñada para aprender desde la **lógica fundamental** hasta la preparación para certificaciones oficiales en tres áreas:
 
 1. **📘 Microsoft Office** — Word, Excel, PowerPoint, Outlook, Teams y OneDrive.
 2. **🗄️ Microsoft Access** — Bases de datos relacionales, normalización, SQL, formularios, informes y macros.
@@ -45,10 +45,10 @@ Cada una de las tres áreas abre con una sección visual de **lógica fundamenta
 ### 📚 32 Módulos guiados (`Aprende → Practica`)
 * **Office (8 módulos):** Word (estilos, correspondencia, revisión), Excel (tablas, `BUSCARX`, matrices dinámicas, tablas dinámicas, Goal Seek), PowerPoint (Patrón, Morph), Outlook y Teams/OneDrive.
 * **Access (8 módulos):** tablas y claves, normalización, relaciones e integridad referencial, consultas/totales/parámetros, consultas de acción y SQL (`Nz`, `IIf`), formularios/subformularios, informes PDF, macros y despliegue `.accde`.
-* **Power BI & Fabric (16 módulos):** cobertura completa de los dominios de **PL-300**, más **PL-900**, **DP-600** y **DP-700**.
+* **Power BI & Fabric (16 módulos):** dominios de **PL-300**, más **PL-900**, **DP-600** y **DP-700**.
 
 ### 🔥 930 Retos diarios únicos (`3 × 310`)
-Tres bancos **totalmente separados**:
+Tres bancos **separados**:
 * **310 preguntas de Microsoft Office** (`10/día`, 31 días sin repetir).
 * **310 preguntas de Microsoft Access** (`10/día`, 31 días sin repetir).
 * **310 preguntas de Power BI & Fabric** (`10/día`, 31 días sin repetir).
