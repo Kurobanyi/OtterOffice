@@ -692,6 +692,7 @@ window.OTTER_DAILY = {
     cmdArea: "all",
     cmdCat: "Todos",
     activeModule: null,
+    lessonOptionOrders: {},
     phase: "learn",
     pendingAvatar: ""
   };
@@ -1145,6 +1146,10 @@ window.OTTER_DAILY = {
   function openModule(mod) {
     state.activeModule = mod;
     state.phase = "learn";
+    const baseSeed = (Date.now() ^ Math.floor(Math.random() * 0x100000000)) >>> 0;
+    state.lessonOptionOrders[mod.id] = mod.quiz.map((item, idx) =>
+      seededShuffle(item.opts.map((_, i) => i), (baseSeed + Math.imul(idx + 1, 2654435761)) >>> 0)
+    );
     switchView("lesson");
     renderLesson();
   }
@@ -1172,13 +1177,18 @@ window.OTTER_DAILY = {
     } else {
       box.innerHTML = `<h2 style="font-family:var(--font-display);margin:0 0 0.25rem;">Practica: ${escapeHtml(mod.title)}</h2><p style="margin:0 0 0.9rem;color:var(--ink-secondary);">Resuelve todos los escenarios para completar el módulo.</p><div id="lesson-quiz-list"></div><div id="lesson-quiz-status" style="margin-top:0.75rem;font-weight:700;"></div>`;
       const solved = new Set();
+      const orders = state.lessonOptionOrders[mod.id] || [];
       mod.quiz.forEach((item, idx) => {
         const card = document.createElement("div");
         card.className = "quiz-card";
         card.innerHTML = `<p class="quiz-q">${idx + 1}. ${escapeHtml(item.q)}</p><div class="quiz-opts"></div><div class="quiz-exp"></div>`;
         const optsEl = card.querySelector(".quiz-opts");
         const expEl = card.querySelector(".quiz-exp");
-        item.opts.forEach((opt, oi) => {
+        const optOrder = Array.isArray(orders[idx]) && orders[idx].length === item.opts.length
+          ? orders[idx]
+          : item.opts.map((_, i) => i);
+        optOrder.forEach((oi) => {
+          const opt = item.opts[oi];
           const b = document.createElement("button");
           b.type = "button"; b.className = "quiz-opt"; b.textContent = opt;
           b.addEventListener("click", () => {
@@ -1214,11 +1224,21 @@ window.OTTER_DAILY = {
   function seededShuffle(arr, seed) {
     const a = arr.slice(); let s = seed >>> 0;
     for (let i = a.length - 1; i > 0; i--) {
-      s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-      const j = s % (i + 1);
+      s = (s + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      const j = ((t ^ (t >>> 14)) >>> 0) % (i + 1);
       [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
+  }
+  function hashString(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
   }
   function resetRepasoSession() {
     state.repasoActive = false;
@@ -1459,7 +1479,10 @@ window.OTTER_DAILY = {
       card.innerHTML = `<p class="quiz-q">${n + 1}. [${TRACK_LABELS[q.track] || q.track}] ${escapeHtml(q.q)}</p><div class="quiz-opts"></div><div class="quiz-exp"></div>`;
       const optsEl = card.querySelector(".quiz-opts");
       const expEl = card.querySelector(".quiz-exp");
-      q.opts.forEach((opt, oi) => {
+      const optSeed = hashString(`${today}|${area}|${q.q}`);
+      const optOrder = seededShuffle(q.opts.map((_, i) => i), optSeed);
+      optOrder.forEach((oi) => {
+        const opt = q.opts[oi];
         const b = document.createElement("button");
         b.type = "button"; b.className = "quiz-opt"; b.textContent = opt;
         if (prev !== undefined) {
