@@ -225,6 +225,7 @@ a { color: var(--teal); }
 .quiz-opt.correct { border-color: var(--moss); background: var(--moss-soft); font-weight: 700; }
 .quiz-opt.wrong { border-color: var(--brick); background: var(--brick-soft); }
 .quiz-exp { margin-top: 0.5rem; font-size: 0.85rem; color: var(--ink-secondary); }
+#btn-repaso-start[hidden] { display: none; }
 
 .cheat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin-top: 0.85rem; }
 .cheat-card { background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: var(--radius-md); padding: 0.92rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; }
@@ -398,6 +399,7 @@ a { color: var(--teal); }
           <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
             <span class="xp-pill" id="daily-progress-pill">0/10 hoy</span>
             <span class="module-counter" id="daily-streak-pill">Racha: 0 días</span>
+            <button type="button" class="btn btn-secondary" id="btn-repaso-start" disabled>Repasar (0)</button>
           </div>
         </div>
         <div id="daily-questions-container"></div>
@@ -523,6 +525,51 @@ window.OTTER_DAILY = {
     d.setDate(d.getDate() - 1);
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
+  const BAD_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+  function isValidDateKey(str) {
+    if (typeof str !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+    const [y, m, d] = str.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+  }
+
+  function addLocalDays(dateStr, days) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const dt = new Date(y, m - 1, d + days);
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+  }
+
+  function sanitizeRepasoMap(raw, strict) {
+    if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
+      if (strict) throw new Error("'repaso' debe ser un objeto válido.");
+      return {};
+    }
+    const out = {};
+    for (const key of Object.keys(raw)) {
+      if (BAD_KEYS.has(key)) {
+        if (strict) throw new Error("'repaso' contiene una clave no permitida.");
+        continue;
+      }
+      const entry = raw[key];
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+        if (strict) throw new Error("'repaso' contiene una entrada con formato inválido.");
+        continue;
+      }
+      const { paso, toca } = entry;
+      if (typeof paso !== "number" || !Number.isInteger(paso) || paso < 0 || paso > 2) {
+        if (strict) throw new Error("'repaso' contiene un valor de 'paso' inválido (debe ser 0, 1 o 2).");
+        continue;
+      }
+      if (!isValidDateKey(toca)) {
+        if (strict) throw new Error("'repaso' contiene una fecha 'toca' inválida.");
+        continue;
+      }
+      out[key] = { paso, toca };
+    }
+    return out;
+  }
+
   function emptyDaily() { return { date: "", answered: {}, bonus_awarded: false, streak: 0, last_completed_date: "" }; }
   function defaultProgress() {
     return {
@@ -534,7 +581,8 @@ window.OTTER_DAILY = {
       sound_enabled: true,
       theme: "light",
       last_area: "office",
-      daily: { office: emptyDaily(), access: emptyDaily(), bi: emptyDaily() }
+      daily: { office: emptyDaily(), access: emptyDaily(), bi: emptyDaily() },
+      repaso: { office: {}, access: {}, bi: {} }
     };
   }
   function loadProgress() {
@@ -542,6 +590,7 @@ window.OTTER_DAILY = {
       const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (!p || typeof p !== "object") return defaultProgress();
       const d = p.daily && typeof p.daily === "object" ? p.daily : {};
+      const r = p.repaso && typeof p.repaso === "object" && !Array.isArray(p.repaso) ? p.repaso : {};
       const norm = (x) => x && typeof x === "object" ? {
         date: typeof x.date === "string" ? x.date : "",
         answered: x.answered && typeof x.answered === "object" ? x.answered : {},
@@ -558,7 +607,12 @@ window.OTTER_DAILY = {
         sound_enabled: p.sound_enabled !== false,
         theme: p.theme === "dark" || p.theme === "blue" ? p.theme : "light",
         last_area: ["office", "access", "bi"].includes(p.last_area) ? p.last_area : "office",
-        daily: { office: norm(d.office), access: norm(d.access), bi: norm(d.bi) }
+        daily: { office: norm(d.office), access: norm(d.access), bi: norm(d.bi) },
+        repaso: {
+          office: sanitizeRepasoMap(r.office, false),
+          access: sanitizeRepasoMap(r.access, false),
+          bi: sanitizeRepasoMap(r.bi, false)
+        }
       };
     } catch (_) { return defaultProgress(); }
   }
@@ -568,6 +622,10 @@ window.OTTER_DAILY = {
     area: "office",
     track: "all",
     dailyArea: "office",
+    repasoActive: false,
+    repasoArea: "office",
+    repasoQueue: [],
+    repasoAnswers: {},
     cmdArea: "all",
     cmdCat: "Todos",
     activeModule: null,
@@ -882,6 +940,61 @@ window.OTTER_DAILY = {
     }
     return a;
   }
+  function resetRepasoSession() {
+    state.repasoActive = false;
+    state.repasoArea = state.dailyArea;
+    state.repasoQueue = [];
+    state.repasoAnswers = {};
+  }
+
+  function getRepasoDueList(area, today) {
+    const bank = window.OTTER_DAILY[area] || [];
+    const byQ = new Map();
+    bank.forEach((item) => {
+      if (item && typeof item.q === "string") byQ.set(item.q, item);
+    });
+    const map = state.progress.repaso && state.progress.repaso[area];
+    if (!map || typeof map !== "object") return [];
+    const due = [];
+    for (const key of Object.keys(map)) {
+      if (BAD_KEYS.has(key)) continue;
+      const entry = map[key];
+      if (!entry || typeof entry !== "object") continue;
+      if (typeof entry.toca !== "string" || entry.toca > today) continue;
+      const item = byQ.get(key);
+      if (!item) continue;
+      due.push({ key, paso: entry.paso, toca: entry.toca, item });
+    }
+    due.sort((a, b) => {
+      if (a.toca < b.toca) return -1;
+      if (a.toca > b.toca) return 1;
+      return a.paso - b.paso;
+    });
+    return due;
+  }
+
+  function startRepasoSession() {
+    const area = state.dailyArea;
+    const today = todayStr();
+    const due = getRepasoDueList(area, today).slice(0, 10);
+    if (due.length === 0) return;
+    const d = new Date();
+    const areaOffset = area === "office" ? 1 : (area === "access" ? 2 : 3);
+    const baseSeed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate() + areaOffset * 17;
+    state.repasoArea = area;
+    state.repasoQueue = due.map((entry, idx) => {
+      const q = entry.item;
+      const opts = seededShuffle(
+        q.opts.map((text, oi) => ({ text, isCorrect: oi === q.ans })),
+        baseSeed ^ (idx * 97 + 13)
+      );
+      return { q: q.q, track: q.track, exp: q.exp, options: opts };
+    });
+    state.repasoAnswers = {};
+    state.repasoActive = true;
+    renderDailyQuiz();
+  }
+
   function renderDailyQuiz() {
     const area = state.dailyArea;
     document.querySelectorAll("#daily-area-tabs .chip").forEach((c) => c.classList.toggle("active", c.dataset.dailyArea === area));
@@ -892,6 +1005,109 @@ window.OTTER_DAILY = {
       if (dq.last_completed_date && dq.last_completed_date !== yesterdayStr() && dq.last_completed_date !== today) dq.streak = 0;
       dq.date = today; dq.answered = {}; dq.bonus_awarded = false; saveProgress();
     }
+    const label = area === "office" ? "Office" : (area === "access" ? "Access" : "Power BI & Fabric");
+    const due = getRepasoDueList(area, today);
+    const repasoBtn = $("btn-repaso-start");
+    if (repasoBtn) {
+      repasoBtn.textContent = `Repasar (${due.length})`;
+      repasoBtn.disabled = due.length === 0;
+      repasoBtn.hidden = state.repasoActive;
+    }
+
+    $("daily-progress-pill").textContent = `${Object.keys(dq.answered).length}/10 hoy (${label})`;
+    $("daily-streak-pill").textContent = `Racha: ${dq.streak} día${dq.streak === 1 ? "" : "s"}`;
+    $("daily-meta").textContent = `Reto diario de ${label} · ${today} · 310 preguntas sin repetir en 31 días`;
+
+    const container = $("daily-questions-container");
+    container.innerHTML = "";
+
+    if (state.repasoActive) {
+      const queue = state.repasoQueue;
+      const doneCount = queue.filter((item) => state.repasoAnswers[item.q] !== undefined).length;
+      const head = document.createElement("div");
+      head.className = "quiz-card";
+      head.style.display = "flex";
+      head.style.flexWrap = "wrap";
+      head.style.justifyContent = "space-between";
+      head.style.alignItems = "center";
+      head.style.gap = "0.75rem";
+      const info = document.createElement("div");
+      const title = document.createElement("p");
+      title.className = "quiz-q";
+      title.style.margin = "0";
+      title.textContent = `Repaso de errores · ${label} (${doneCount}/${queue.length})`;
+      const note = document.createElement("p");
+      note.style.margin = "0.2rem 0 0";
+      note.style.fontSize = "0.85rem";
+      note.style.color = "var(--ink-secondary)";
+      note.textContent = "Sin XP ni cambios en tu racha diaria";
+      info.appendChild(title);
+      info.appendChild(note);
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.className = "btn btn-secondary";
+      backBtn.textContent = "← Volver al reto diario";
+      backBtn.addEventListener("click", () => {
+        resetRepasoSession();
+        renderDailyQuiz();
+      });
+      head.appendChild(info);
+      head.appendChild(backBtn);
+      container.appendChild(head);
+
+      queue.forEach((item, n) => {
+        const prev = state.repasoAnswers[item.q];
+        const card = document.createElement("div");
+        card.className = "quiz-card";
+        card.innerHTML = `<p class="quiz-q">${n + 1}. [${TRACK_LABELS[item.track] || item.track}] ${escapeHtml(item.q)}</p><div class="quiz-opts"></div><div class="quiz-exp"></div>`;
+        const optsEl = card.querySelector(".quiz-opts");
+        const expEl = card.querySelector(".quiz-exp");
+        item.options.forEach((opt, oi) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "quiz-opt"; b.textContent = opt.text;
+          if (prev !== undefined) {
+            b.disabled = true;
+            if (opt.isCorrect) b.classList.add("correct");
+            else if (oi === prev) b.classList.add("wrong");
+          }
+          b.addEventListener("click", () => {
+            if (state.repasoAnswers[item.q] !== undefined) return;
+            state.repasoAnswers[item.q] = oi;
+            if (!state.progress.repaso || typeof state.progress.repaso !== "object") {
+              state.progress.repaso = { office: {}, access: {}, bi: {} };
+            }
+            if (!state.progress.repaso[state.repasoArea] || typeof state.progress.repaso[state.repasoArea] !== "object") {
+              state.progress.repaso[state.repasoArea] = {};
+            }
+            const areaMap = state.progress.repaso[state.repasoArea];
+            const cur = areaMap[item.q];
+            const prevPaso = cur && typeof cur.paso === "number" ? cur.paso : 0;
+            if (opt.isCorrect) {
+              if (prevPaso === 0) {
+                areaMap[item.q] = { paso: 1, toca: addLocalDays(today, 3) };
+              } else if (prevPaso === 1) {
+                areaMap[item.q] = { paso: 2, toca: addLocalDays(today, 7) };
+              } else {
+                delete areaMap[item.q];
+              }
+              playChime("step");
+            } else {
+              areaMap[item.q] = { paso: 0, toca: addLocalDays(today, 1) };
+            }
+            saveProgress();
+            renderDailyQuiz();
+          });
+          optsEl.appendChild(b);
+        });
+        if (prev !== undefined) {
+          const wasRight = item.options[prev] && item.options[prev].isCorrect;
+          expEl.textContent = `${wasRight ? "✓ Correcto" : "✗ Incorrecto"} — ${item.exp}`;
+        }
+        container.appendChild(card);
+      });
+      return;
+    }
+
     const d = new Date();
     const areaOffset = area === "office" ? 1 : (area === "access" ? 2 : 3);
     const seed = d.getFullYear() * 1000 + (d.getMonth() + 1) * 10 + areaOffset;
@@ -899,13 +1115,6 @@ window.OTTER_DAILY = {
     const start = ((d.getDate() - 1) % 31) * 10;
     const todays = shuffled.slice(start, start + 10).map((idx) => ({ idx, item: bank[idx] }));
 
-    const label = area === "office" ? "Office" : (area === "access" ? "Access" : "Power BI & Fabric");
-    $("daily-progress-pill").textContent = `${Object.keys(dq.answered).length}/10 hoy (${label})`;
-    $("daily-streak-pill").textContent = `Racha: ${dq.streak} día${dq.streak === 1 ? "" : "s"}`;
-    $("daily-meta").textContent = `Reto diario de ${label} · ${today} · 310 preguntas sin repetir en 31 días`;
-
-    const container = $("daily-questions-container");
-    container.innerHTML = "";
     todays.forEach((entry, n) => {
       const q = entry.item;
       const prev = dq.answered[entry.idx];
@@ -925,7 +1134,17 @@ window.OTTER_DAILY = {
         b.addEventListener("click", () => {
           if (dq.answered[entry.idx] !== undefined) return;
           dq.answered[entry.idx] = oi;
-          if (oi === q.ans) { state.progress.xp += 10; playChime("step"); }
+          if (oi === q.ans) {
+            state.progress.xp += 10; playChime("step");
+          } else {
+            if (!state.progress.repaso || typeof state.progress.repaso !== "object") {
+              state.progress.repaso = { office: {}, access: {}, bi: {} };
+            }
+            if (!state.progress.repaso[area] || typeof state.progress.repaso[area] !== "object") {
+              state.progress.repaso[area] = {};
+            }
+            state.progress.repaso[area][q.q] = { paso: 0, toca: addLocalDays(today, 1) };
+          }
           if (Object.keys(dq.answered).length === 10 && !dq.bonus_awarded) {
             dq.bonus_awarded = true; state.progress.xp += 25;
             dq.streak = dq.last_completed_date === yesterdayStr() ? dq.streak + 1 : (dq.last_completed_date === today ? dq.streak : 1);
@@ -1033,7 +1252,8 @@ window.OTTER_DAILY = {
   $("tab-practice").addEventListener("click", () => { state.phase = "practice"; renderLesson(); });
   $("cmd-search").addEventListener("input", renderCommands);
   document.querySelectorAll(".area-tab").forEach((b) => b.addEventListener("click", () => selectArea(b.dataset.area)));
-  document.querySelectorAll("#daily-area-tabs .chip").forEach((c) => c.addEventListener("click", () => { state.dailyArea = c.dataset.dailyArea; renderDailyQuiz(); }));
+  $("btn-repaso-start").addEventListener("click", startRepasoSession);
+  document.querySelectorAll("#daily-area-tabs .chip").forEach((c) => c.addEventListener("click", () => { state.dailyArea = c.dataset.dailyArea; resetRepasoSession(); renderDailyQuiz(); }));
   document.querySelectorAll("#cmd-area-bar .chip").forEach((c) => c.addEventListener("click", () => { state.cmdArea = c.dataset.cmdArea; state.cmdCat = "Todos"; renderCommands(); }));
 
   document.querySelectorAll(".welcome-choice").forEach((b) => {
@@ -1151,6 +1371,15 @@ window.OTTER_DAILY = {
     }
     if (!isPlainObject(p.daily)) throw new Error("'daily' debe ser un objeto.");
 
+    let repaso = { office: {}, access: {}, bi: {} };
+    if (p.repaso !== undefined) {
+      if (!isPlainObject(p.repaso)) throw new Error("'repaso' debe ser un objeto.");
+      repaso = {};
+      for (const a of ["office", "access", "bi"]) {
+        repaso[a] = p.repaso[a] === undefined ? {} : sanitizeRepasoMap(p.repaso[a], true);
+      }
+    }
+
     return {
       completed_modules: completedModules,
       xp: p.xp,
@@ -1164,7 +1393,8 @@ window.OTTER_DAILY = {
         office: validateDailyArea(p.daily.office, "office"),
         access: validateDailyArea(p.daily.access, "access"),
         bi: validateDailyArea(p.daily.bi, "bi")
-      }
+      },
+      repaso
     };
   }
 
@@ -1240,6 +1470,7 @@ window.OTTER_DAILY = {
     if (!confirm("¿Seguro que quieres reiniciar todo tu progreso de OtterOffice?")) return;
     localStorage.removeItem(STORAGE_KEY);
     state.progress = defaultProgress();
+    resetRepasoSession();
     renderHeader(); selectArea("office"); applyTheme(state.progress.theme);
   });
 

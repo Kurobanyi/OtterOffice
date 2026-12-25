@@ -53,6 +53,7 @@ Tres bancos **separados**:
 * **310 preguntas de Microsoft Access** (`10/día`, 31 días sin repetir).
 * **310 preguntas de Power BI & Fabric** (`10/día`, 31 días sin repetir).
 Cada área lleva su propia racha, explicación inmediata, `+10 XP` por acierto y `+25 XP` de bono diario.
+* **Repaso de errores por área:** cada pregunta fallada en el reto diario se guarda de forma independiente en su área (`office`, `access` o `bi`) para el día siguiente y se activa desde el botón **Repasar (N)**. Cada sesión muestra hasta 10 preguntas pendientes (las más atrasadas primero) con opciones mezcladas y sin afectar XP ni racha diaria: al acertar avanza `+3 días` → `+7 días` → se elimina de la cola; al fallar reinicia a `+1 día`. Los respaldos anteriores sin `repaso` siguen siendo compatibles al importar.
 
 ### 🛠️ 80 Comandos, fórmulas y atajos
 Buscador instantáneo con filtro por área (**Office · Access · Power BI**), subcategoría y botón **Copiar**.
