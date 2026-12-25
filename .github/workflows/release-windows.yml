@@ -72,8 +72,7 @@ jobs:
           python - <<'PY'
           import os, re
           tag = os.environ.get("GITHUB_REF_NAME", "").strip()
-          out_path = "dist/release-notes.md"
-          os.makedirs("dist", exist_ok=True)
+          out_path = "RELEASE_NOTES.md"
           body = ""
           if os.path.exists("CHANGELOG.md") and tag:
               content = open("CHANGELOG.md", encoding="utf-8").read()
@@ -100,4 +99,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*
-          body_path: dist/release-notes.md
+          body_path: RELEASE_NOTES.md
