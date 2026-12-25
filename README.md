@@ -54,6 +54,7 @@ Tres bancos **separados**:
 * **310 preguntas de Power BI & Fabric** (`10/día`, 31 días sin repetir).
 Cada área lleva su propia racha, explicación inmediata, `+10 XP` por acierto y `+25 XP` de bono diario.
 * **Repaso de errores por área:** cada pregunta fallada en el reto diario se guarda de forma independiente en su área (`office`, `access` o `bi`) para el día siguiente y se activa desde el botón **Repasar (N)**. Cada sesión muestra hasta 10 preguntas pendientes (las más atrasadas primero) con opciones mezcladas y sin afectar XP ni racha diaria: al acertar avanza `+3 días` → `+7 días` → se elimina de la cola; al fallar reinicia a `+1 día`. Los respaldos anteriores sin `repaso` siguen siendo compatibles al importar.
+* **Puntos débiles por área y tema:** el panel inferior del Reto Diario muestra el porcentaje de acierto por tema del área seleccionada (`TRACK_LABELS`), ordenado del más bajo al más alto. Solo cuenta las respuestas del Reto Diario (no del repaso); si un tema tiene menos de 5 respuestas aparece al final como *«Aún sin datos suficientes»*.
 
 ### 🛠️ 80 Comandos, fórmulas y atajos
 Buscador instantáneo con filtro por área (**Office · Access · Power BI**), subcategoría y botón **Copiar**.
@@ -61,7 +62,8 @@ Buscador instantáneo con filtro por área (**Office · Access · Power BI**), s
 ### 🎨 Comodidad visual y perfil local
 * **3 temas visuales** desde la cabecera: **☀️ Claro**, **🌙 Oscuro** y **💧 Descanso visual azul** (sin parpadeo al abrir).
 * **Barra de progreso superior**, **timbre suave** (Web Audio API) y **perfil local** con **30 avatares** seleccionables.
-* **Respaldo local (`Exportar progreso` / `Importar progreso`):** descarga y restaura `otter_office_progress_v1` en un archivo `OtterOffice-progreso-AAAA-MM-DD.json` (`formato: 1`), con límite de 10 MB, validación estricta de tipos, IDs de módulos y avatares, y confirmación antes de reemplazar.
+* **Constancia de estudio personal:** al completar todos los módulos de una ruta (`Office`, `Access` o `Power BI & Fabric`) aparece el botón **Descargar constancia**, que genera un archivo `.html` autocontenido e imprimible (CSS `@page`/`@media print`, fecha local, nombre escapado, sin recursos externos ni logos de Microsoft). Incluye el aviso *«Constancia de estudio personal. No es una certificación oficial y no está avalada por Microsoft Corporation.»*
+* **Respaldo local (`Exportar progreso` / `Importar progreso`):** descarga y restaura `otter_office_progress_v1` en un archivo `OtterOffice-progreso-AAAA-MM-DD.json` (`formato: 1`), con límite de 10 MB, validación estricta de tipos, compatibilidad con respaldos sin `stats` o con IDs de módulos antiguos (los IDs desconocidos se ignoran conservando los válidos) y confirmación antes de reemplazar.
 
 ---
 

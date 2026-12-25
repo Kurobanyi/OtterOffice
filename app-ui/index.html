@@ -1693,9 +1693,10 @@ window.OTTER_DAILY = {
     if (!Array.isArray(p.completed_modules)) throw new Error("'completed_modules' debe ser una lista.");
     const completedModules = [];
     for (const id of p.completed_modules) {
-      if (typeof id !== "string" || !validModIds.has(id)) {
-        throw new Error("El archivo contiene un ID de módulo desconocido en 'completed_modules'.");
+      if (typeof id !== "string") {
+        throw new Error("'completed_modules' contiene un elemento que no es texto.");
       }
+      if (!validModIds.has(id)) continue;
       if (!completedModules.includes(id)) completedModules.push(id);
     }
 
