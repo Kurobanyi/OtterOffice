@@ -1,10 +1,10 @@
 <div align="center">
   <img src="static/img/otteroffice-logo-square.png" alt="OtterOffice" width="160" height="160" />
-  <h1>OtterOffice v2.3</h1>
+  <h1>OtterOffice v2.4</h1>
   <p><strong>Aplicación de escritorio local para aprender la lógica de Microsoft Office, Access, Power BI y Fabric, con 930 retos diarios (310 por área), simulacros cronometrados, laboratorio offline, certificaciones oficiales y autoactualizador</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Version-2.3.0-informational" alt="Version 2.3.0" />
+    <img src="https://img.shields.io/badge/Version-2.4.0-informational" alt="Version 2.4.0" />
     <img src="https://img.shields.io/badge/Tauri%20v2-Desktop-orange?logo=tauri&logoColor=white" alt="Tauri v2 Desktop" />
     <img src="https://img.shields.io/badge/M%C3%B3dulos-32%20(Office%20%7C%20Access%20%7C%20BI)-4C57D4" alt="32 Módulos" />
     <img src="https://img.shields.io/badge/Reto%20Diario-930%20Preguntas%20(3%C3%97310)-0F5C6E" alt="930 Preguntas" />
@@ -105,7 +105,7 @@ Buscador instantáneo con filtro por área (**Office · Access · Power BI**), s
 ## 💻 Instalación y Autoactualizador
 
 ### Usuarios (Windows 10/11)
-1. Descarga **`OtterOffice_2.3.0_x64-setup.exe`** desde [Releases](https://github.com/Kurobanyi/OtterOffice/releases) (recomendado para recibir actualizaciones automáticas firmadas).
+1. Descarga **`OtterOffice_2.4.0_x64-setup.exe`** desde [Releases](https://github.com/Kurobanyi/OtterOffice/releases) (recomendado para recibir actualizaciones automáticas firmadas).
 2. También está disponible **`OtterOffice.exe`** (portable).
 3. Al abrir la app, comprueba automáticamente si hay una nueva versión en GitHub Releases verificando firma **Minisign** (o pulsa **Buscar actualizaciones** en el pie de página).
 

@@ -4,7 +4,7 @@ Todos los cambios notables de **OtterOffice** se documentan en este archivo.
 
 El formato sigue la convención de [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones siguen [Versionado Semántico](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [v2.4.0] - 2026-12-25
 
 ### Agregado
 - **Mini hoja de cálculo interactiva (`A1:E5`) en el Laboratorio:** nueva sub-pestaña **Hoja de cálculo** con grilla editable 5×5, barra de fórmulas superior, 2 plantillas de ejemplo (*Presupuesto mensual* y *Ventas trimestrales*), botón **Limpiar** y motor determinista de fórmulas sin `eval` con detección de referencias circulares (`SUMA`/`SUM`, `PROMEDIO`/`AVERAGE`, `MIN`, `MAX`, `CONTAR`/`COUNT`, `CONTAR.SI`/`COUNTIF`, `SI`/`IF` y aritmética de celdas `+ - * /`) recalculando en vivo.
