@@ -4,6 +4,17 @@ Todos los cambios notables de **OtterOffice** se documentan en este archivo.
 
 El formato sigue la convención de [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones siguen [Versionado Semántico](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Agregado
+- **Suite de pruebas automatizadas para gráficos (`scripts/test-charts.mjs`):** cubre el parser numérico estricto (`parseChartNumber`), barras/líneas con negativos bajo línea de cero, exclusión de negativos en torta y selección de columna numérica por defecto (`pickDefaultValueCol`).
+- **Buscador global `Ctrl+K`, pestaña «Gráficos SVG» offline, exportación CSV RFC 4180, datasets aleatorios y calendario heatmap por área (`progress.study_days`)** en `app-ui/index.html`.
+
+### Corregido
+- **Parser numérico de gráficos (`parseChartNumber` en `app-ui/index.html`):** reemplaza el recorte por regex; cuando hay punto y coma a la vez toma el último como decimal, un único separador se interpreta como decimal, separadores repetidos como miles, admite símbolos de moneda y espacios, y excluye valores no numéricos (como `=1+1` o texto).
+- **Valores negativos en gráficos SVG (`renderChartSvg`):** barras y líneas dibujan los valores negativos por debajo de una línea de cero explícita; el gráfico de torta los excluye y muestra un aviso claro.
+- **Columna de valores por defecto (`pickDefaultValueCol`):** elige la primera columna cuyos valores no vacíos son todos numéricos, evitando seleccionar columnas de texto con celdas vacías.
+
 ## [v2.4.0] - 2026-12-25
 
 ### Agregado
