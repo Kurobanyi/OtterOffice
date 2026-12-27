@@ -443,6 +443,269 @@ a { color: var(--teal); }
   font-size: 0.84rem;
 }
 .content-lang-notice[hidden] { display: none; }
+/* Buscador global rápido (Ctrl+K) */
+.cmd-k-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  border: 1px solid var(--border, var(--line, rgba(0, 0, 0, 0.14)));
+  background: var(--card, #fff);
+  color: var(--ink, #1e293b);
+  border-radius: 999px;
+  padding: 0.25rem 0.58rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.cmd-k-trigger:hover {
+  border-color: var(--teal, #0f766e);
+  transform: translateY(-1px);
+}
+.cmd-k-trigger kbd {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.66rem;
+  padding: 0.06rem 0.32rem;
+  border-radius: 6px;
+  background: var(--teal-soft, rgba(15, 118, 110, 0.1));
+  color: var(--ink-muted, var(--ink-secondary, #475569));
+}
+.cmd-palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10vh 1rem 1rem;
+}
+.cmd-palette-backdrop[hidden] {
+  display: none !important;
+}
+.cmd-palette {
+  width: min(640px, 100%);
+  background: var(--card, #fff);
+  color: var(--ink, #1e293b);
+  border: 1px solid var(--border, var(--line, rgba(0, 0, 0, 0.15)));
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 74vh;
+}
+.cmd-palette-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border, var(--line, rgba(0, 0, 0, 0.1)));
+}
+.cmd-palette-input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink, #1e293b);
+  font-size: 0.98rem;
+  font-family: inherit;
+}
+.cmd-palette-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.45rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.cmd-palette-item {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: 10px;
+  padding: 0.6rem 0.78rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: inherit;
+}
+.cmd-palette-item:hover,
+.cmd-palette-item.is-active {
+  background: var(--teal-soft, rgba(15, 118, 110, 0.12));
+}
+.cmd-palette-item-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+.cmd-palette-item-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cmd-palette-item-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted, var(--ink-secondary, #64748b));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cmd-palette-badge {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.16rem 0.46rem;
+  border-radius: 999px;
+  border: 1px solid var(--border, var(--line, rgba(0, 0, 0, 0.14)));
+  color: var(--ink-muted, var(--ink-secondary, #475569));
+}
+.cmd-palette-empty {
+  padding: 1.4rem 1rem;
+  text-align: center;
+  color: var(--ink-muted, var(--ink-secondary, #64748b));
+  font-size: 0.9rem;
+}
+.cmd-palette-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-top: 1px solid var(--border, var(--line, rgba(0, 0, 0, 0.1)));
+  font-size: 0.74rem;
+  color: var(--ink-muted, var(--ink-secondary, #64748b));
+}
+@media (max-width: 680px) {
+  .cmd-k-trigger kbd { display: none; }
+}
+.study-heatmap-card {
+  margin: 0 0 1.4rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 14px;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  background: var(--surface, var(--card, #ffffff));
+}
+.study-heatmap-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+.study-heatmap-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink, #1e293b);
+}
+.study-heatmap-meta {
+  font-size: 0.8rem;
+  color: var(--ink-muted, var(--ink-secondary, #64748b));
+}
+.study-heatmap-grid {
+  display: grid;
+  grid-template-rows: repeat(7, 13px);
+  grid-auto-flow: column;
+  grid-auto-columns: 13px;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+.study-heatmap-cell {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+.study-heatmap-cell.lv-1 { background: rgba(15, 118, 110, 0.32); border-color: rgba(15, 118, 110, 0.42); }
+.study-heatmap-cell.lv-2 { background: rgba(15, 118, 110, 0.56); border-color: rgba(15, 118, 110, 0.66); }
+.study-heatmap-cell.lv-3 { background: rgba(15, 118, 110, 0.8); border-color: rgba(15, 118, 110, 0.9); }
+.study-heatmap-cell.lv-4 { background: #0f766e; border-color: #0f766e; }
+.study-heatmap-cell.is-today { outline: 2px solid var(--accent, #ea580c); outline-offset: 1px; }
+.study-heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+  font-size: 0.74rem;
+  color: var(--ink-muted, var(--ink-secondary, #64748b));
+}
+.lab-chart-panel {
+  background: var(--surface, var(--card, #ffffff));
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+}
+.lab-chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0.85rem 0 1rem;
+}
+.lab-chart-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink, #1e293b);
+}
+.lab-chart-controls select {
+  padding: 0.38rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.16));
+  background: var(--bg, #f8fafc);
+  color: var(--ink, #1e293b);
+  font: inherit;
+  font-size: 0.83rem;
+}
+.lab-chart-stage {
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  border-radius: 12px;
+  padding: 0.85rem;
+  background: var(--bg, #f8fafc);
+  overflow-x: auto;
+}
+.lab-chart-stage svg {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  margin: 0 auto;
+}
+.lab-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+}
+.lab-chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.lab-chart-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  display: inline-block;
+}
     </style>
   </head>
   <body>
@@ -484,6 +747,7 @@ a { color: var(--teal); }
           </button>
           <span class="xp-pill" id="xp-display">0 XP</span>
           <span class="module-counter" id="modules-done-display">0/32</span>
+          <button type="button" class="cmd-k-trigger" id="btn-open-palette" aria-label="Buscar en OtterOffice (Ctrl+K)" title="Buscar (Ctrl+K)">🔍 <kbd>Ctrl+K</kbd></button>
           <button type="button" class="icon-btn" id="btn-open-welcome" title="¿Qué quieres aprender hoy?">🧭</button>
           <button type="button" class="icon-btn" id="btn-toggle-sound" aria-label="Activar o desactivar sonido" aria-pressed="true" title="Sonido activado">🔊</button>
           <button type="button" class="icon-btn" id="btn-toggle-theme" aria-label="Cambiar tema visual" title="Tema: Claro">☀️</button>
@@ -535,6 +799,9 @@ a { color: var(--teal); }
 
         <!-- PASO 0: Lógica dinámica por área -->
         <section class="logic-section" id="logic-section"></section>
+
+        <!-- Calendario visual de estudio (últimas 12 semanas por área) -->
+        <section class="study-heatmap-card" id="study-heatmap-section" aria-label="Calendario de estudio local"></section>
 
         <!-- Módulos del área seleccionada -->
         <section id="modules-section">
@@ -624,6 +891,7 @@ a { color: var(--teal); }
             <button type="button" class="chip" data-lab-tab="sheet" id="lab-tab-sheet">Hoja de cálculo</button>
             <button type="button" class="chip" data-lab-tab="sql" id="lab-tab-sql">SQL Access (5)</button>
             <button type="button" class="chip" data-lab-tab="dax" id="lab-tab-dax">DAX (Power BI) (5)</button>
+            <button type="button" class="chip" data-lab-tab="charts" id="lab-tab-charts">Gráficos SVG</button>
             <button type="button" class="chip" data-lab-tab="quickref" id="lab-tab-quickref">Atajos y fórmulas</button>
           </div>
         </div>
@@ -3273,6 +3541,31 @@ window.OTTER_EN_MODULES = {
     return out.slice(-20);
   }
 
+  function sanitizeStudyDaysMap(raw, strict) {
+    if (!isPlainObject(raw)) {
+      if (strict) throw new Error("'study_days' debe contener objetos por área.");
+      return {};
+    }
+    const out = {};
+    for (const k of Object.keys(raw)) {
+      if (BAD_KEYS.has(k)) {
+        if (strict) throw new Error("'study_days' contiene una clave no permitida.");
+        continue;
+      }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) {
+        if (strict) throw new Error("'study_days' contiene una fecha inválida.");
+        continue;
+      }
+      const v = raw[k];
+      if (typeof v !== "number" || !Number.isInteger(v) || v < 0 || v > 500) {
+        if (strict) throw new Error("'study_days' contiene un contador inválido.");
+        continue;
+      }
+      if (v > 0) out[k] = v;
+    }
+    return out;
+  }
+
   function emptyDaily() { return { date: "", answered: {}, bonus_awarded: false, streak: 0, last_completed_date: "" }; }
   function defaultProgress() {
     return {
@@ -3289,7 +3582,8 @@ window.OTTER_EN_MODULES = {
       stats: { office: {}, access: {}, bi: {} },
       notas: { office: {}, access: {}, bi: {} },
       marcadas: { office: {}, access: {}, bi: {} },
-      sim_history: { office: [], access: [], bi: [] }
+      sim_history: { office: [], access: [], bi: [] },
+      study_days: { office: {}, access: {}, bi: {} }
     };
   }
   function loadProgress() {
@@ -3302,6 +3596,7 @@ window.OTTER_EN_MODULES = {
       const n = isPlainObject(p.notas) ? p.notas : {};
       const m = isPlainObject(p.marcadas) ? p.marcadas : {};
       const sh = isPlainObject(p.sim_history) ? p.sim_history : {};
+      const sd = isPlainObject(p.study_days) ? p.study_days : {};
       const norm = (x) => x && typeof x === "object" ? {
         date: typeof x.date === "string" ? x.date : "",
         answered: x.answered && typeof x.answered === "object" ? x.answered : {},
@@ -3343,6 +3638,11 @@ window.OTTER_EN_MODULES = {
           office: sanitizeSimHistoryList(sh.office, false),
           access: sanitizeSimHistoryList(sh.access, false),
           bi: sanitizeSimHistoryList(sh.bi, false)
+        },
+        study_days: {
+          office: sanitizeStudyDaysMap(sd.office, false),
+          access: sanitizeStudyDaysMap(sd.access, false),
+          bi: sanitizeStudyDaysMap(sd.bi, false)
         }
       };
     } catch (_) { return defaultProgress(); }
@@ -3382,6 +3682,11 @@ window.OTTER_EN_MODULES = {
     labCsvSqlQuery: "SELECT * FROM csv LIMIT 10",
     labCsvSqlResult: null,
     labCsvSqlError: "",
+    labChartSource: "sheet",
+    labChartType: "bar",
+    labChartLabelCol: 0,
+    labChartValCol: 3,
+    labChartRandomData: null,
     quickrefApp: "Todas",
     quickrefQuery: "",
     cmdArea: "all",
@@ -3396,9 +3701,152 @@ window.OTTER_EN_MODULES = {
 
   const IMPORT_MAX_BYTES = 10 * 1024 * 1024;
   let importingReload = false;
+  let lastSavedXp = Number(state.progress.xp) || 0;
+
+  function localDateKey(d = new Date()) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function renderStudyHeatmap() {
+    const host = $("study-heatmap-section");
+    if (!host) return;
+    const isEn = (typeof currentLang !== "undefined" && currentLang === "en") || (document.documentElement.lang || "").startsWith("en");
+    const area = ["office", "access", "bi"].includes(state.area) ? state.area : "office";
+    const areaNames = { office: "Office", access: "Access", bi: "Power BI & Fabric" };
+    if (!state.progress.study_days || typeof state.progress.study_days !== "object") {
+      state.progress.study_days = { office: {}, access: {}, bi: {} };
+    }
+    const map = state.progress.study_days[area] || {};
+    const today = new Date();
+    today.setHours(12, 0, 0, 0);
+    const todayIso = localDateKey(today);
+    const days = 84;
+    let activeDays = 0;
+    let totalEvents = 0;
+    const cells = [];
+    for (let i = days - 1; i >= 0; i--) {
+      const d = new Date(today.getTime());
+      d.setDate(today.getDate() - i);
+      const iso = localDateKey(d);
+      const count = Number(map[iso]) || 0;
+      if (count > 0) activeDays++;
+      totalEvents += count;
+      const lv = count >= 8 ? 4 : count >= 5 ? 3 : count >= 2 ? 2 : count >= 1 ? 1 : 0;
+      cells.push({ iso, count, lv, isToday: iso === todayIso });
+    }
+    const title = isEn ? `Study calendar (${areaNames[area]} · 12 weeks)` : `Calendario de estudio (${areaNames[area]} · 12 semanas)`;
+    const meta = isEn
+      ? `${activeDays} active days · ${totalEvents} milestones`
+      : `${activeDays} días activos · ${totalEvents} hitos`;
+    const cellsHtml = cells.map((c) => {
+      const tip = isEn ? `${c.iso}: ${c.count} milestones` : `${c.iso}: ${c.count} hitos`;
+      return `<span class="study-heatmap-cell${c.lv ? ` lv-${c.lv}` : ""}${c.isToday ? " is-today" : ""}" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}"></span>`;
+    }).join("");
+    host.innerHTML = `
+      <div class="study-heatmap-head">
+        <h3 class="study-heatmap-title">${escapeHtml(title)}</h3>
+        <span class="study-heatmap-meta">${escapeHtml(meta)}</span>
+      </div>
+      <div class="study-heatmap-grid" role="img" aria-label="${escapeHtml(title)}">${cellsHtml}</div>
+      <div class="study-heatmap-legend">
+        <span>${isEn ? "Less" : "Menos"}</span>
+        <span class="study-heatmap-cell"></span>
+        <span class="study-heatmap-cell lv-1"></span>
+        <span class="study-heatmap-cell lv-2"></span>
+        <span class="study-heatmap-cell lv-3"></span>
+        <span class="study-heatmap-cell lv-4"></span>
+        <span>${isEn ? "More" : "Más"}</span>
+      </div>
+    `;
+  }
+
+  function toCsvCell(val) {
+    const s = val == null ? "" : String(val);
+    if (/[",\r\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+    return s;
+  }
+  function buildCsvContent(headers, rows) {
+    const lines = [headers.map(toCsvCell).join(",")];
+    for (const row of rows) {
+      lines.push(headers.map((_, i) => toCsvCell(row[i])).join(","));
+    }
+    return "\uFEFF" + lines.join("\r\n");
+  }
+  function downloadCsvFile(filename, headers, rows) {
+    const csv = buildCsvContent(headers, rows);
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function generateRandomSheetGrid() {
+    const catalog = [
+      ["Teclado", "Monitor", "Mouse", "Webcam", "Hub USB", "SSD NVMe", "Audífonos", "Silla"],
+      ["Café", "Té", "Cacao", "Miel", "Pan", "Queso", "Aceite", "Avena"],
+      ["Licencia Pro", "Soporte", "Backup", "Auditoría", "Migración", "Curso BI", "Taller SQL", "Plantillas"]
+    ];
+    const pool = catalog[Math.floor(Math.random() * catalog.length)].slice().sort(() => Math.random() - 0.5).slice(0, 3);
+    const qty = () => Math.floor(Math.random() * 14) + 2;
+    const price = () => (Math.floor(Math.random() * 18) + 3) * 15;
+    const grid = {};
+    for (const c of ["A", "B", "C", "D", "E"]) {
+      for (let r = 1; r <= 5; r++) grid[`${c}${r}`] = "";
+    }
+    grid.A1 = "Producto"; grid.B1 = "Cantidad"; grid.C1 = "Precio"; grid.D1 = "Total"; grid.E1 = "Meta";
+    pool.forEach((name, idx) => {
+      const r = idx + 2;
+      grid[`A${r}`] = name;
+      grid[`B${r}`] = String(qty());
+      grid[`C${r}`] = String(price());
+      grid[`D${r}`] = `=B${r}*C${r}`;
+      grid[`E${r}`] = `=SI(D${r}>=500;"Alta";"Media")`;
+    });
+    grid.A5 = "Totales";
+    grid.B5 = "=SUMA(B2:B4)";
+    grid.C5 = "=PROMEDIO(C2:C4)";
+    grid.D5 = "=SUMA(D2:D4)";
+    grid.E5 = "=MAX(D2:D4)";
+    return grid;
+  }
+  function generateRandomCsvText() {
+    const regions = ["Norte", "Sur", "Centro", "Este", "Oeste"];
+    const products = ["Laptop", "Monitor", "Licencia", "Teclado", "Servidor", "Tablet"];
+    const lines = ["Region,Producto,Unidades,Ingresos,Costo"];
+    for (let i = 0; i < 12; i++) {
+      const reg = regions[i % regions.length];
+      const prod = products[Math.floor(Math.random() * products.length)];
+      const units = Math.floor(Math.random() * 25) + 3;
+      const unitPrice = (Math.floor(Math.random() * 14) + 4) * 25;
+      const rev = units * unitPrice;
+      const cost = Math.round(rev * (0.52 + Math.random() * 0.2));
+      lines.push(`${reg},${prod},${units},${rev},${cost}`);
+    }
+    return lines.join("\n");
+  }
 
   function saveProgress() {
     if (importingReload) return;
+    const curXp = Number(state.progress.xp) || 0;
+    if (curXp > lastSavedXp) {
+      const actArea = ["office", "access", "bi"].includes(state.dailyArea) ? state.dailyArea : (state.area || "office");
+      if (!state.progress.study_days || typeof state.progress.study_days !== "object") {
+        state.progress.study_days = { office: {}, access: {}, bi: {} };
+      }
+      if (!state.progress.study_days[actArea] || typeof state.progress.study_days[actArea] !== "object") {
+        state.progress.study_days[actArea] = {};
+      }
+      const key = localDateKey();
+      state.progress.study_days[actArea][key] = Math.min(500, (Number(state.progress.study_days[actArea][key]) || 0) + 1);
+      lastSavedXp = curXp;
+      renderStudyHeatmap();
+    } else if (curXp < lastSavedXp) {
+      lastSavedXp = curXp;
+    }
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress)); } catch (_) {}
   }
   function escapeHtml(t) {
@@ -3564,6 +4012,7 @@ window.OTTER_EN_MODULES = {
     saveProgress();
     document.querySelectorAll(".area-tab").forEach((b) => b.classList.toggle("active", b.dataset.area === area));
     renderLogic();
+    renderStudyHeatmap();
     renderModules();
   }
 
@@ -6297,6 +6746,17 @@ window.OTTER_EN_MODULES = {
           ? `✓ ${t("csvSqlRowsCount", { n: res.rows.length })}`
           : t("csvSqlEmpty");
         if (res.rows.length > 0) {
+          const expWrap = document.createElement("div");
+          expWrap.style.cssText = "display:flex;justify-content:flex-end;margin-bottom:0.45rem;";
+          const expBtn = document.createElement("button");
+          expBtn.type = "button";
+          expBtn.className = "btn btn-secondary";
+          expBtn.textContent = currentLang === "en" ? "Export SQL CSV ↓" : "Exportar SQL (.csv) ↓";
+          expBtn.addEventListener("click", () => {
+            downloadCsvFile(`OtterOffice-sql-${localDateKey()}.csv`, res.columns, res.rows);
+          });
+          expWrap.appendChild(expBtn);
+          sqlResultWrap.appendChild(expWrap);
           sqlResultWrap.appendChild(buildDataTable(t("csvSqlTitle"), res.columns, res.rows, false));
         }
       };
@@ -6344,6 +6804,16 @@ window.OTTER_EN_MODULES = {
       renderCsvPreview();
     };
 
+    const randCsvBtn = document.createElement("button");
+    randCsvBtn.type = "button";
+    randCsvBtn.className = "btn btn-secondary";
+    randCsvBtn.textContent = currentLang === "en" ? "Random dataset 🎲" : "Dataset aleatorio 🎲";
+    randCsvBtn.addEventListener("click", () => {
+      const csvText = generateRandomCsvText();
+      ta.value = csvText;
+      runParse(csvText);
+    });
+
     parseBtn.addEventListener("click", () => runParse(ta.value));
     fileInput.addEventListener("change", () => {
       const f = fileInput.files && fileInput.files[0];
@@ -6381,6 +6851,7 @@ window.OTTER_EN_MODULES = {
     });
 
     actions.appendChild(parseBtn);
+    actions.appendChild(randCsvBtn);
     actions.appendChild(fileLabel);
     actions.appendChild(clearBtn);
     wrap.appendChild(head);
@@ -6817,12 +7288,22 @@ window.OTTER_EN_MODULES = {
     salesBtn.type = "button";
     salesBtn.className = "btn btn-secondary";
     salesBtn.textContent = t("sheetTemplateSales");
+    const randomBtn = document.createElement("button");
+    randomBtn.type = "button";
+    randomBtn.className = "btn btn-secondary";
+    randomBtn.textContent = currentLang === "en" ? "Random data 🎲" : "Datos aleatorios 🎲";
+    const exportCsvBtn = document.createElement("button");
+    exportCsvBtn.type = "button";
+    exportCsvBtn.className = "btn btn-teal";
+    exportCsvBtn.textContent = currentLang === "en" ? "Export CSV ↓" : "Exportar CSV ↓";
     const clearBtn = document.createElement("button");
     clearBtn.type = "button";
     clearBtn.className = "btn btn-secondary";
     clearBtn.textContent = t("sheetClearBtn");
     toolbar.appendChild(budgetBtn);
     toolbar.appendChild(salesBtn);
+    toolbar.appendChild(randomBtn);
+    toolbar.appendChild(exportCsvBtn);
     toolbar.appendChild(clearBtn);
 
     head.appendChild(titles);
@@ -6977,6 +7458,17 @@ window.OTTER_EN_MODULES = {
       focusedCellRef = null;
       selectCell("D2");
     });
+    randomBtn.addEventListener("click", () => {
+      state.labSheetGrid = generateRandomSheetGrid();
+      focusedCellRef = null;
+      selectCell("D2");
+    });
+    exportCsvBtn.addEventListener("click", () => {
+      const evaluated = evaluateSheet(state.labSheetGrid);
+      const headers = LAB_SHEET_COLS.map((c) => formatSheetDisplay(evaluated[`${c}1`]) || c);
+      const rows = [2, 3, 4, 5].map((r) => LAB_SHEET_COLS.map((c) => formatSheetDisplay(evaluated[`${c}${r}`])));
+      downloadCsvFile(`OtterOffice-hoja-${localDateKey()}.csv`, headers, rows);
+    });
     clearBtn.addEventListener("click", () => {
       state.labSheetGrid = createEmptySheetGrid();
       focusedCellRef = null;
@@ -6990,7 +7482,241 @@ window.OTTER_EN_MODULES = {
     return wrap;
   }
 
-  window.OTTER_LAB_ENGINES = { evaluateSheet, runCsvSql, parseCsvSafe };
+  function buildLabChartsBlock() {
+    const isEn = currentLang === "en";
+    const panel = document.createElement("section");
+    panel.className = "lab-chart-panel";
+
+    const h2 = document.createElement("h2");
+    h2.style.margin = "0 0 0.25rem";
+    h2.style.fontSize = "1.1rem";
+    h2.textContent = isEn ? "Quick offline charts (SVG)" : "Gráficos rápidos offline (SVG)";
+    const sub = document.createElement("p");
+    sub.style.margin = "0";
+    sub.style.fontSize = "0.88rem";
+    sub.style.opacity = "0.85";
+    sub.textContent = isEn
+      ? "Visualize your 5×5 spreadsheet, imported CSV, or a random dataset as Bar, Line, or Pie SVG charts with zero external libraries."
+      : "Visualiza tu hoja 5×5, el CSV importado o un dataset aleatorio en gráficos SVG de barras, líneas o torta sin dependencias externas.";
+
+    const getSourceTable = () => {
+      if (state.labChartSource === "csv" && state.labCsv && state.labCsv.headers && state.labCsv.rows.length) {
+        return { headers: state.labCsv.headers, rows: state.labCsv.rows.slice(0, 20) };
+      }
+      if (state.labChartSource === "random") {
+        if (!state.labChartRandomData) {
+          const parsed = parseCsvSafe(generateRandomCsvText());
+          state.labChartRandomData = parsed && !parsed.error ? { headers: parsed.headers, rows: parsed.rows } : { headers: ["Item", "Valor"], rows: [["A", "10"], ["B", "25"]] };
+        }
+        return state.labChartRandomData;
+      }
+      if (!state.labSheetGrid) state.labSheetGrid = cloneSheetTemplate("sales");
+      const evaluated = evaluateSheet(state.labSheetGrid);
+      const headers = LAB_SHEET_COLS.map((c) => formatSheetDisplay(evaluated[`${c}1`]) || c);
+      const rows = [2, 3, 4].map((r) => LAB_SHEET_COLS.map((c) => formatSheetDisplay(evaluated[`${c}${r}`])));
+      return { headers, rows };
+    };
+
+    const controls = document.createElement("div");
+    controls.className = "lab-chart-controls";
+
+    const mkSelect = (labelTxt, opts, val, onChange) => {
+      const lbl = document.createElement("label");
+      lbl.textContent = labelTxt;
+      const sel = document.createElement("select");
+      opts.forEach(([v, txt]) => {
+        const o = document.createElement("option");
+        o.value = String(v);
+        o.textContent = txt;
+        if (String(v) === String(val)) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener("change", () => onChange(sel.value));
+      lbl.appendChild(sel);
+      return lbl;
+    };
+
+    const stage = document.createElement("div");
+    stage.className = "lab-chart-stage";
+    const legend = document.createElement("div");
+    legend.className = "lab-chart-legend";
+
+    const PALETTE = ["#0f766e", "#ea580c", "#2563eb", "#7c3aed", "#d97706", "#059669", "#dc2626", "#0891b2", "#4f46e5", "#be123c"];
+
+    const paintChart = () => {
+      const tbl = getSourceTable();
+      const headers = tbl.headers;
+      const rows = tbl.rows;
+      if (state.labChartLabelCol >= headers.length) state.labChartLabelCol = 0;
+      if (state.labChartValCol >= headers.length) state.labChartValCol = Math.min(headers.length - 1, 1);
+
+      // Rebuild controls to keep column selectors synced with current source
+      controls.innerHTML = "";
+      controls.appendChild(mkSelect(isEn ? "Source" : "Fuente", [
+        ["sheet", isEn ? "5×5 Sheet" : "Hoja 5×5"],
+        ["csv", state.labCsv ? (isEn ? "Imported CSV" : "CSV importado") : (isEn ? "Imported CSV (empty)" : "CSV importado (vacío)")],
+        ["random", isEn ? "Random dataset" : "Dataset aleatorio"]
+      ], state.labChartSource, (v) => {
+        state.labChartSource = v;
+        if (v === "random" && !state.labChartRandomData) {
+          const parsed = parseCsvSafe(generateRandomCsvText());
+          if (parsed && !parsed.error) state.labChartRandomData = { headers: parsed.headers, rows: parsed.rows };
+        }
+        state.labChartLabelCol = 0;
+        const tNow = getSourceTable();
+        const firstNum = tNow.headers.findIndex((_, idx) => idx > 0 && tNow.rows.some((r) => !Number.isNaN(Number(String(r[idx] || "").replace(/[^0-9.-]/g, "")))));
+        state.labChartValCol = firstNum >= 0 ? firstNum : Math.min(1, tNow.headers.length - 1);
+        paintChart();
+      }));
+
+      controls.appendChild(mkSelect(isEn ? "Type" : "Tipo", [
+        ["bar", isEn ? "Bar" : "Barras"],
+        ["line", isEn ? "Line" : "Líneas"],
+        ["pie", isEn ? "Pie" : "Torta"]
+      ], state.labChartType, (v) => { state.labChartType = v; paintChart(); }));
+
+      controls.appendChild(mkSelect(isEn ? "Labels" : "Etiquetas", headers.map((h, i) => [i, h]), state.labChartLabelCol, (v) => {
+        state.labChartLabelCol = Number(v); paintChart();
+      }));
+      controls.appendChild(mkSelect(isEn ? "Values" : "Valores", headers.map((h, i) => [i, h]), state.labChartValCol, (v) => {
+        state.labChartValCol = Number(v); paintChart();
+      }));
+
+      const randBtn = document.createElement("button");
+      randBtn.type = "button";
+      randBtn.className = "btn btn-secondary";
+      randBtn.textContent = isEn ? "New random data 🎲" : "Nuevos datos 🎲";
+      randBtn.addEventListener("click", () => {
+        const parsed = parseCsvSafe(generateRandomCsvText());
+        if (parsed && !parsed.error) {
+          state.labChartSource = "random";
+          state.labChartRandomData = { headers: parsed.headers, rows: parsed.rows };
+          state.labChartLabelCol = 0;
+          state.labChartValCol = 3;
+          paintChart();
+        }
+      });
+      controls.appendChild(randBtn);
+
+      const expCsvBtn = document.createElement("button");
+      expCsvBtn.type = "button";
+      expCsvBtn.className = "btn btn-secondary";
+      expCsvBtn.textContent = isEn ? "Export CSV ↓" : "Exportar CSV ↓";
+      expCsvBtn.addEventListener("click", () => {
+        downloadCsvFile(`OtterOffice-datos-${localDateKey()}.csv`, headers, rows);
+      });
+      controls.appendChild(expCsvBtn);
+
+      // Aggregate by label so repeated regions/products sum cleanly
+      const aggMap = new Map();
+      for (const r of rows) {
+        const lbl = String(r[state.labChartLabelCol] ?? "").trim() || "—";
+        const num = Number(String(r[state.labChartValCol] ?? "").replace(/[^0-9.-]/g, ""));
+        if (!Number.isFinite(num)) continue;
+        aggMap.set(lbl, (aggMap.get(lbl) || 0) + num);
+      }
+      const series = Array.from(aggMap.entries()).map(([label, value]) => ({ label, value }));
+      legend.innerHTML = "";
+
+      if (series.length === 0) {
+        stage.innerHTML = `<p style="margin:1rem 0;text-align:center;opacity:0.75;">${escapeHtml(isEn ? "Select a numeric value column to render the chart." : "Elige una columna numérica en Valores para generar el gráfico.")}</p>`;
+        return;
+      }
+
+      const maxVal = Math.max(...series.map((s) => Math.abs(s.value)), 1);
+      const valName = headers[state.labChartValCol] || "Valor";
+      let svgHtml = "";
+
+      if (state.labChartType === "bar") {
+        const W = 720, H = 300, padL = 56, padR = 20, padT = 26, padB = 54;
+        const innerW = W - padL - padR, innerH = H - padT - padB;
+        const slot = innerW / series.length;
+        const barW = Math.max(18, Math.min(64, slot * 0.62));
+        const gridLines = [0, 0.25, 0.5, 0.75, 1].map((f) => {
+          const y = padT + innerH * (1 - f);
+          const lbl = Math.round(maxVal * f);
+          return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.12" />` +
+            `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="currentColor" opacity="0.7">${lbl}</text>`;
+        }).join("");
+        const bars = series.map((s, i) => {
+          const h = Math.max(2, (Math.max(0, s.value) / maxVal) * innerH);
+          const x = padL + i * slot + (slot - barW) / 2;
+          const y = padT + innerH - h;
+          const col = PALETTE[i % PALETTE.length];
+          const shortLbl = s.label.length > 12 ? `${s.label.slice(0, 11)}…` : s.label;
+          return `<g><title>${escapeHtml(s.label)}: ${s.value}</title>` +
+            `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="5" fill="${col}" />` +
+            `<text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">${Math.round(s.value)}</text>` +
+            `<text x="${(x + barW / 2).toFixed(1)}" y="${(H - 18).toFixed(1)}" text-anchor="middle" font-size="11" fill="currentColor">${escapeHtml(shortLbl)}</text></g>`;
+        }).join("");
+        svgHtml = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(valName)}">${gridLines}${bars}</svg>`;
+      } else if (state.labChartType === "line") {
+        const W = 720, H = 300, padL = 56, padR = 28, padT = 26, padB = 54;
+        const innerW = W - padL - padR, innerH = H - padT - padB;
+        const step = series.length > 1 ? innerW / (series.length - 1) : 0;
+        const pts = series.map((s, i) => {
+          const x = series.length > 1 ? padL + i * step : padL + innerW / 2;
+          const y = padT + innerH - (Math.max(0, s.value) / maxVal) * innerH;
+          return { x, y, ...s };
+        });
+        const gridLines = [0, 0.25, 0.5, 0.75, 1].map((f) => {
+          const y = padT + innerH * (1 - f);
+          return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.12" />` +
+            `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="currentColor" opacity="0.7">${Math.round(maxVal * f)}</text>`;
+        }).join("");
+        const poly = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+        const dots = pts.map((p) => {
+          const shortLbl = p.label.length > 12 ? `${p.label.slice(0, 11)}…` : p.label;
+          return `<g><title>${escapeHtml(p.label)}: ${p.value}</title>` +
+            `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#0f766e" stroke="#ffffff" stroke-width="2" />` +
+            `<text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">${Math.round(p.value)}</text>` +
+            `<text x="${p.x.toFixed(1)}" y="${(H - 18).toFixed(1)}" text-anchor="middle" font-size="11" fill="currentColor">${escapeHtml(shortLbl)}</text></g>`;
+        }).join("");
+        svgHtml = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(valName)}">${gridLines}<polyline fill="none" stroke="#0f766e" stroke-width="3" stroke-linejoin="round" points="${poly}" />${dots}</svg>`;
+      } else {
+        const W = 420, H = 280, cx = 210, cy = 140, r = 108;
+        const total = series.reduce((a, b) => a + Math.max(0, b.value), 0) || 1;
+        let angle = -Math.PI / 2;
+        const slices = series.map((s, i) => {
+          const v = Math.max(0, s.value);
+          const frac = v / total;
+          const col = PALETTE[i % PALETTE.length];
+          const pct = Math.round(frac * 100);
+          if (frac >= 0.999) {
+            return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}"><title>${escapeHtml(s.label)}: ${v} (${pct}%)</title></circle>`;
+          }
+          const a1 = angle;
+          const a2 = angle + frac * Math.PI * 2;
+          angle = a2;
+          const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+          const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+          const large = frac > 0.5 ? 1 : 0;
+          return `<path d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z" fill="${col}" stroke="#ffffff" stroke-width="1.5"><title>${escapeHtml(s.label)}: ${v} (${pct}%)</title></path>`;
+        }).join("");
+        svgHtml = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(valName)}">${slices}</svg>`;
+      }
+
+      stage.innerHTML = svgHtml;
+      const totalAll = series.reduce((a, b) => a + Math.max(0, b.value), 0) || 1;
+      series.forEach((s, i) => {
+        const item = document.createElement("span");
+        item.className = "lab-chart-legend-item";
+        const pct = Math.round((Math.max(0, s.value) / totalAll) * 100);
+        item.innerHTML = `<span class="lab-chart-swatch" style="background:${PALETTE[i % PALETTE.length]};"></span><span>${escapeHtml(s.label)}: <strong>${Math.round(s.value)}</strong> (${pct}%)</span>`;
+        legend.appendChild(item);
+      });
+    };
+
+    panel.appendChild(h2);
+    panel.appendChild(sub);
+    panel.appendChild(controls);
+    panel.appendChild(stage);
+    panel.appendChild(legend);
+    paintChart();
+    return panel;
+  }
+
+  window.OTTER_LAB_ENGINES = { evaluateSheet, runCsvSql, parseCsvSafe, buildCsvContent, generateRandomSheetGrid };
 
   const LAB_QUICKREF = [
     // Excel (12)
@@ -7113,6 +7839,11 @@ window.OTTER_EN_MODULES = {
 
     if (state.labTab === "sheet") {
       box.appendChild(buildSpreadsheetBlock());
+      return;
+    }
+
+    if (state.labTab === "charts") {
+      box.appendChild(buildLabChartsBlock());
       return;
     }
 
@@ -7704,7 +8435,12 @@ window.OTTER_EN_MODULES = {
   $("btn-toggle-theme").addEventListener("click", cycleTheme);
   const langSelectEl = $("lang-select");
   if (langSelectEl) {
-    langSelectEl.addEventListener("change", () => setLanguage(langSelectEl.value));
+    langSelectEl.addEventListener("change", () => {
+      setLanguage(langSelectEl.value);
+      const chartsTab = $("lab-tab-charts");
+      if (chartsTab) chartsTab.textContent = langSelectEl.value === "en" ? "SVG Charts" : "Gráficos SVG";
+      renderStudyHeatmap();
+    });
   }
   $("btn-check-updates").addEventListener("click", () => checkForUpdates(true));
   $("btn-install-update").addEventListener("click", installAppUpdate);
@@ -7847,6 +8583,15 @@ window.OTTER_EN_MODULES = {
       }
     }
 
+    let study_days = { office: {}, access: {}, bi: {} };
+    if (p.study_days !== undefined) {
+      if (!isPlainObject(p.study_days)) throw new Error("'study_days' debe ser un objeto.");
+      study_days = {};
+      for (const a of ["office", "access", "bi"]) {
+        study_days[a] = p.study_days[a] === undefined ? {} : sanitizeStudyDaysMap(p.study_days[a], true);
+      }
+    }
+
     return {
       completed_modules: completedModules,
       xp: p.xp,
@@ -7865,7 +8610,8 @@ window.OTTER_EN_MODULES = {
       stats,
       notas,
       marcadas,
-      sim_history
+      sim_history,
+      study_days
     };
   }
 
@@ -7941,6 +8687,7 @@ window.OTTER_EN_MODULES = {
     if (!confirm(t("resetConfirm"))) return;
     localStorage.removeItem(STORAGE_KEY);
     state.progress = defaultProgress();
+    lastSavedXp = 0;
     resetRepasoSession();
     resetSimulacroSession();
     state.bookmarksOpen = false;
@@ -7949,6 +8696,8 @@ window.OTTER_EN_MODULES = {
 
   // Arranque: siempre pregunta qué quieres aprender hoy (y si aún no hay nombre, primero pide perfil)
   applyStaticI18n();
+  const chartsTabInit = $("lab-tab-charts");
+  if (chartsTabInit && currentLang === "en") chartsTabInit.textContent = "SVG Charts";
   renderSoundButton();
   applyTheme(state.progress.theme);
   renderHeader();
@@ -7960,6 +8709,189 @@ window.OTTER_EN_MODULES = {
   } else {
     setTimeout(openWelcomeModal, 180);
   }
+  // Buscador global rápido (Ctrl+K): busca vistas, áreas, módulos y comandos.
+  (function initCommandPalette() {
+    const isEn = () => (typeof currentLang !== "undefined" && currentLang === "en") || (document.documentElement.lang || "").startsWith("en");
+    const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+    const backdrop = document.createElement("div");
+    backdrop.id = "cmd-palette-backdrop";
+    backdrop.className = "cmd-palette-backdrop";
+    backdrop.hidden = true;
+    backdrop.innerHTML = `
+      <div class="cmd-palette" role="dialog" aria-modal="true" aria-labelledby="cmd-palette-input">
+        <div class="cmd-palette-head">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="cmd-palette-input" class="cmd-palette-input" placeholder="Buscar módulos, fórmulas, SQL, DAX o vistas…" autocomplete="off" />
+          <button type="button" class="btn-link" id="cmd-palette-close" aria-label="Cerrar buscador">Esc</button>
+        </div>
+        <ul class="cmd-palette-list" id="cmd-palette-list" role="listbox"></ul>
+        <div class="cmd-palette-foot">
+          <span id="cmd-palette-hint">↑ ↓ navegar · Enter abrir · Esc cerrar</span>
+          <span id="cmd-palette-count">0</span>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    const inputEl = backdrop.querySelector("#cmd-palette-input");
+    const listEl = backdrop.querySelector("#cmd-palette-list");
+    const countEl = backdrop.querySelector("#cmd-palette-count");
+    const hintEl = backdrop.querySelector("#cmd-palette-hint");
+    const closeBtn = backdrop.querySelector("#cmd-palette-close");
+
+    let activeIdx = 0;
+    let currentItems = [];
+
+    function buildItems() {
+      const en = isEn();
+      const items = [
+        { kind: en ? "View" : "Vista", title: en ? "Learning Path" : "Ruta de aprendizaje", sub: "Office · Access · Power BI · Fabric", kw: "ruta home inicio modulos", run: () => switchView("home") },
+        { kind: en ? "View" : "Vista", title: en ? "Daily Challenge" : "Reto diario", sub: en ? "930 questions, review & mock exam" : "930 preguntas, repaso y simulacro", kw: "reto diario quiz repaso simulacro exam", run: () => switchView("daily") },
+        { kind: en ? "View" : "Vista", title: en ? "Commands" : "Comandos", sub: en ? "80 formulas, SQL, DAX & shortcuts" : "80 fórmulas, SQL, DAX y atajos", kw: "comandos formulas atajos shortcuts sql dax", run: () => switchView("commands") },
+        { kind: en ? "View" : "Vista", title: en ? "Lab" : "Laboratorio", sub: en ? "5×5 sheet, CSV+SQL, DAX & quickref" : "Hoja 5×5, CSV+SQL, DAX y hoja rápida", kw: "laboratorio lab excel sql csv dax hoja", run: () => switchView("lab") },
+        { kind: en ? "View" : "Vista", title: en ? "Certifications" : "Certificaciones", sub: "Microsoft Learn (MO/PL/DP)", kw: "certificaciones exams microsoft learn pl-300", run: () => switchView("certs") },
+        { kind: en ? "Area" : "Área", title: "Microsoft Office", sub: "Word · Excel · PowerPoint · Outlook", kw: "office excel word powerpoint", run: () => { selectArea("office"); switchView("home"); } },
+        { kind: en ? "Area" : "Área", title: "Microsoft Access", sub: "Tablas · Relaciones · SQL", kw: "access tablas consultas sql relaciones", run: () => { selectArea("access"); switchView("home"); } },
+        { kind: en ? "Area" : "Área", title: "Power BI & Fabric", sub: "Power Query · DAX · Modelo", kw: "power bi fabric dax pl-300 power query", run: () => { selectArea("bi"); switchView("home"); } },
+      ];
+      (window.OTTER_MODULES || []).forEach((m) => {
+        const title = (typeof translateModuleTitle === "function" ? translateModuleTitle(m) : m.title) || m.title;
+        items.push({
+          kind: (m.area || "office").toUpperCase(),
+          title: `${m.order}. ${title}`,
+          sub: m.summary || "",
+          kw: `${m.id} ${m.title} ${m.summary || ""} ${m.area || ""} ${m.track || ""}`,
+          run: () => {
+            if (m.area) selectArea(m.area);
+            openModule(m);
+          },
+        });
+      });
+      (window.OTTER_COMMANDS || []).forEach((c) => {
+        items.push({
+          kind: (c.area || "cmd").toUpperCase(),
+          title: c.cmd || c.title || "",
+          sub: c.desc || c.summary || "",
+          kw: `${c.cmd || ""} ${c.desc || ""} ${c.cat || ""} ${c.area || ""}`,
+          run: () => {
+            switchView("commands");
+            const search = $("cmd-search");
+            if (search) {
+              search.value = c.cmd || "";
+              search.dispatchEvent(new Event("input"));
+            }
+          },
+        });
+      });
+      return items;
+    }
+
+    function render() {
+      const en = isEn();
+      const q = norm(inputEl.value.trim());
+      const all = buildItems();
+      currentItems = (q
+        ? all.filter((it) => norm(`${it.kind} ${it.title} ${it.sub} ${it.kw}`).includes(q))
+        : all
+      ).slice(0, 40);
+      if (activeIdx >= currentItems.length) activeIdx = 0;
+      countEl.textContent = `${currentItems.length} ${en ? "results" : "resultados"}`;
+      listEl.innerHTML = "";
+      if (currentItems.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "cmd-palette-empty";
+        empty.textContent = en ? "No matches found." : "Sin coincidencias.";
+        listEl.appendChild(empty);
+        return;
+      }
+      currentItems.forEach((it, i) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cmd-palette-item${i === activeIdx ? " is-active" : ""}`;
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", i === activeIdx ? "true" : "false");
+        btn.innerHTML = `<span class="cmd-palette-item-main"><span class="cmd-palette-item-title">${escapeHtml(it.title)}</span>${it.sub ? `<span class="cmd-palette-item-sub">${escapeHtml(it.sub)}</span>` : ""}</span><span class="cmd-palette-badge">${escapeHtml(it.kind)}</span>`;
+        btn.addEventListener("mouseenter", () => {
+          activeIdx = i;
+          updateActive();
+        });
+        btn.addEventListener("click", () => runItem(i));
+        li.appendChild(btn);
+        listEl.appendChild(li);
+      });
+    }
+
+    function updateActive() {
+      listEl.querySelectorAll(".cmd-palette-item").forEach((el, i) => {
+        el.classList.toggle("is-active", i === activeIdx);
+        el.setAttribute("aria-selected", i === activeIdx ? "true" : "false");
+        if (i === activeIdx) el.scrollIntoView({ block: "nearest" });
+      });
+    }
+
+    function runItem(i) {
+      const it = currentItems[i];
+      if (!it) return;
+      close();
+      it.run();
+    }
+
+    function open() {
+      const en = isEn();
+      inputEl.placeholder = en ? "Search modules, formulas, SQL, DAX, or views…" : "Buscar módulos, fórmulas, SQL, DAX o vistas…";
+      hintEl.textContent = en ? "↑ ↓ navigate · Enter open · Esc close" : "↑ ↓ navegar · Enter abrir · Esc cerrar";
+      inputEl.value = "";
+      activeIdx = 0;
+      backdrop.hidden = false;
+      render();
+      setTimeout(() => inputEl.focus(), 0);
+    }
+
+    function close() {
+      backdrop.hidden = true;
+    }
+
+    const trigger = $("btn-open-palette");
+    if (trigger) trigger.addEventListener("click", open);
+    closeBtn.addEventListener("click", close);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) close();
+    });
+    inputEl.addEventListener("input", () => {
+      activeIdx = 0;
+      render();
+    });
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (currentItems.length) {
+          activeIdx = (activeIdx + 1) % currentItems.length;
+          updateActive();
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (currentItems.length) {
+          activeIdx = (activeIdx - 1 + currentItems.length) % currentItems.length;
+          updateActive();
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        runItem(activeIdx);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (backdrop.hidden) open();
+        else close();
+      }
+    });
+  })();
 })();
     </script>
   </body>
