@@ -15,6 +15,8 @@ jobs:
           node-version: '22'
       - name: Validar bancos de preguntas
         run: node scripts/validate-questions.mjs
+      - name: Probar gráficos y parser numérico
+        run: node scripts/test-charts.mjs
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:

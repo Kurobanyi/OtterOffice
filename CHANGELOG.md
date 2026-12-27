@@ -4,7 +4,7 @@ Todos los cambios notables de **OtterOffice** se documentan en este archivo.
 
 El formato sigue la convención de [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones siguen [Versionado Semántico](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [v2.5.0] - 2026-12-26
 
 ### Agregado
 - **Suite de pruebas automatizadas para gráficos (`scripts/test-charts.mjs`):** cubre el parser numérico estricto (`parseChartNumber`), barras/líneas con negativos bajo línea de cero, exclusión de negativos en torta y selección de columna numérica por defecto (`pickDefaultValueCol`).
