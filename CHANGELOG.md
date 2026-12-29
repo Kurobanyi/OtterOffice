@@ -4,6 +4,11 @@ Todos los cambios notables de **OtterOffice** se documentan en este archivo.
 
 El formato sigue la convención de [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones siguen [Versionado Semántico](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Corregido
+- **Enlaces de certificaciones y reportes externos (`src-tauri/src/main.rs`, `app-ui/index.html`):** añadido comando Tauri nativo `open_external_url` (sin nuevas dependencias, con validación estricta `https://` y lista blanca `learn.microsoft.com` / `github.com`) y listener delegado de clic en `app-ui/index.html` para abrir `<a href="https://...">` en el navegador del sistema. Añadidos tests unitarios `allows_microsoft_learn_and_github_https` y `rejects_non_https_and_other_hosts`.
+
 ## [v2.5.0] - 2026-12-26
 
 ### Agregado

@@ -8511,6 +8511,16 @@ window.OTTER_EN_MODULES = {
   }
 
   // --- Eventos ---
+  document.addEventListener("click", (e) => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href^="https://"]') : null;
+    if (!a) return;
+    const inv = window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke;
+    if (typeof inv !== "function") return;
+    e.preventDefault();
+    inv("open_external_url", { url: a.getAttribute("href") }).catch((err) => {
+      console.error("No se pudo abrir el enlace externo:", err);
+    });
+  });
   document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
   $("brand-home").addEventListener("click", (e) => { e.preventDefault(); switchView("home"); });
   $("btn-back-home").addEventListener("click", () => switchView("home"));
