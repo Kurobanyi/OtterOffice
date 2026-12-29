@@ -8786,18 +8786,72 @@ window.OTTER_EN_MODULES = {
     };
   }
 
-  $("btn-export-progress").addEventListener("click", () => {
+  let progressIoBusy = false;
+  function getTauriInvoke() {
+    return (window.__TAURI__ && window.__TAURI__.core && typeof window.__TAURI__.core.invoke === "function")
+      ? window.__TAURI__.core.invoke
+      : null;
+  }
+
+  function handleImportedProgressText(rawText) {
+    let parsed;
+    try {
+      parsed = JSON.parse(String(rawText || ""));
+    } catch (_) {
+      alert(t("importErrJson"));
+      return;
+    }
+    let cleanProgress;
+    try {
+      cleanProgress = validateImportedProgress(parsed);
+    } catch (err) {
+      alert(t("importErrInvalid", { err: err.message }));
+      return;
+    }
+    if (!confirm(t("importConfirm", { xp: cleanProgress.xp, done: cleanProgress.completed_modules.length }))) {
+      return;
+    }
+    importingReload = true;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanProgress));
+    } catch (_) {
+      importingReload = false;
+      alert(t("importErrSave"));
+      return;
+    }
+    location.reload();
+  }
+
+  $("btn-export-progress").addEventListener("click", async () => {
+    if (progressIoBusy) return;
     const payload = {
       app: "OtterOffice",
       formato: 1,
       fecha: new Date().toISOString(),
       progreso: state.progress
     };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+    const filename = `OtterOffice-progreso-${formatLocalDate()}.json`;
+    const contents = JSON.stringify(payload, null, 2);
+    const invoke = getTauriInvoke();
+    if (invoke) {
+      progressIoBusy = true;
+      try {
+        const savedPath = await invoke("save_progress_file", { filename, contents });
+        if (savedPath) {
+          alert(`Progreso exportado correctamente:\n${savedPath}`);
+        }
+      } catch (err) {
+        alert(`No se pudo exportar el progreso: ${err}`);
+      } finally {
+        progressIoBusy = false;
+      }
+      return;
+    }
+    const blob = new Blob([contents], { type: "application/json;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `OtterOffice-progreso-${formatLocalDate()}.json`;
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -8805,7 +8859,27 @@ window.OTTER_EN_MODULES = {
   });
 
   const importFileInput = $("import-progress-file");
-  $("btn-import-progress").addEventListener("click", () => {
+  $("btn-import-progress").addEventListener("click", async () => {
+    if (progressIoBusy) return;
+    const invoke = getTauriInvoke();
+    if (invoke) {
+      progressIoBusy = true;
+      try {
+        const rawText = await invoke("open_progress_file");
+        if (rawText === null || rawText === undefined) return;
+        handleImportedProgressText(rawText);
+      } catch (err) {
+        const msg = String(err || "");
+        if (msg.includes("10 MB")) {
+          alert(t("importErrSize"));
+        } else {
+          alert(`${t("importErrRead")}\n${msg}`);
+        }
+      } finally {
+        progressIoBusy = false;
+      }
+      return;
+    }
     importFileInput.value = "";
     importFileInput.click();
   });
@@ -8824,32 +8898,7 @@ window.OTTER_EN_MODULES = {
     };
     reader.onload = () => {
       importFileInput.value = "";
-      let parsed;
-      try {
-        parsed = JSON.parse(String(reader.result || ""));
-      } catch (_) {
-        alert(t("importErrJson"));
-        return;
-      }
-      let cleanProgress;
-      try {
-        cleanProgress = validateImportedProgress(parsed);
-      } catch (err) {
-        alert(t("importErrInvalid", { err: err.message }));
-        return;
-      }
-      if (!confirm(t("importConfirm", { xp: cleanProgress.xp, done: cleanProgress.completed_modules.length }))) {
-        return;
-      }
-      importingReload = true;
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanProgress));
-      } catch (_) {
-        importingReload = false;
-        alert(t("importErrSave"));
-        return;
-      }
-      location.reload();
+      handleImportedProgressText(reader.result);
     };
     reader.readAsText(file, "utf-8");
   });

@@ -7,6 +7,7 @@ El formato sigue la convención de [Keep a Changelog](https://keepachangelog.com
 ## [Sin publicar]
 
 ### Corregido
+- **Exportar e importar progreso en Tauri v2 (`src-tauri/src/main.rs`, `app-ui/index.html`):** añadidos comandos nativos sin dependencias externas `save_progress_file` y `open_progress_file` (con `SaveFileDialog`/`OpenFileDialog` de Windows via PowerShell `-STA`, `CREATE_NO_WINDOW`, validación estricta de nombre `.json`, contenido JSON objeto y límite de 10 MB, más tests unitarios `validates_progress_filename_strictly`, `validates_progress_payload_json_and_size` y `reads_progress_file_with_size_limit`). Los botones `#btn-export-progress` y `#btn-import-progress` ahora invocan los comandos nativos dentro de Tauri (mostrando confirmación con la ruta guardada o errores claros), comparten `handleImportedProgressText` y conservan el fallback `Blob`/`<input type="file">` en navegador.
 - **Enlaces de certificaciones y reportes externos (`src-tauri/src/main.rs`, `app-ui/index.html`):** añadido comando Tauri nativo `open_external_url` (sin nuevas dependencias, con validación estricta `https://` y lista blanca `learn.microsoft.com` / `github.com`) y listener delegado de clic en `app-ui/index.html` para abrir `<a href="https://...">` en el navegador del sistema. Añadidos tests unitarios `allows_microsoft_learn_and_github_https` y `rejects_non_https_and_other_hosts`.
 
 ## [v2.5.0] - 2026-12-26
