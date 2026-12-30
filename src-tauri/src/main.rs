@@ -78,7 +78,7 @@ fn open_external_url(url: String) -> Result<(), String> {
             .args(["url.dll,FileProtocolHandler", &safe])
             .spawn()
             .map_err(|e| format!("No se pudo abrir el navegador: {e}"))?;
-        return Ok(());
+        Ok(())
     }
     #[cfg(target_os = "macos")]
     {
@@ -86,7 +86,7 @@ fn open_external_url(url: String) -> Result<(), String> {
             .arg(&safe)
             .spawn()
             .map_err(|e| format!("No se pudo abrir el navegador: {e}"))?;
-        return Ok(());
+        Ok(())
     }
     #[cfg(all(unix, not(target_os = "macos")))]
     {
@@ -100,13 +100,49 @@ fn open_external_url(url: String) -> Result<(), String> {
 
 const MAX_IMPORT_BYTES: u64 = 10 * 1024 * 1024;
 
-fn validate_progress_filename(raw: &str) -> Result<String, String> {
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum ExportKind {
+    Json,
+    Csv,
+    Html,
+}
+
+impl ExportKind {
+    #[cfg(target_os = "windows")]
+    fn dialog_title(self) -> &'static str {
+        match self {
+            Self::Json => "Exportar progreso de OtterOffice",
+            Self::Csv => "Exportar tabla CSV — OtterOffice",
+            Self::Html => "Guardar constancia HTML — OtterOffice",
+        }
+    }
+
+    #[cfg(target_os = "windows")]
+    fn dialog_filter(self) -> &'static str {
+        match self {
+            Self::Json => "Archivo JSON (*.json)|*.json",
+            Self::Csv => "Archivo CSV (*.csv)|*.csv",
+            Self::Html => "Documento HTML (*.html)|*.html",
+        }
+    }
+
+    #[cfg(target_os = "windows")]
+    fn default_ext(self) -> &'static str {
+        match self {
+            Self::Json => "json",
+            Self::Csv => "csv",
+            Self::Html => "html",
+        }
+    }
+}
+
+fn validate_export_filename(
+    raw: &str,
+    allowed: &[ExportKind],
+) -> Result<(String, ExportKind), String> {
     let name = raw.trim();
     if name.is_empty() || name != raw || name.len() > 128 {
         return Err("Nombre de archivo inválido.".to_string());
-    }
-    if !name.to_ascii_lowercase().ends_with(".json") {
-        return Err("El archivo debe tener extensión .json.".to_string());
     }
     if name.contains("..")
         || !name
@@ -115,7 +151,25 @@ fn validate_progress_filename(raw: &str) -> Result<String, String> {
     {
         return Err("El nombre de archivo contiene caracteres no permitidos.".to_string());
     }
-    Ok(name.to_string())
+    let lower = name.to_ascii_lowercase();
+    let kind = if lower.ends_with(".json") {
+        ExportKind::Json
+    } else if lower.ends_with(".csv") {
+        ExportKind::Csv
+    } else if lower.ends_with(".html") {
+        ExportKind::Html
+    } else {
+        return Err("Extensión de archivo no permitida.".to_string());
+    };
+    if !allowed.contains(&kind) {
+        return Err("Tipo de archivo no permitido para esta operación.".to_string());
+    }
+    Ok((name.to_string(), kind))
+}
+
+fn validate_progress_filename(raw: &str) -> Result<String, String> {
+    let (name, _) = validate_export_filename(raw, &[ExportKind::Json])?;
+    Ok(name)
 }
 
 fn validate_progress_payload(contents: &str) -> Result<(), String> {
@@ -126,6 +180,16 @@ fn validate_progress_payload(contents: &str) -> Result<(), String> {
         Ok(serde_json::Value::Object(_)) => Ok(()),
         _ => Err("El contenido no es un objeto JSON válido.".to_string()),
     }
+}
+
+fn validate_text_payload(contents: &str) -> Result<(), String> {
+    if contents.len() as u64 > MAX_IMPORT_BYTES {
+        return Err("El archivo supera el tamaño máximo permitido (10 MB).".to_string());
+    }
+    if contents.trim_matches('\u{feff}').trim().is_empty() {
+        return Err("El contenido del archivo está vacío.".to_string());
+    }
+    Ok(())
 }
 
 #[cfg(any(target_os = "windows", test))]
@@ -140,18 +204,15 @@ fn read_progress_file_checked(path: &std::path::Path) -> Result<String, String> 
 }
 
 #[cfg(target_os = "windows")]
-fn run_powershell_dialog(
-    script: &str,
-    default_name: Option<&str>,
-) -> Result<Option<String>, String> {
+fn run_powershell_dialog(script: &str, envs: &[(&str, &str)]) -> Result<Option<String>, String> {
     use std::os::windows::process::CommandExt;
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
     let mut cmd = std::process::Command::new("powershell.exe");
     cmd.args(["-NoProfile", "-STA", "-Command", script])
         .creation_flags(CREATE_NO_WINDOW);
-    if let Some(name) = default_name {
-        cmd.env("OTTER_DEFAULT_NAME", name);
+    for (k, v) in envs {
+        cmd.env(k, v);
     }
     let output = cmd
         .output()
@@ -175,7 +236,7 @@ fn run_powershell_dialog(
 }
 
 #[cfg(target_os = "windows")]
-fn pick_save_json_path(default_name: &str) -> Result<Option<String>, String> {
+fn pick_save_path(default_name: &str, kind: ExportKind) -> Result<Option<String>, String> {
     const SCRIPT: &str = r#"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 Add-Type -AssemblyName System.Windows.Forms
@@ -186,9 +247,9 @@ $owner.Location = New-Object System.Drawing.Point(-32000, -32000)
 $owner.Size = New-Object System.Drawing.Size(1, 1)
 $owner.ShowInTaskbar = $false
 $dlg = New-Object System.Windows.Forms.SaveFileDialog
-$dlg.Title = 'Exportar progreso de OtterOffice'
-$dlg.Filter = 'Archivo JSON (*.json)|*.json'
-$dlg.DefaultExt = 'json'
+$dlg.Title = $env:OTTER_DLG_TITLE
+$dlg.Filter = $env:OTTER_DLG_FILTER
+$dlg.DefaultExt = $env:OTTER_DLG_EXT
 $dlg.AddExtension = $true
 $dlg.OverwritePrompt = $true
 $dlg.FileName = $env:OTTER_DEFAULT_NAME
@@ -203,7 +264,15 @@ try {
   $owner.Dispose()
 }
 "#;
-    run_powershell_dialog(SCRIPT, Some(default_name))
+    run_powershell_dialog(
+        SCRIPT,
+        &[
+            ("OTTER_DEFAULT_NAME", default_name),
+            ("OTTER_DLG_TITLE", kind.dialog_title()),
+            ("OTTER_DLG_FILTER", kind.dialog_filter()),
+            ("OTTER_DLG_EXT", kind.default_ext()),
+        ],
+    )
 }
 
 #[cfg(target_os = "windows")]
@@ -233,7 +302,7 @@ try {
   $owner.Dispose()
 }
 "#;
-    run_powershell_dialog(SCRIPT, None)
+    run_powershell_dialog(SCRIPT, &[])
 }
 
 #[tauri::command]
@@ -242,8 +311,8 @@ async fn save_progress_file(filename: String, contents: String) -> Result<Option
     validate_progress_payload(&contents)?;
     #[cfg(target_os = "windows")]
     {
-        return tauri::async_runtime::spawn_blocking(move || {
-            let Some(path) = pick_save_json_path(&safe_name)? else {
+        tauri::async_runtime::spawn_blocking(move || {
+            let Some(path) = pick_save_path(&safe_name, ExportKind::Json)? else {
                 return Ok(None);
             };
             std::fs::write(&path, contents.as_bytes())
@@ -251,7 +320,7 @@ async fn save_progress_file(filename: String, contents: String) -> Result<Option
             Ok(Some(path))
         })
         .await
-        .map_err(|e| format!("Error al exportar el progreso: {e}"))?;
+        .map_err(|e| format!("Error al exportar el progreso: {e}"))?
     }
     #[cfg(not(target_os = "windows"))]
     {
@@ -261,10 +330,40 @@ async fn save_progress_file(filename: String, contents: String) -> Result<Option
 }
 
 #[tauri::command]
+async fn save_text_file(filename: String, contents: String) -> Result<Option<String>, String> {
+    let (safe_name, kind) = validate_export_filename(
+        &filename,
+        &[ExportKind::Json, ExportKind::Csv, ExportKind::Html],
+    )?;
+    match kind {
+        ExportKind::Json => validate_progress_payload(&contents)?,
+        ExportKind::Csv | ExportKind::Html => validate_text_payload(&contents)?,
+    }
+    #[cfg(target_os = "windows")]
+    {
+        tauri::async_runtime::spawn_blocking(move || {
+            let Some(path) = pick_save_path(&safe_name, kind)? else {
+                return Ok(None);
+            };
+            std::fs::write(&path, contents.as_bytes())
+                .map_err(|e| format!("No se pudo guardar el archivo: {e}"))?;
+            Ok(Some(path))
+        })
+        .await
+        .map_err(|e| format!("Error al guardar el archivo: {e}"))?
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        let _ = (safe_name, kind);
+        Err("El diálogo nativo de guardado solo está disponible en Windows.".to_string())
+    }
+}
+
+#[tauri::command]
 async fn open_progress_file() -> Result<Option<String>, String> {
     #[cfg(target_os = "windows")]
     {
-        return tauri::async_runtime::spawn_blocking(move || {
+        tauri::async_runtime::spawn_blocking(move || {
             let Some(path) = pick_open_json_path()? else {
                 return Ok(None);
             };
@@ -272,7 +371,7 @@ async fn open_progress_file() -> Result<Option<String>, String> {
             Ok(Some(text))
         })
         .await
-        .map_err(|e| format!("Error al importar el progreso: {e}"))?;
+        .map_err(|e| format!("Error al importar el progreso: {e}"))?
     }
     #[cfg(not(target_os = "windows"))]
     {
@@ -289,6 +388,7 @@ fn main() {
             install_update,
             open_external_url,
             save_progress_file,
+            save_text_file,
             open_progress_file
         ])
         .run(tauri::generate_context!())
@@ -298,8 +398,9 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::{
-        read_progress_file_checked, validate_external_url, validate_progress_filename,
-        validate_progress_payload, MAX_IMPORT_BYTES,
+        read_progress_file_checked, validate_export_filename, validate_external_url,
+        validate_progress_filename, validate_progress_payload, validate_text_payload, ExportKind,
+        MAX_IMPORT_BYTES,
     };
 
     #[test]
@@ -334,6 +435,28 @@ mod tests {
         assert!(validate_progress_filename("backup.txt").is_err());
         assert!(validate_progress_filename("a b.json").is_err());
         assert!(validate_progress_filename("a.json\n").is_err());
+    }
+
+    #[test]
+    fn validates_csv_and_html_exports() {
+        let allowed = &[ExportKind::Json, ExportKind::Csv, ExportKind::Html];
+        assert_eq!(
+            validate_export_filename("OtterOffice-sql-2026-12-30.csv", allowed).unwrap(),
+            (
+                "OtterOffice-sql-2026-12-30.csv".to_string(),
+                ExportKind::Csv
+            )
+        );
+        assert_eq!(
+            validate_export_filename("OtterOffice-constancia-bi-2026-12-30.html", allowed).unwrap(),
+            (
+                "OtterOffice-constancia-bi-2026-12-30.html".to_string(),
+                ExportKind::Html
+            )
+        );
+        assert!(validate_export_filename("payload.exe", allowed).is_err());
+        assert!(validate_text_payload("\u{feff}Col1,Col2\r\n1,2").is_ok());
+        assert!(validate_text_payload("\u{feff}   ").is_err());
     }
 
     #[test]

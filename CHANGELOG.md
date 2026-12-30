@@ -4,6 +4,15 @@ Todos los cambios notables de **OtterOffice** se documentan en este archivo.
 
 El formato sigue la convención de [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones siguen [Versionado Semántico](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Agregado
+- **Exportación nativa de CSV y constancias HTML en Tauri v2 (`src-tauri/src/main.rs`):** nuevo comando `save_text_file` con `SaveFileDialog` WinForms para `.json`, `.csv` y `.html` (límite de 10 MB y validación de nombre/contenido) más prueba unitaria `validates_csv_and_html_exports`.
+- **Workflow de integración continua (`.github/workflows/ci.yml`):** ejecuta en cada `push` y `pull_request` `scripts/validate-questions.mjs`, `scripts/test-charts.mjs`, `cargo fmt --check`, `cargo clippy -- -D warnings` y `cargo test` en Windows.
+
+### Corregido
+- **Descargas de tablas CSV y constancias de estudio en WebView2 (`app-ui/index.html`):** `downloadCsvFile` (resultados SQL, hoja de cálculo y pestaña de datos) y `downloadCertificate` ahora utilizan `save_text_file` dentro de Tauri v2 (conservando el fallback `Blob` en navegador).
+
 ## [v2.5.1] - 2026-12-28
 
 ### Corregido

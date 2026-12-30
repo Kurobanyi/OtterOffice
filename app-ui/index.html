@@ -3772,9 +3772,27 @@ window.OTTER_EN_MODULES = {
     }
     return "\uFEFF" + lines.join("\r\n");
   }
-  function downloadCsvFile(filename, headers, rows) {
-    const csv = buildCsvContent(headers, rows);
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  let nativeIoBusy = false;
+  async function saveTextExport(filename, contents, mimeType, okMessage) {
+    const invoke = (window.__TAURI__ && window.__TAURI__.core && typeof window.__TAURI__.core.invoke === "function")
+      ? window.__TAURI__.core.invoke
+      : null;
+    if (invoke) {
+      if (nativeIoBusy) return;
+      nativeIoBusy = true;
+      try {
+        const savedPath = await invoke("save_text_file", { filename, contents });
+        if (savedPath) {
+          alert(`${okMessage || "Archivo guardado correctamente"}:\n${savedPath}`);
+        }
+      } catch (err) {
+        alert(`No se pudo guardar el archivo: ${err}`);
+      } finally {
+        nativeIoBusy = false;
+      }
+      return;
+    }
+    const blob = new Blob([contents], { type: mimeType || "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -3783,6 +3801,10 @@ window.OTTER_EN_MODULES = {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function downloadCsvFile(filename, headers, rows) {
+    const csv = buildCsvContent(headers, rows);
+    saveTextExport(filename, csv, "text/csv;charset=utf-8", "Tabla CSV exportada correctamente");
   }
   function generateRandomSheetGrid() {
     const catalog = [
@@ -4261,15 +4283,8 @@ window.OTTER_EN_MODULES = {
 
   function downloadCertificate(area) {
     const html = buildCertificateHtml(area);
-    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `OtterOffice-constancia-${area}-${formatLocalDateFile()}.html`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const filename = `OtterOffice-constancia-${area}-${formatLocalDateFile()}.html`;
+    saveTextExport(filename, html, "text/html;charset=utf-8", "Constancia guardada correctamente");
   }
 
   function renderAreaCertBanner(area) {
@@ -8786,7 +8801,6 @@ window.OTTER_EN_MODULES = {
     };
   }
 
-  let progressIoBusy = false;
   function getTauriInvoke() {
     return (window.__TAURI__ && window.__TAURI__.core && typeof window.__TAURI__.core.invoke === "function")
       ? window.__TAURI__.core.invoke
@@ -8823,7 +8837,7 @@ window.OTTER_EN_MODULES = {
   }
 
   $("btn-export-progress").addEventListener("click", async () => {
-    if (progressIoBusy) return;
+    if (nativeIoBusy) return;
     const payload = {
       app: "OtterOffice",
       formato: 1,
@@ -8834,7 +8848,7 @@ window.OTTER_EN_MODULES = {
     const contents = JSON.stringify(payload, null, 2);
     const invoke = getTauriInvoke();
     if (invoke) {
-      progressIoBusy = true;
+      nativeIoBusy = true;
       try {
         const savedPath = await invoke("save_progress_file", { filename, contents });
         if (savedPath) {
@@ -8843,7 +8857,7 @@ window.OTTER_EN_MODULES = {
       } catch (err) {
         alert(`No se pudo exportar el progreso: ${err}`);
       } finally {
-        progressIoBusy = false;
+        nativeIoBusy = false;
       }
       return;
     }
@@ -8860,10 +8874,10 @@ window.OTTER_EN_MODULES = {
 
   const importFileInput = $("import-progress-file");
   $("btn-import-progress").addEventListener("click", async () => {
-    if (progressIoBusy) return;
+    if (nativeIoBusy) return;
     const invoke = getTauriInvoke();
     if (invoke) {
-      progressIoBusy = true;
+      nativeIoBusy = true;
       try {
         const rawText = await invoke("open_progress_file");
         if (rawText === null || rawText === undefined) return;
@@ -8876,7 +8890,7 @@ window.OTTER_EN_MODULES = {
           alert(`${t("importErrRead")}\n${msg}`);
         }
       } finally {
-        progressIoBusy = false;
+        nativeIoBusy = false;
       }
       return;
     }

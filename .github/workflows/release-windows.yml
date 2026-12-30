@@ -21,6 +21,8 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
+      - name: Ejecutar pruebas unitarias Rust
+        run: cargo test --manifest-path src-tauri/Cargo.toml
       - run: cargo install tauri-cli --version "^2" --locked
       - name: Compilar OtterOffice firmado
         env:
