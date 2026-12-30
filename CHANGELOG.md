@@ -6,6 +6,8 @@ El formato sigue la convención de [Keep a Changelog](https://keepachangelog.com
 
 ## [Sin publicar]
 
+## [v2.5.2] - 2026-12-30
+
 ### Agregado
 - **Exportación nativa de CSV y constancias HTML en Tauri v2 (`src-tauri/src/main.rs`):** nuevo comando `save_text_file` con `SaveFileDialog` WinForms para `.json`, `.csv` y `.html` (límite de 10 MB y validación de nombre/contenido) más prueba unitaria `validates_csv_and_html_exports`.
 - **Workflow de integración continua (`.github/workflows/ci.yml`):** ejecuta en cada `push` y `pull_request` `scripts/validate-questions.mjs`, `scripts/test-charts.mjs`, `cargo fmt --check`, `cargo clippy -- -D warnings` y `cargo test` en Windows.
